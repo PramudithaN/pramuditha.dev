@@ -64,8 +64,7 @@ export default function AestheticsCollageSection() {
     };
     for (const board of BOARD_NAMES) {
       if (board !== 'all-pins') {
-        const filtered = FALLBACK_PIN_IMAGES.filter((img) => img.board === board);
-        initial[board] = filtered.length > 0 ? filtered : FALLBACK_PIN_IMAGES;
+        initial[board] = FALLBACK_PIN_IMAGES.filter((img) => img.board === board);
       }
     }
     return initial;
@@ -147,10 +146,10 @@ export default function AestheticsCollageSection() {
 
   const categoryCovers = useMemo(() => {
     return GALLERY_CATEGORIES.map((cat) => {
-      const list = boardsMap[cat.board];
-      const cover = list && list.length > 0 ? list[0] : FALLBACK_PIN_IMAGES[0];
-      return { ...cat, cover, allImages: list ?? FALLBACK_PIN_IMAGES };
-    });
+      const list = boardsMap[cat.board] ?? [];
+      const cover = list[0] ?? null;
+      return { ...cat, cover, allImages: list };
+    }).filter((item) => item.cover !== null);
   }, [boardsMap]);
 
   const insideCategories = useMemo<InsideGalleryCategory[]>(() => {
@@ -158,8 +157,8 @@ export default function AestheticsCollageSection() {
       ...GALLERY_CATEGORIES.map((cat) => ({
         board: cat.board,
         title: cat.title,
-        images: boardsMap[cat.board] ?? FALLBACK_PIN_IMAGES,
-      })),
+        images: boardsMap[cat.board] ?? [],
+      })).filter((cat) => cat.images.length > 0),
       {
         board: 'all-pins',
         title: 'All Archive',
@@ -278,11 +277,13 @@ export default function AestheticsCollageSection() {
                   onMouseEnter={() => setActiveCatIndex(idx)}
                   aria-label={`Open ${item.title} gallery`}
                 >
-                  <img
-                    src={item.cover.src}
-                    alt={`${item.title} showcase`}
-                    loading="lazy"
-                  />
+                  {item.cover && (
+                    <img
+                      src={item.cover.src}
+                      alt={`${item.title} showcase`}
+                      loading="lazy"
+                    />
+                  )}
                 </button>
 
                 <div className="arch-gallery__col-num">{numLabel}</div>

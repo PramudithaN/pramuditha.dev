@@ -2,9 +2,7 @@ import type { RefObject } from 'react';
 import { Icon } from '@iconify/react';
 import type { PageType, ThemeMode, PortfolioContent } from '../../types';
 import SubpageHeader from '../common/SubpageHeader';
-import SubpageQuickNav from '../common/SubpageQuickNav';
 import ScrollToTopButton from '../common/ScrollToTopButton';
-import { ProjectsShowcase } from '../projects';
 import TestimonialsEditorialSection from '../home/TestimonialsEditorialSection';
 import SignatureFooterSection from '../home/SignatureFooterSection';
 import { skillsList } from '../../constants/skills';
@@ -48,13 +46,6 @@ export default function LogicView({
 
   const visibleLogicExperience = portfolioContent.logicExperience.filter((e) => !e.hidden);
 
-  const scrollToProjects = () => {
-    const el = document.getElementById('logic-projects');
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
-
   return (
     <>
       <div
@@ -71,8 +62,6 @@ export default function LogicView({
             onNavigate={onNavigate}
             centerText="Logic & Systems"
           />
-
-          <SubpageQuickNav currentPage="logic" onNavigate={onNavigate} />
 
           <div className="logic-terminal__wrap">
             {/* 1. Terminal Hero */}
@@ -121,13 +110,6 @@ export default function LogicView({
                 >
                   [ view on github ]
                 </a>
-                <button
-                  type="button"
-                  onClick={scrollToProjects}
-                  className="logic-terminal__btn logic-terminal__btn--outline"
-                >
-                  [ projects ↓ ]
-                </button>
               </div>
             </section>
 
@@ -162,19 +144,10 @@ export default function LogicView({
               </div>
             </section>
 
-            {/* 3. Projects Showcase */}
-            <section id="logic-projects" aria-label="Engineering Projects">
-              <div className="logic-terminal__section-head">
-                <h2 className="logic-terminal__section-kicker">// 01 · PROJECTS</h2>
-                <span className="logic-terminal__section-meta">github.com/PramudithaN</span>
-              </div>
-              <ProjectsShowcase />
-            </section>
-
-            {/* 4. Experience */}
+            {/* 3. Experience */}
             <section aria-label="Software Engineering Experience">
               <div className="logic-terminal__section-head">
-                <h2 className="logic-terminal__section-kicker">// 02 · EXPERIENCE</h2>
+                <h2 className="logic-terminal__section-kicker">// 01 · EXPERIENCE</h2>
                 <span className="logic-terminal__section-meta">LOLC Technologies · Fusion X</span>
               </div>
 
@@ -207,10 +180,10 @@ export default function LogicView({
               </div>
             </section>
 
-            {/* 5. Technical Stack */}
+            {/* 4. Technical Stack */}
             <section aria-label="Technical Stack">
               <div className="logic-terminal__section-head">
-                <h2 className="logic-terminal__section-kicker">// 03 · STACK</h2>
+                <h2 className="logic-terminal__section-kicker">// 02 · STACK</h2>
                 <span className="logic-terminal__section-meta">{skillsList.length} technologies</span>
               </div>
 

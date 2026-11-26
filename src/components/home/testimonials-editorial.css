@@ -48,12 +48,14 @@
   margin: 0 auto;
 }
 
-/* Quote row: oversized opening quote mark on left + body on right */
+/* Quote row: oversized opening quote mark on left + body on right (fixed min-height prevents selector jump) */
 .testimonials-speak__quote-row {
   display: grid;
   grid-template-columns: 56px minmax(0, 1fr);
   align-items: start;
+  align-content: start;
   gap: clamp(0.75rem, 2vw, 1.5rem);
+  min-height: 330px;
   margin-bottom: clamp(1.75rem, 3.5vw, 2.5rem);
 }
 
