@@ -20,8 +20,8 @@ interface NavDestination {
 const ALL_DESTINATIONS: Record<string, NavDestination> = {
   logic: {
     page: 'logic',
-    title: 'Logic & Systems',
-    tag: 'Engineering & Code',
+    title: 'Code',
+    tag: 'Engineering & Systems',
     desc: 'Full-stack web platforms, React architectures, Spring Boot, and GitHub open-source repositories.',
     icon: 'mdi:code-tags'
   },

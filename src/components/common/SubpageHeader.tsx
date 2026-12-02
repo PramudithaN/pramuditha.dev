@@ -29,8 +29,8 @@ interface NavTab {
 const NAV_TABS: NavTab[] = [
   {
     id: 'logic',
-    label: 'Logic & Systems',
-    shortLabel: 'Logic',
+    label: 'Code',
+    shortLabel: 'Code',
     icon: Code2
   },
   {
@@ -220,15 +220,6 @@ export default function SubpageHeader({
             >
               <div className="mobile-nav-drawer-header">
                 <span className="mobile-nav-section-title">Sections</span>
-                <button
-                  type="button"
-                  className="mobile-nav-close-btn"
-                  onClick={() => setIsMobileMenuOpen(false)}
-                  aria-label="Collapse navigation menu"
-                  title="Collapse navigation menu"
-                >
-                  <X size={16} className="mobile-nav-close-icon" />
-                </button>
               </div>
               <div className="mobile-nav-items">
                 {NAV_TABS.map((tab) => {

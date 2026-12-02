@@ -90,7 +90,7 @@ function PortfolioApp() {
     script.setAttribute('data-id', 'PramudithaN');
     script.setAttribute('data-description', 'Support me on Buy me a coffee!');
     script.setAttribute('data-message', '');
-    script.setAttribute('data-color', '#e51d1d');
+    script.setAttribute('data-color', '#c8ff00');
     script.setAttribute('data-position', 'Right');
     script.setAttribute('data-x_margin', '18');
     script.setAttribute('data-y_margin', '18');

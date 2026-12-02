@@ -4,7 +4,6 @@ import Lenis from 'lenis';
 import type { PageType, ThemeMode } from '../../types';
 import HomeMorphStage from '../home/HomeMorphStage';
 import HeroSection from '../home/HeroSection';
-import ManifestoSection from '../home/ManifestoSection';
 import StorySection from '../home/StorySection';
 import DeveloperTimelineSection from '../home/DeveloperTimelineSection';
 import ProjectsEditorialSection from '../home/ProjectsEditorialSection';
@@ -49,7 +48,6 @@ export default function HomeView({
 }: HomeViewProps) {
   const [experience, setExperience] = useState<ExperienceMode>(getInitialExperience);
   const [isSwitching, setIsSwitching] = useState<boolean>(false);
-  const [isManifestoRevealed, setIsManifestoRevealed] = useState<boolean>(false);
 
   // Smooth Lenis momentum + gentle magnetic section snapping for Editorial Experience
   useEffect(() => {
@@ -213,19 +211,11 @@ export default function HomeView({
             exit={{ opacity: 0, y: -10 }}
             transition={{ duration: 0.48, ease: [0.22, 1, 0.36, 1] }}
           >
-            <div className="hero-reveal-stage">
-              <HeroSection
-                theme={theme}
-                onNavigate={onNavigate}
-                onNotFoundSearch={onNotFoundSearch}
-                onManifestoRevealChange={setIsManifestoRevealed}
-              />
-              <ManifestoSection
-                theme={theme}
-                onNavigate={onNavigate}
-                isRevealed={isManifestoRevealed}
-              />
-            </div>
+            <HeroSection
+              theme={theme}
+              onNavigate={onNavigate}
+              onNotFoundSearch={onNotFoundSearch}
+            />
             <StorySection theme={theme} onNavigate={onNavigate} />
             <DeveloperTimelineSection theme={theme} />
             <ProjectsEditorialSection theme={theme} onNavigate={onNavigate} />

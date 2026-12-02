@@ -371,7 +371,7 @@
 
   /* ── Subpage padding ─────────────────────────────── */
   .subpage-scroll-content {
-    padding: 0.75rem 1rem 4rem;
+    padding: 0.75rem 1rem 0;
   }
 
   /* ── Header row ──────────────────────────────────── */
@@ -607,7 +607,7 @@
 /* ── Extra-small phones (≤ 360px) ──────────────────── */
 @media (max-width: 360px) {
   .subpage-scroll-content {
-    padding: 0 0.75rem 4rem;
+    padding: 0 0.75rem 0;
   }
 
   .showcase-instagram-grid {
@@ -1075,10 +1075,10 @@
     margin: 0 !important;
     box-sizing: border-box !important;
     padding: 0.5rem 0.85rem !important;
-    border-radius: 9999px !important;
+    border-radius: 2px !important;
     z-index: 1000 !important;
-    -webkit-backdrop-filter: blur(24px) saturate(180%) !important;
-    backdrop-filter: blur(24px) saturate(180%) !important;
+    -webkit-backdrop-filter: blur(20px) saturate(160%) !important;
+    backdrop-filter: blur(20px) saturate(160%) !important;
   }
 
   .subpage-header-extended .header-quick-nav {
@@ -1099,9 +1099,13 @@
   }
 
   .subpage-scroll-content {
-    padding: 4.8rem 1.1rem 4rem !important;
+    padding: 4.8rem 1.1rem 0 !important;
     box-sizing: border-box !important;
-    overflow-x: hidden !important;
+    overflow-x: clip !important;
+  }
+
+  .about-subpage .subpage-scroll-content {
+    padding: 4.6rem 0 0 !important;
   }
 
   /* 2. Background Elements & Watermarks: Mute dense text */

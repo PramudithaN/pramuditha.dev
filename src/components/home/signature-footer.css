@@ -178,8 +178,8 @@
   justify-content: center;
   padding: 0.7rem 1.45rem;
   border-radius: 999px;
-  background: var(--pf-top-bg);
-  color: var(--pf-top-ink);
+  background: var(--pf-accent);
+  color: var(--site-primary-ink, #0a0a0b);
   border: 1.5px solid var(--pf-accent);
   box-shadow: 0 8px 24px color-mix(in srgb, var(--site-primary) 30%, transparent);
   font-family: 'Inter', system-ui, sans-serif;
@@ -191,8 +191,9 @@
 
 .profile-footer__orange-btn:hover {
   transform: translateY(-2px);
-  background: var(--pf-accent);
-  color: var(--site-primary-ink);
+  background: #ffffff;
+  color: #0a0a0b;
+  border-color: var(--pf-accent);
   box-shadow: 0 12px 28px color-mix(in srgb, var(--site-primary) 44%, transparent);
 }
 

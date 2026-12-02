@@ -4,20 +4,21 @@ import { EXTERNAL_LINKS } from '../../constants/links';
 import type { PageType, ThemeMode } from '../../types';
 import './hero-section.css';
 
+interface DeviceOrientationEventWithPermission {
+  requestPermission?: () => Promise<'granted' | 'denied'>;
+}
+
 export interface HeroSectionProps {
   theme: ThemeMode;
   onNavigate?: (page: PageType) => void;
   onNotFoundSearch?: (query: string) => void;
-  onManifestoRevealChange?: (revealed: boolean) => void;
 }
 
 export default function HeroSection({
   theme,
   onNavigate,
-  onManifestoRevealChange,
 }: HeroSectionProps) {
   const [isVisible, setIsVisible] = useState(false);
-  const [isScrollActive, setIsScrollActive] = useState(false);
   const sectionRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -27,66 +28,121 @@ export default function HeroSection({
     return () => window.cancelAnimationFrame(rafId);
   }, []);
 
-  // Scroll-driven choreography: fade poster hero smoothly to reveal ManifestoSection
+  // Multi-layer Hero Parallax: Desktop cursor + automatic mobile gyroscope (no click required)
   useEffect(() => {
     const sectionEl = sectionRef.current;
     if (!sectionEl) return;
 
-    const scrollContainer =
-      sectionEl.closest<HTMLElement>('.scroll-container') ??
-      document.querySelector<HTMLElement>('.scroll-container');
+    let targetX = 0;
+    let targetY = 0;
+    let currentX = 0;
+    let currentY = 0;
     let rafId = 0;
+    let baseBeta: number | null = null;
+    let baseGamma: number | null = null;
 
-    const clamp01 = (v: number) => Math.max(0, Math.min(1, v));
+    const clamp = (val: number, min: number, max: number) =>
+      Math.max(min, Math.min(max, val));
 
-    const updateScrollProgress = () => {
-      rafId = 0;
-      const stageEl = sectionEl.parentElement;
-      const viewportH = scrollContainer?.clientHeight || window.innerHeight || 1;
-      const totalTravel = stageEl
-        ? Math.max(1, stageEl.offsetHeight - viewportH)
-        : Math.max(1, viewportH * 0.75);
-      const scrolled = scrollContainer
-        ? Math.max(0, scrollContainer.scrollTop)
-        : Math.max(0, -(stageEl?.getBoundingClientRect().top ?? 0));
-      const progress = clamp01(scrolled / totalTravel);
+    const tick = () => {
+      currentX += (targetX - currentX) * 0.085;
+      currentY += (targetY - currentY) * 0.085;
 
-      const active = progress > 0.002;
-      setIsScrollActive((prev) => (prev !== active ? active : prev));
+      sectionEl.style.setProperty('--hero-px', currentX.toFixed(4));
+      sectionEl.style.setProperty('--hero-py', currentY.toFixed(4));
 
-      const fadeProgress = clamp01((progress - 0.14) / 0.54);
-      const stageOpacity = 1 - fadeProgress;
-
-      onManifestoRevealChange?.(progress >= 0.54);
-
-      sectionEl.style.setProperty('--hero-stage-opacity', stageOpacity.toFixed(4));
-    };
-
-    const onScroll = () => {
-      if (!rafId) {
-        rafId = window.requestAnimationFrame(updateScrollProgress);
+      if (
+        Math.abs(targetX - currentX) > 0.0005 ||
+        Math.abs(targetY - currentY) > 0.0005
+      ) {
+        rafId = window.requestAnimationFrame(tick);
+      } else {
+        rafId = 0;
       }
     };
 
-    updateScrollProgress();
-    document.addEventListener('scroll', onScroll, { passive: true, capture: true });
-    window.addEventListener('scroll', onScroll, { passive: true });
-    scrollContainer?.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll, { passive: true });
+    const scheduleTick = () => {
+      if (!rafId) {
+        rafId = window.requestAnimationFrame(tick);
+      }
+    };
+
+    const handlePointerMove = (e: PointerEvent) => {
+      if (e.pointerType === 'touch') return;
+      const rect = sectionEl.getBoundingClientRect();
+      if (rect.width <= 0 || rect.height <= 0) return;
+      const nx = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+      const ny = ((e.clientY - rect.top) / rect.height) * 2 - 1;
+      targetX = clamp(nx, -1, 1);
+      targetY = clamp(ny, -1, 1);
+      scheduleTick();
+    };
+
+    const handlePointerLeave = () => {
+      targetX = 0;
+      targetY = 0;
+      scheduleTick();
+    };
+
+    const handleOrientation = (e: DeviceOrientationEvent) => {
+      if (e.beta === null && e.gamma === null) return;
+      const gamma = e.gamma ?? 0;
+      const beta = e.beta ?? 45;
+      if (baseGamma === null) baseGamma = gamma;
+      if (baseBeta === null) baseBeta = beta;
+
+      const dx = clamp((gamma - baseGamma) / 22, -1, 1);
+      const dy = clamp((beta - baseBeta) / 22, -1, 1);
+      targetX = dx;
+      targetY = dy;
+      scheduleTick();
+    };
+
+    const attachGyro = () => {
+      window.addEventListener('deviceorientation', handleOrientation, true);
+    };
+
+    // Attach immediately on mount so Android & standard mobile browsers move without clicking
+    attachGyro();
+
+    // Also handle iOS 13+ permission silently on first touch if required
+    const DeviceOrientCtor = window.DeviceOrientationEvent as unknown as
+      | DeviceOrientationEventWithPermission
+      | undefined;
+    const handleFirstTouch = () => {
+      if (typeof DeviceOrientCtor?.requestPermission === 'function') {
+        DeviceOrientCtor.requestPermission()
+          .then((res) => {
+            if (res === 'granted') {
+              attachGyro();
+            }
+          })
+          .catch(() => {
+            // Ignore permission denial gracefully
+          });
+      }
+    };
+
+    sectionEl.addEventListener('pointermove', handlePointerMove, { passive: true });
+    sectionEl.addEventListener('pointerleave', handlePointerLeave, { passive: true });
+    window.addEventListener('touchstart', handleFirstTouch, {
+      once: true,
+      passive: true,
+    });
 
     return () => {
       if (rafId) window.cancelAnimationFrame(rafId);
-      document.removeEventListener('scroll', onScroll, { capture: true });
-      window.removeEventListener('scroll', onScroll);
-      scrollContainer?.removeEventListener('scroll', onScroll);
-      window.removeEventListener('resize', onScroll);
+      sectionEl.removeEventListener('pointermove', handlePointerMove);
+      sectionEl.removeEventListener('pointerleave', handlePointerLeave);
+      window.removeEventListener('deviceorientation', handleOrientation, true);
+      window.removeEventListener('touchstart', handleFirstTouch);
     };
-  }, [onManifestoRevealChange]);
+  }, []);
 
   return (
     <section
       ref={sectionRef}
-      className={`hero-minimal ${isScrollActive ? 'is-scroll-active' : ''}`}
+      className="hero-minimal"
       data-theme={theme}
       aria-label="Pramuditha Nadun, Software Engineer and Visual Designer"
     >
@@ -158,7 +214,7 @@ export default function HeroSection({
                 className="hero-poster-btn hero-poster-btn--lime"
                 onClick={() => onNavigate?.('logic')}
               >
-                <span>Logic</span>
+                <span>Code</span>
                 <ArrowUpRight size={13} strokeWidth={2.5} />
               </button>
               <button

@@ -5,105 +5,106 @@ export interface AboutScrapbookSectionProps {
   onNavigate?: (page: PageType) => void;
 }
 
-export default function AboutScrapbookSection({
-  onNavigate: _onNavigate,
-}: AboutScrapbookSectionProps) {
+export default function AboutScrapbookSection(_props: AboutScrapbookSectionProps) {
   return (
-    <div id="about-dossier" className="about-editorial">
-      {/* 1. Acid-Lime & Black Square Suit Portrait Poster */}
-      <section className="about-poster" aria-label="Software Engineer Poster">
-        <div className="about-poster__inner">
-          <p className="about-poster__eyebrow">
-            <span>SOFTWARE ENGINEER | NUGEGODA, LK</span>
-            <span className="about-poster__asterisk" aria-hidden="true">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
-                <path
-                  d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9L4.9 19.1"
-                  stroke="currentColor"
-                  strokeWidth="2.8"
-                  strokeLinecap="round"
+    <section
+      id="about-dossier"
+      className="about-exhibit"
+      aria-label="About Pramuditha Nadun"
+    >
+      <div className="about-exhibit__tiles" aria-hidden="true" />
+
+      <div className="about-exhibit__inner">
+        {/* Single Unified Editorial Exhibition Grid */}
+        <div className="about-exhibit__grid">
+          {/* Left Column: Year, Condensed Title & Bio */}
+          <div className="about-exhibit__left">
+            <div className="about-exhibit__watermark" aria-hidden="true">
+              PN
+            </div>
+            <span className="about-exhibit__year">2026</span>
+            <h1 className="about-exhibit__heading">
+              <span>ENGINEER WITH</span>
+              <span className="about-exhibit__heading-sub">INTENTION</span>
+            </h1>
+            <p className="about-exhibit__bio">
+              Software Engineer on the LOLC Technologies Fusion X Team
+              (2024 - Present), building resilient core banking and enterprise
+              lending systems across React, TypeScript, Spring Boot, and
+              ArgoCD. Rooted in Mahinda College, Galle, combining structured
+              systems engineering with AI/ML pipelines, static analysis tooling,
+              and intentional visual design from Colombo, Sri Lanka.
+            </p>
+          </div>
+
+          {/* Center Column: Theme-Aligned Graduation Art + Education Context */}
+          <div className="about-exhibit__center">
+            <div className="about-exhibit__frame-wrap">
+              <div className="about-exhibit__frame-backing" aria-hidden="true" />
+              <figure className="about-exhibit__frame">
+                <img
+                  src="/images/about/westminster-graduate-2026.jpg"
+                  alt="Pramuditha Nadun, University of Westminster Graduate 2026 editorial illustration"
+                  className="about-exhibit__photo"
                 />
-              </svg>
-            </span>
-          </p>
-
-          <div className="about-poster__stage">
-            <div className="about-poster__lime-wedge" aria-hidden="true" />
-            <div className="about-poster__black-box" aria-hidden="true" />
-            <div className="about-poster__ribbon" aria-hidden="true">
-              <span className="about-poster__ribbon-line">FUSION X</span>
-              <span className="about-poster__ribbon-line">LOLC</span>
+              </figure>
             </div>
-            <div className="about-poster__portrait-wrap">
-              <img
-                src="/images/about/pramuditha-suit-cutout.png"
-                alt="Pramuditha Nadun — Software Engineer"
-                className="about-poster__portrait"
-                loading="lazy"
-              />
+
+            {/* Education & Stylized Map Tile */}
+            <div className="about-exhibit__context">
+              <div className="about-exhibit__context-text">
+                <h2 className="about-exhibit__context-title">
+                  UNIVERSITY OF WESTMINSTER · IIT COLOMBO
+                </h2>
+                <p className="about-exhibit__context-copy">
+                  BSc (Hons) Software Engineering (Upper Second Class,
+                  2022 - 2026). Graduate 2026, shipping production enterprise
+                  software alongside full-stack studies.
+                </p>
+              </div>
+
+              <div className="about-exhibit__map-card" aria-hidden="true">
+                <img
+                  src="/images/about/colombo-dark-map.jpg"
+                  alt="Colombo, Sri Lanka dark-mode map"
+                  className="about-exhibit__map-img"
+                />
+              </div>
             </div>
           </div>
 
-          <div className="about-poster__title-stack">
-            <h2 className="about-poster__giant">ENGINEER</h2>
-            <span className="about-poster__connector">WITH</span>
-            <p className="about-poster__wide">INTENTION</p>
-          </div>
-
-          <p className="about-poster__name">PRAMUDITHA NADUN</p>
-
-          <div className="about-poster__monogram" aria-hidden="true">
-            PN
-          </div>
-          <p className="about-poster__org">LOLC TECHNOLOGIES · FUSION X</p>
-          <p className="about-poster__org-sub">
-            BSc (HONS) SOFTWARE ENGINEERING · UOW / IIT COLOMBO
-          </p>
-        </div>
-      </section>
-
-      {/* 2. Matte-Charcoal Editorial Bio & Handwritten Signature */}
-      <section className="about-bio" aria-label="About Pramuditha Nadun">
-        <div className="about-editorial__inner">
-          <p className="about-editorial__handle">@PramudithaN</p>
-
-          <p className="about-editorial__copy">
-            Hey, my name is Pramuditha Nadun. I&rsquo;m a Software Engineer
-            based in Nugegoda, Sri Lanka.
-          </p>
-
-          <p className="about-editorial__copy">
-            My journey into software engineering began with curiosity for how
-            systems work under the hood. At first, it was the logic and
-            architecture that fascinated me &mdash; building scalable React,
-            TypeScript, and fintech products with the Fusion X team at LOLC
-            Technologies. Over time, that craft expanded into visual design,
-            motion, and human-centered interfaces where clean code meets
-            intentional aesthetics.
-          </p>
-
-          <div className="about-editorial__display" aria-hidden="true">
-            <span className="about-editorial__word about-editorial__word--top">
-              about
+          {/* Right Column: Editorial Italic Quote & Quick Dossier */}
+          <aside className="about-exhibit__right">
+            <span className="about-exhibit__quote-mark" aria-hidden="true">
+              &ldquo;
             </span>
-            <span className="about-editorial__word about-editorial__word--bottom">
-              me
-            </span>
-          </div>
+            <blockquote className="about-exhibit__quote">
+              Clean architecture and intentional design are two halves of the
+              same craft.
+            </blockquote>
+            <cite className="about-exhibit__cite">- PRAMUDITHA NADUN</cite>
 
-          <p className="about-editorial__copy">
-            Graduated with a BSc (Hons) Software Engineering (Upper Second Class)
-            from the University of Westminster / IIT Colombo, where I refined my
-            engineering fundamentals alongside progressing from Software
-            Engineering Intern (2022&ndash;2023) to Associate Software Engineer
-            (2023&ndash;2024) and Software Engineer (2024&ndash;Present).
-          </p>
-
-          <div className="about-editorial__signature-wrap">
-            <p className="about-editorial__signature">Pramuditha Nadun</p>
-          </div>
+            <dl className="about-exhibit__facts">
+              <div className="about-exhibit__fact">
+                <dt>CURRENT ROLE</dt>
+                <dd>Software Engineer, LOLC Fusion X</dd>
+              </div>
+              <div className="about-exhibit__fact">
+                <dt>EDUCATION</dt>
+                <dd>BSc (Hons) Software Engineering, UoW / IIT</dd>
+              </div>
+              <div className="about-exhibit__fact">
+                <dt>ALMA MATER</dt>
+                <dd>Mahinda College, Galle</dd>
+              </div>
+              <div className="about-exhibit__fact">
+                <dt>BASE</dt>
+                <dd>Colombo / Nugegoda, Sri Lanka</dd>
+              </div>
+            </dl>
+          </aside>
         </div>
-      </section>
-    </div>
+      </div>
+    </section>
   );
 }

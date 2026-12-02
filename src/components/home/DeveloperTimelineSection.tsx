@@ -9,11 +9,12 @@ export interface DeveloperTimelineSectionProps {
 interface RibbonMilestone {
   id: string;
   year: string;
-  metric: string;
+  shortTitle: string;
   role: string;
   org: string;
   description: string;
-  stack: string;
+  stack: readonly string[];
+  isPresent: boolean;
   x: number;
   y: number;
   labelPos: 'top' | 'bottom';
@@ -21,85 +22,76 @@ interface RibbonMilestone {
 
 const RIBBON_MILESTONES: readonly RibbonMilestone[] = [
   {
-    id: '2019',
-    year: '2019',
-    metric: 'First Code',
-    role: 'Early Foundations',
-    org: 'Mahinda College, Galle',
-    description:
-      'Wrote first lines of code, learning semantic HTML, CSS layouts, JavaScript fundamentals, and structured problem-solving.',
-    stack: 'HTML · CSS · JavaScript',
-    x: 360,
-    y: 332,
-    labelPos: 'top',
-  },
-  {
-    id: '2022',
+    id: 'trainee-2022',
     year: '2022',
-    metric: 'Trainee SE',
-    role: 'LOLC Fusion & BSc (Hons) SE',
-    org: 'LOLC Technologies · University of Westminster / IIT',
+    shortTitle: 'Trainee SE',
+    role: 'Joined LOLC Technologies as a Trainee',
+    org: 'LOLC Technologies · Fusion',
     description:
-      'Started BSc (Hons) Software Engineering and joined LOLC Fusion Team building React & TypeScript UI components, Java, Oracle Forms, and Jasper Reports.',
-    stack: 'Java · React · TypeScript · Oracle',
-    x: 505,
-    y: 378,
+      'Joined LOLC Technologies (Fusion Team) as a Trainee Software Engineer, building React & TypeScript UI components, Java modules, Oracle Forms, and Jasper Reports.',
+    stack: ['Java', 'React', 'TypeScript', 'Oracle'],
+    isPresent: false,
+    x: 345,
+    y: 334,
     labelPos: 'bottom',
   },
   {
-    id: '2023',
+    id: 'associate-2023',
     year: '2023',
-    metric: 'Associate SE',
-    role: 'Fusion X Enterprise Web',
-    org: 'LOLC Technologies · Fusion X Team',
+    shortTitle: 'Associate SE',
+    role: 'Associate Software Engineer',
+    org: 'LOLC Technologies · Fusion X',
     description:
-      'Delivered modular enterprise banking interfaces with React, Redux, and Ant Design while managing Jenkins CI/CD pipelines and release tagging.',
-    stack: 'React · Redux · AntD · Jenkins',
-    x: 655,
-    y: 268,
+      'Promoted to Associate Software Engineer on the Fusion X Team, delivering modular enterprise banking interfaces with React, Redux, and Ant Design alongside Jenkins CI/CD.',
+    stack: ['React', 'Redux', 'Ant Design', 'Jenkins'],
+    isPresent: false,
+    x: 615,
+    y: 232,
     labelPos: 'top',
   },
   {
-    id: '2024',
-    year: '2024',
-    metric: 'Software Eng',
-    role: 'Full-Stack Core Systems',
-    org: 'LOLC Technologies · Fusion X Team',
+    id: 'freelance-2023',
+    year: '2023 - Present',
+    shortTitle: 'Freelance Dev',
+    role: 'Freelance Full-Stack & Visual Developer',
+    org: 'Independent · Global Clients',
     description:
-      'Full-stack engineering across Spring Boot APIs, RBAC security, React Hooks/Forms, and QA/UAT/Prod deployments via Jenkins & ArgoCD.',
-    stack: 'Spring Boot · React · RBAC · ArgoCD',
-    x: 820,
-    y: 186,
-    labelPos: 'top',
+      'Designing and engineering custom web platforms, AI/ML portals, 3D desktop experiences, and high-contrast editorial brand systems for clients.',
+    stack: ['React', 'TypeScript', 'FastAPI', 'Supabase', 'Three.js'],
+    isPresent: true,
+    x: 615,
+    y: 232,
+    labelPos: 'bottom',
   },
   {
-    id: '2026',
-    year: '2025 - 2026',
-    metric: 'AI & OSS',
-    role: 'AI/ML Systems & Developer Tooling',
-    org: 'PetroCast · Brain Tumor Portal · VS Code Marketplace',
+    id: 'se-2025',
+    year: '2025 - Present',
+    shortTitle: 'Software Eng',
+    role: 'Software Engineer',
+    org: 'LOLC Technologies · Fusion X',
     description:
-      'Built FastAPI ML forecasting & clinical MRI portals alongside open-source tools including reminder.afk (3D Electron) and localization-check (AST linter).',
-    stack: 'Python · FastAPI · Electron · Three.js · AST',
-    x: 995,
-    y: 108,
+      'Engineering resilient core banking and enterprise lending systems across React, TypeScript, Spring Boot APIs, RBAC security, and ArgoCD deployments.',
+    stack: ['Spring Boot', 'React', 'TypeScript', 'RBAC', 'ArgoCD'],
+    isPresent: true,
+    x: 970,
+    y: 92,
     labelPos: 'top',
   },
 ];
 
 const FOCUS_PILLS = [
   { metric: '4+ yrs', label: 'Enterprise FinTech', accent: true },
+  { metric: '2 Active', label: 'Current Roles', accent: false },
   { metric: 'Full-Stack', label: 'React · Spring Boot', accent: false },
-  { metric: 'AI / ML', label: 'FastAPI · GRU · XGBoost', accent: false },
-  { metric: 'Tooling', label: 'Electron 3D · AST', accent: false },
+  { metric: 'Freelance', label: 'Web · AI · Design', accent: false },
 ];
 
 export default function DeveloperTimelineSection({
   theme,
 }: DeveloperTimelineSectionProps) {
-  const [activeId, setActiveId] = useState<string>('2026');
+  const [activeId, setActiveId] = useState<string>('se-2025');
   const activeMilestone =
-    RIBBON_MILESTONES.find((m) => m.id === activeId) ?? RIBBON_MILESTONES[4];
+    RIBBON_MILESTONES.find((m) => m.id === activeId) ?? RIBBON_MILESTONES[3];
 
   return (
     <section
@@ -115,8 +107,8 @@ export default function DeveloperTimelineSection({
               Developer <em>Journey</em>
             </h2>
             <p className="dev-ribbon__subtitle">
-              From early web fundamentals in 2019 to enterprise FinTech
-              engineering, AI/ML pipelines, and open-source developer tools.
+              From joining LOLC Fusion as a Trainee in 2022 to Software Engineer
+              at Fusion X and Freelance Developer today.
             </p>
           </div>
 
@@ -133,211 +125,263 @@ export default function DeveloperTimelineSection({
           </div>
         </header>
 
-        {/* Desktop / Tablet: Sculptural 3D Curved & Twisted Paper Ribbon */}
+        {/* Desktop / Tablet: Seamless Sculptural 3D Curved Ribbon */}
         <div className="dev-ribbon__graphic-wrap">
           <svg
             className="dev-ribbon__svg"
-            viewBox="0 0 1120 480"
+            viewBox="0 0 1120 455"
             preserveAspectRatio="xMidYMid meet"
             role="img"
-            aria-label="Rising 3D curved ribbon timeline from 2019 to 2026"
+            aria-label="Rising 3D curved ribbon timeline from 2022 to Present"
           >
             <defs>
-              <filter id="ribbonShadow" x="-15%" y="-15%" width="130%" height="145%">
+              <filter id="ribbonShadow" x="-12%" y="-15%" width="124%" height="145%">
                 <feGaussianBlur stdDeviation="14" />
               </filter>
               <linearGradient id="ribbonFront" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0%" stopColor="#121316" />
-                <stop offset="32%" stopColor="#262930" />
-                <stop offset="68%" stopColor="#1b1d22" />
-                <stop offset="100%" stopColor="#353942" />
+                <stop offset="0%" stopColor="#101216" />
+                <stop offset="35%" stopColor="#1e222a" />
+                <stop offset="70%" stopColor="#171a21" />
+                <stop offset="100%" stopColor="#2a2f3a" />
               </linearGradient>
-              <linearGradient id="ribbonUnder" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stopColor="#050506" />
-                <stop offset="100%" stopColor="#14161a" />
-              </linearGradient>
-              <linearGradient id="ribbonTwist" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor="#464b55" />
-                <stop offset="100%" stopColor="#17191e" />
+              <linearGradient id="ribbonRim" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stopColor="rgba(255,255,255,0.22)" />
+                <stop offset="55%" stopColor="rgba(32,68,255,0.55)" />
+                <stop offset="100%" stopColor="rgba(200,255,0,0.85)" />
               </linearGradient>
             </defs>
 
-            {/* Soft Directional Cast Shadow */}
+            {/* Soft Directional Cast Shadow (Slimmer Start -> Wider End Pointer) */}
             <path
-              d="M 16 378 L 285 378 C 332 378, 344 358, 368 358 C 415 358, 455 414, 508 414 C 562 414, 600 302, 658 302 C 718 302, 765 218, 824 218 C 890 218, 940 144, 1004 140 L 1068 154 L 1044 184 C 962 178, 902 256, 824 256 C 756 256, 712 342, 654 342 C 594 342, 558 446, 505 446 C 452 446, 412 396, 360 396 C 330 396, 314 416, 285 416 L 16 416 Z"
+              d="M 16 326 L 228 326 C 272 326, 292 350, 335 350 C 415 350, 470 268, 550 268 C 635 268, 688 184, 770 184 C 855 184, 912 100, 990 98 L 1084 114 L 1048 160 C 984 150, 918 228, 770 228 C 688 228, 635 306, 550 306 C 470 306, 415 380, 335 380 C 292 380, 272 350, 228 350 L 16 350 Z"
               fill="rgba(10, 10, 11, 0.22)"
               filter="url(#ribbonShadow)"
             />
 
-            {/* Back / Underside Twist Faces (creates physical 3D ribbon folds) */}
-            {/* Fold 1: Left bar -> 2019 twist */}
+            {/* Main Seamless Sculptural 3D Ribbon Body (Slim 22px Start -> Wide 58px End Pointer) */}
             <path
-              d="M 275 322 C 318 322, 336 346, 368 346 C 344 366, 318 366, 275 366 Z"
-              fill="url(#ribbonUnder)"
-            />
-            {/* Fold 2: 2022 valley underside */}
-            <path
-              d="M 480 374 C 500 392, 524 392, 548 364 C 526 376, 500 376, 480 356 Z"
-              fill="url(#ribbonUnder)"
-            />
-            {/* Fold 3: 2023 crest twist */}
-            <path
-              d="M 632 268 C 655 256, 682 262, 706 278 C 682 288, 654 286, 632 292 Z"
-              fill="url(#ribbonTwist)"
-            />
-            {/* Fold 4: 2024 -> 2026 upper twist */}
-            <path
-              d="M 968 106 C 998 98, 1034 108, 1068 122 L 1042 146 C 1012 134, 984 126, 956 130 Z"
-              fill="url(#ribbonUnder)"
-            />
-
-            {/* Main Continuous Curved 3D Ribbon Body */}
-            <path
-              d="M 0 322 L 278 322 C 316 322, 332 332, 360 332 C 414 332, 452 378, 505 378 C 562 378, 598 268, 655 268 C 718 268, 762 186, 820 186 C 888 186, 938 108, 995 108 L 1068 122 L 1042 146 C 986 136, 902 222, 824 222 C 762 222, 718 304, 656 304 C 598 304, 560 412, 505 412 C 450 412, 410 364, 360 364 C 330 364, 314 366, 278 366 L 0 366 Z"
+              d="M 0 314 L 228 314 C 272 314, 292 336, 335 336 C 415 336, 470 254, 550 254 C 635 254, 688 170, 770 170 C 855 170, 912 86, 990 84 L 1094 102 L 1048 148 C 984 138, 918 214, 770 214 C 688 214, 635 292, 550 292 C 470 292, 415 364, 335 364 C 292 364, 272 336, 228 336 L 0 336 Z"
               fill="url(#ribbonFront)"
             />
 
-            {/* Crisp Top Rim Highlight */}
+            {/* Subtle 3D Bottom Bevel Edge */}
             <path
-              d="M 0 322 L 278 322 C 316 322, 332 332, 360 332 C 414 332, 452 378, 505 378 C 562 378, 598 268, 655 268 C 718 268, 762 186, 820 186 C 888 186, 938 108, 995 108 L 1068 122"
+              d="M 0 335 L 228 335 C 272 335, 292 363, 335 363 C 415 363, 470 291, 550 291 C 635 291, 688 213, 770 213 C 918 213, 984 137, 1048 147"
               fill="none"
-              stroke="rgba(255, 255, 255, 0.28)"
-              strokeWidth="1.2"
+              stroke="rgba(0, 0, 0, 0.55)"
+              strokeWidth="4"
+              strokeLinecap="round"
             />
 
-            {/* Left Ribbon Bar Text (safely inside 0..278) */}
-            <text
-              x="28"
-              y="341"
-              fill="#f4f4f2"
-              fontSize="9.5"
-              fontWeight="700"
-              letterSpacing="0.06em"
-            >
-              PRAMUDITHA NADUN
-            </text>
-            <text
-              x="28"
-              y="355"
-              fill="#c8ff00"
-              fontSize="8.2"
-              fontWeight="600"
-              letterSpacing="0.1em"
-            >
-              ENGINEERING GROWTH (2019 - 2026)
+            {/* Crisp Luminous Top Rim Highlight */}
+            <path
+              d="M 0 315 L 228 315 C 272 315, 292 337, 335 337 C 415 337, 470 255, 550 255 C 635 255, 688 171, 770 171 C 855 171, 912 87, 990 85 L 1092 102"
+              fill="none"
+              stroke="url(#ribbonRim)"
+              strokeWidth="2.4"
+              strokeLinecap="round"
+            />
+
+            {/* Sculpted Arrow Pointer Accent at End Tip */}
+            <path
+              d="M 1068 97 L 1094 102 L 1064 132"
+              fill="none"
+              stroke="#c8ff00"
+              strokeWidth="2.5"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+
+            {/* Left Ribbon Brand Tag */}
+            <text x="14" y="328" className="dev-ribbon__bar-name">
+              PRAMUDITHA · 2022 - PRESENT
             </text>
 
-            {/* Interactive Milestone Nodes, Metrics & Years */}
+            {/* Interactive Milestone Nodes */}
             {RIBBON_MILESTONES.map((m) => {
               const isActive = m.id === activeId;
-              const dotY = m.labelPos === 'top' ? m.y - 26 : m.y + 44;
-              const textY = m.labelPos === 'top' ? m.y - 46 : m.y + 72;
+              const isBottom = m.labelPos === 'bottom';
+              const nodeY = m.y;
+              const isShared2023 = m.x === 615;
+              const stemTop = isBottom ? nodeY + 46 : nodeY - 6;
+              const stemBottom = 418;
+              const labelY = isBottom
+                ? nodeY + (isShared2023 ? 92 : 76)
+                : nodeY - (isShared2023 ? 42 : 28);
+              const showBaselineYear = m.id !== 'freelance-2023';
+              const baselineYearText = isShared2023 ? '2023' : m.year;
 
               return (
                 <g
                   key={m.id}
-                  className={`dev-ribbon__node ${isActive ? 'is-active' : ''}`}
+                  className={`dev-ribbon__node ${isActive ? 'is-active' : ''} ${
+                    m.isPresent ? 'is-present' : ''
+                  }`}
                   onClick={() => setActiveId(m.id)}
+                  onMouseEnter={() => setActiveId(m.id)}
+                  role="button"
+                  tabIndex={0}
+                  aria-label={`${m.year}: ${m.role} at ${m.org}`}
                   onKeyDown={(e) => {
                     if (e.key === 'Enter' || e.key === ' ') {
                       e.preventDefault();
                       setActiveId(m.id);
                     }
                   }}
-                  role="button"
-                  tabIndex={0}
-                  aria-label={`${m.year}: ${m.role}`}
-                  aria-pressed={isActive}
                 >
-                  {/* Vertical Dashed Guide to Baseline Year */}
-                  <line
-                    x1={m.x}
-                    y1={m.y}
-                    x2={m.x}
-                    y2="444"
-                    stroke={isActive ? '#2044ff' : 'rgba(10, 10, 11, 0.14)'}
-                    strokeWidth={isActive ? '1.5' : '1'}
-                    strokeDasharray="3 3"
-                  />
-
-                  {/* Hit Area */}
-                  <circle cx={m.x} cy={dotY} r="28" fill="transparent" />
-
-                  {/* Active Halo */}
-                  {isActive && (
-                    <circle
-                      cx={m.x}
-                      cy={dotY}
-                      r="11"
-                      fill="rgba(200, 255, 0, 0.35)"
+                  {/* Vertical Guide Line to Year (rendered once per X column) */}
+                  {showBaselineYear && (
+                    <line
+                      x1={m.x}
+                      y1={stemTop}
+                      x2={m.x}
+                      y2={stemBottom}
+                      stroke={
+                        m.isPresent || isShared2023
+                          ? 'rgba(32, 68, 255, 0.5)'
+                          : 'rgba(10, 10, 11, 0.16)'
+                      }
+                      strokeWidth={isActive ? '1.6' : '1.1'}
+                      strokeDasharray="3 4"
                     />
                   )}
 
-                  {/* Node Dot */}
-                  <circle
-                    cx={m.x}
-                    cy={dotY}
-                    r={isActive ? '6' : '4'}
-                    fill={isActive ? '#c8ff00' : '#0a0a0b'}
-                    stroke="#0a0a0b"
-                    strokeWidth={isActive ? '2' : '0'}
-                  />
+                  {/* Precision Outer Pointer Ring */}
+                  {(!isShared2023 || m.isPresent) && (
+                    <>
+                      <circle
+                        cx={m.x}
+                        cy={nodeY}
+                        r={m.isPresent ? (isActive ? 16 : 13) : isActive ? 11 : 9}
+                        fill={
+                          m.isPresent
+                            ? 'rgba(200, 255, 0, 0.24)'
+                            : 'rgba(255, 255, 255, 0.15)'
+                        }
+                        stroke={
+                          m.isPresent
+                            ? '#c8ff00'
+                            : isActive
+                              ? '#2044ff'
+                              : 'rgba(10, 10, 11, 0.35)'
+                        }
+                        strokeWidth="1.6"
+                      />
+                      <circle
+                        cx={m.x}
+                        cy={nodeY}
+                        r={m.isPresent ? 6 : 4.5}
+                        fill={m.isPresent ? '#c8ff00' : '#0a0a0b'}
+                        stroke="#f4f4f2"
+                        strokeWidth="2.2"
+                      />
+                    </>
+                  )}
 
-                  {/* Metric Label */}
+                  {/* PRESENT Badge Above or Below Present Roles */}
+                  {m.isPresent && (
+                    <g
+                      transform={`translate(${m.x}, ${
+                        isBottom ? labelY + 22 : labelY - 28
+                      })`}
+                    >
+                      <rect
+                        x="-36"
+                        y="-10"
+                        width="72"
+                        height="18"
+                        rx="2"
+                        fill="#0a0a0b"
+                      />
+                      <circle cx="-23" cy="-1" r="3" fill="#c8ff00" />
+                      <text
+                        x="6"
+                        y="3"
+                        textAnchor="middle"
+                        className="dev-ribbon__present-badge"
+                      >
+                        PRESENT
+                      </text>
+                    </g>
+                  )}
+
+                  {/* Short Role Title */}
                   <text
                     x={m.x}
-                    y={textY}
+                    y={labelY}
                     textAnchor="middle"
-                    className="dev-ribbon__metric"
+                    className={`dev-ribbon__metric ${
+                      m.isPresent ? 'is-present' : ''
+                    }`}
                   >
-                    {m.metric}
+                    {m.shortTitle}
                   </text>
 
-                  {/* Baseline Year */}
-                  <text
-                    x={m.x}
-                    y="466"
-                    textAnchor="middle"
-                    className="dev-ribbon__year"
-                  >
-                    {m.year}
-                  </text>
+                  {/* Year Label Along Baseline (single unified 2023 marker) */}
+                  {showBaselineYear && (
+                    <text
+                      x={m.x}
+                      y="438"
+                      textAnchor="middle"
+                      className={`dev-ribbon__year ${
+                        m.isPresent || isShared2023 ? 'is-present' : ''
+                      }`}
+                    >
+                      {baselineYearText}
+                    </text>
+                  )}
                 </g>
               );
             })}
           </svg>
         </div>
 
-        {/* Mobile Responsive Curved Rail (<= 720px, zero horizontal overflow) */}
-        <div className="dev-ribbon__mobile-list" role="list">
+        {/* Mobile Vertical Fallback */}
+        <div className="dev-ribbon__mobile-list">
           {RIBBON_MILESTONES.map((m) => {
             const isActive = m.id === activeId;
             return (
               <button
                 key={m.id}
                 type="button"
-                role="listitem"
-                className={`dev-ribbon__mobile-item ${isActive ? 'is-active' : ''}`}
+                className={`dev-ribbon__mobile-item ${isActive ? 'is-active' : ''} ${
+                  m.isPresent ? 'is-present' : ''
+                }`}
                 onClick={() => setActiveId(m.id)}
               >
-                <span className="dev-ribbon__mobile-dot" aria-hidden="true" />
                 <span className="dev-ribbon__mobile-year">{m.year}</span>
-                <span className="dev-ribbon__mobile-metric">{m.metric}</span>
-                <span className="dev-ribbon__mobile-org">{m.org}</span>
+                <span className="dev-ribbon__mobile-metric">{m.shortTitle}</span>
+                {m.isPresent && (
+                  <span className="dev-ribbon__step-present">PRESENT</span>
+                )}
               </button>
             );
           })}
         </div>
 
-        {/* Selected Milestone Detail Strip */}
-        <div className="dev-ribbon__detail" role="region" aria-live="polite">
+        {/* Active Milestone Detail Bar */}
+        <div
+          className={`dev-ribbon__detail-card ${
+            activeMilestone.isPresent ? 'is-present' : ''
+          }`}
+          aria-live="polite"
+        >
           <div className="dev-ribbon__detail-head">
             <span className="dev-ribbon__detail-year">{activeMilestone.year}</span>
-            <h3 className="dev-ribbon__detail-role">{activeMilestone.role}</h3>
+            {activeMilestone.isPresent && (
+              <span className="dev-ribbon__detail-present">PRESENT ROLE</span>
+            )}
+            <strong className="dev-ribbon__detail-role">{activeMilestone.role}</strong>
             <span className="dev-ribbon__detail-org">{activeMilestone.org}</span>
           </div>
           <p className="dev-ribbon__detail-desc">{activeMilestone.description}</p>
-          <span className="dev-ribbon__detail-stack">{activeMilestone.stack}</span>
+          <div className="dev-ribbon__detail-stack">
+            {activeMilestone.stack.map((tech) => (
+              <span key={tech} className="dev-ribbon__detail-chip">
+                {tech}
+              </span>
+            ))}
+          </div>
         </div>
       </div>
     </section>

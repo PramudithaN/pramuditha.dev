@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
 import { AnimatePresence, LayoutGroup, motion } from 'motion/react';
 import { Plus, X } from 'lucide-react';
 import type { TestimonialItem } from '../../types';
@@ -55,66 +55,8 @@ export default function TestimonialsMarquee({
   testimonials,
 }: TestimonialsMarqueeProps) {
   const [activeIdx, setActiveIdx] = useState<number | null>(null);
-  const [isPinned, setIsPinned] = useState<boolean>(false);
-  const stageRef = useRef<HTMLDivElement>(null);
-  const lastScrollStepRef = useRef<number>(-1);
 
   const total = testimonials?.length ?? 0;
-
-  // Scroll-driven progression through testimonials while section is in view (unless manually pinned)
-  useEffect(() => {
-    if (total === 0) return;
-    const stageEl = stageRef.current;
-    if (!stageEl) return;
-
-    const scrollContainer =
-      stageEl.closest<HTMLElement>('.scroll-container') ??
-      document.querySelector<HTMLElement>('.scroll-container');
-
-    let rafId = 0;
-
-    const updateFromScroll = () => {
-      rafId = 0;
-      if (isPinned) return;
-
-      const rect = stageEl.getBoundingClientRect();
-      const vh = window.innerHeight || 1;
-
-      // Only activate scroll-stepping when the stage is actively crossing the center band of viewport
-      if (rect.top > vh * 0.62 || rect.bottom < vh * 0.25) {
-        if (lastScrollStepRef.current !== -1) {
-          lastScrollStepRef.current = -1;
-          setActiveIdx(null);
-        }
-        return;
-      }
-
-      const progress = Math.max(
-        0,
-        Math.min(0.999, (vh * 0.62 - rect.top) / (vh * 0.55 + rect.height * 0.45))
-      );
-      const nextStep = Math.min(total - 1, Math.floor(progress * total));
-      if (nextStep !== lastScrollStepRef.current) {
-        lastScrollStepRef.current = nextStep;
-        setActiveIdx(nextStep);
-      }
-    };
-
-    const onScroll = () => {
-      if (!rafId) {
-        rafId = window.requestAnimationFrame(updateFromScroll);
-      }
-    };
-
-    scrollContainer?.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('scroll', onScroll, { passive: true });
-
-    return () => {
-      if (rafId) window.cancelAnimationFrame(rafId);
-      scrollContainer?.removeEventListener('scroll', onScroll);
-      window.removeEventListener('scroll', onScroll);
-    };
-  }, [total, isPinned]);
 
   if (!testimonials || total === 0) return null;
 
@@ -127,19 +69,7 @@ export default function TestimonialsMarquee({
       : [];
 
   const handleSelectBubble = (idx: number) => {
-    if (isPinned && activeIdx === idx) {
-      setIsPinned(false);
-      setActiveIdx(null);
-      return;
-    }
-    setActiveIdx(idx);
-    setIsPinned(true);
-  };
-
-  const handleHoverBubble = (idx: number) => {
-    if (!isPinned) {
-      setActiveIdx(idx);
-    }
+    setActiveIdx((prev) => (prev === idx ? null : idx));
   };
 
   const BUBBLE_SPRING = {
@@ -152,7 +82,6 @@ export default function TestimonialsMarquee({
   return (
     <LayoutGroup id="testimonials-cluster">
       <div
-        ref={stageRef}
         className="cluster-testimonials"
         role="region"
         aria-label="Colleague and client testimonials"
@@ -176,10 +105,8 @@ export default function TestimonialsMarquee({
                     <button
                       type="button"
                       className="cluster-node__trigger"
-                      onMouseEnter={() => handleHoverBubble(idx)}
-                      onFocus={() => handleHoverBubble(idx)}
                       onClick={() => handleSelectBubble(idx)}
-                      aria-label={`${t.name} (${t.role}). Hover or click to view comment`}
+                      aria-label={`${t.name} (${t.role}). Click to view comment`}
                     >
                       <motion.span
                         layoutId={`testimonial-circle-${itemKey}`}
@@ -258,16 +185,15 @@ export default function TestimonialsMarquee({
                     {secondaryItems.map(({ item, idx }, subIdx) => {
                       const subKey = item.id || `${item.name}-${idx}`;
                       const count = secondaryItems.length;
-                      const startDeg = count <= 2 ? 158 : 184;
-                      const endDeg = count <= 2 ? 122 : 96;
+                      const startDeg = count <= 2 ? 168 : 184;
+                      const endDeg = count <= 2 ? 112 : 96;
                       const deg =
                         count === 1
                           ? 142
                           : startDeg - (subIdx / (count - 1)) * (startDeg - endDeg);
                       const rad = (deg * Math.PI) / 180;
-                      const orbitRadius = 110;
-                      const arcX = Math.round(Math.cos(rad) * orbitRadius);
-                      const arcY = Math.round(Math.sin(rad) * orbitRadius);
+                      const arcCos = Math.cos(rad).toFixed(4);
+                      const arcSin = Math.sin(rad).toFixed(4);
 
                       return (
                         <button
@@ -278,13 +204,10 @@ export default function TestimonialsMarquee({
                           className="cluster-sub-bubble"
                           style={
                             {
-                              '--arc-x': `${arcX}px`,
-                              '--arc-y': `${arcY}px`,
+                              '--arc-x': `calc(${arcCos} * var(--orbit-radius, 110px))`,
+                              '--arc-y': `calc(${arcSin} * var(--orbit-radius, 110px))`,
                             } as React.CSSProperties
                           }
-                          onMouseEnter={() => {
-                            if (!isPinned) setActiveIdx(idx);
-                          }}
                           onClick={() => handleSelectBubble(idx)}
                           aria-label={`View testimonial from ${item.name}`}
                           title={item.name}
@@ -328,10 +251,7 @@ export default function TestimonialsMarquee({
                   <button
                     type="button"
                     className="cluster-node__popover-close"
-                    onClick={() => {
-                      setIsPinned(false);
-                      setActiveIdx(null);
-                    }}
+                    onClick={() => setActiveIdx(null)}
                     aria-label="Collapse testimonial"
                   >
                     <X size={13} />

@@ -1,39 +1,87 @@
-import type { RefObject } from 'react';
-import { Icon } from '@iconify/react';
+import { useState, type RefObject } from 'react';
+import { ArrowUpRight } from 'lucide-react';
 import type { PageType, ThemeMode, PortfolioContent } from '../../types';
 import SubpageHeader from '../common/SubpageHeader';
 import ScrollToTopButton from '../common/ScrollToTopButton';
 import TestimonialsEditorialSection from '../home/TestimonialsEditorialSection';
 import SignatureFooterSection from '../home/SignatureFooterSection';
-import { skillsList } from '../../constants/skills';
 import { EXTERNAL_LINKS } from '../../constants/links';
 import { useScrollTop } from '../../hooks/useScrollTop';
 import '../../styles/logic-terminal.css';
 
 interface LogicViewProps {
   theme: ThemeMode;
-  onToggleTheme: (event?: React.MouseEvent<HTMLElement> | MouseEvent | { clientX?: number; clientY?: number }) => void;
+  onToggleTheme: (
+    event?:
+      | React.MouseEvent<HTMLElement>
+      | MouseEvent
+      | { clientX?: number; clientY?: number }
+  ) => void;
   onNavigate: (page: PageType) => void;
   portfolioContent: PortfolioContent;
   subpageRef: RefObject<HTMLDivElement | null>;
 }
 
-const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Dec'] as const;
-
-/**
- * Deterministic 5x4 activity levels (0..4) per month recreating the glowing green matrix.
- */
-function getMonthCells(monthIdx: number): readonly number[] {
-  const isTrailing = monthIdx === 10; // Dec muted/upcoming
-  return Array.from({ length: 20 }, (_, i) => {
-    if (isTrailing) return 0;
-    const hash = (monthIdx * 31 + i * 17 + (i % 5) * 13) % 11;
-    if (hash <= 1) return 1;
-    if (hash <= 4) return 2;
-    if (hash <= 8) return 3;
-    return 4;
-  });
+interface ConsoleSystem {
+  id: string;
+  tab: string;
+  name: string;
+  org: string;
+  summary: string;
+  lines: readonly string[];
+  stack: readonly string[];
+  url: string;
 }
+
+const CONSOLE_SYSTEMS: readonly ConsoleSystem[] = [
+  {
+    id: 'fusion-x',
+    tab: 'Enterprise',
+    name: 'Fusion X Core Banking',
+    org: 'LOLC Technologies · 2022 - Present',
+    summary:
+      'Core banking and enterprise lending platform built across React, TypeScript, Spring Boot, and ArgoCD.',
+    lines: [
+      'Initializing core_banking_cluster...',
+      'Verifying RBAC & OAuth2 guards... OK',
+      '>> Ready for production',
+    ],
+    stack: ['React', 'TypeScript', 'Spring Boot', 'ArgoCD'],
+    url: EXTERNAL_LINKS.GITHUB,
+  },
+  {
+    id: 'petrocast',
+    tab: 'AI / ML',
+    name: 'PetroCast & Clinical MRI',
+    org: 'FastAPI · Forecasting & Vision',
+    summary:
+      'Brent crude forecasting (XGBoost, GRU, FinBERT) and deep-learning MRI brain tumor classification.',
+    lines: [
+      'Loading FastAPI worker...',
+      'Hydrating GRU + XGBoost ensemble... OK',
+      '>> Pipeline online',
+    ],
+    stack: ['Python', 'FastAPI', 'XGBoost', 'GRU'],
+    url: 'https://github.com/PramudithaN',
+  },
+  {
+    id: 'tooling',
+    tab: 'Tooling',
+    name: 'localization-check & reminder.afk',
+    org: 'VS Code · Electron 3D',
+    summary:
+      'AST-based static analysis for VS Code and a 3D Three.js + Electron desktop wellness app.',
+    lines: [
+      'Parsing TypeScript AST nodes...',
+      'Scanning hardcoded UI strings... 0 issues',
+      '>> Tooling suite active',
+    ],
+    stack: ['TypeScript', 'AST', 'Electron', 'Three.js'],
+    url: 'https://github.com/PramudithaN',
+  },
+];
+
+const KEYCAP_ROWS = [14, 14, 13, 12] as const;
 
 export default function LogicView({
   theme,
@@ -43,172 +91,219 @@ export default function LogicView({
   subpageRef,
 }: LogicViewProps) {
   const { showScrollTop, scrollToTop } = useScrollTop('logic', subpageRef);
+  const [activeSystemId, setActiveSystemId] = useState<string>('fusion-x');
 
-  const visibleLogicExperience = portfolioContent.logicExperience.filter((e) => !e.hidden);
+  const visibleLogicExperience = portfolioContent.logicExperience.filter(
+    (e) => !e.hidden
+  );
+  const activeSystem =
+    CONSOLE_SYSTEMS.find((s) => s.id === activeSystemId) ?? CONSOLE_SYSTEMS[0];
 
   return (
-    <>
-      <div
-        ref={subpageRef as RefObject<HTMLDivElement>}
-        className={`subpage-container logic-terminal ${theme}-theme`}
-      >
-        <div className="subpage-scroll-content">
-          <SubpageHeader
-            theme={theme}
-            onToggleTheme={onToggleTheme}
-            onNavigateHome={() => onNavigate('home')}
-            onBack={() => onNavigate('home')}
-            currentPage="logic"
-            onNavigate={onNavigate}
-            centerText="Logic & Systems"
-          />
+    <div
+      ref={subpageRef as RefObject<HTMLDivElement>}
+      className={`subpage-container code-subpage ${theme}-theme`}
+    >
+      <div className="subpage-scroll-content">
+        <SubpageHeader
+          theme={theme}
+          onToggleTheme={onToggleTheme}
+          onNavigateHome={() => onNavigate('home')}
+          onBack={() => onNavigate('home')}
+          currentPage="logic"
+          onNavigate={onNavigate}
+        />
 
-          <div className="logic-terminal__wrap">
-            {/* 1. Terminal Hero */}
-            <section className="logic-terminal__hero" aria-label="Logic & Systems Hero">
-              {/* Crisp Line-Art Developer Emblem */}
-              <svg
-                className="logic-terminal__avatar"
-                viewBox="0 0 64 64"
-                fill="none"
-                aria-hidden="true"
-              >
-                <circle cx="32" cy="30" r="18" stroke="currentColor" strokeWidth="2.4" fill="#141614" />
-                <path
-                  d="M17 24C21 14 43 14 47 24"
-                  stroke="currentColor"
-                  strokeWidth="2.4"
-                  strokeLinecap="round"
-                />
-                <rect x="21" y="26" width="8" height="5" rx="1.5" stroke="currentColor" strokeWidth="1.8" />
-                <rect x="35" y="26" width="8" height="5" rx="1.5" stroke="currentColor" strokeWidth="1.8" />
-                <line x1="29" y1="28.5" x2="35" y2="28.5" stroke="currentColor" strokeWidth="1.8" />
-                <path d="M27 38Q32 41 37 38" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-              </svg>
+        <main className="code-showcase">
+          {/* 1. Minimal Dark Studio Hardware Hero */}
+          <section className="code-hero" aria-label="Code Engineering Studio">
+            <div className="code-hero__top-bar">
+              <span className="code-hero__dot" aria-hidden="true" />
+              <span className="code-hero__explore">Explore &darr;</span>
+              <span className="code-hero__dot" aria-hidden="true" />
+            </div>
 
-              <h1 className="logic-terminal__title-row">
-                <span>logic_systems</span>
-                <span className="logic-terminal__cursor" aria-hidden="true" />
-              </h1>
+            <div className="code-laptop" aria-hidden="true">
+              <div className="code-laptop__screen">
+                <div className="code-laptop__screen-glow">
+                  <span>{`{ CODE }`} // workspace_ready</span>
+                </div>
+              </div>
+              <div className="code-laptop__deck">
+                <div className="code-laptop__keyboard">
+                  {KEYCAP_ROWS.map((count, rIdx) => (
+                    <div key={rIdx} className="code-laptop__key-row">
+                      {Array.from({ length: count }, (_, kIdx) => (
+                        <span key={kIdx} className="code-laptop__key" />
+                      ))}
+                    </div>
+                  ))}
+                </div>
+                <div className="code-laptop__sticker--br">{`{ </> }`}</div>
+                <div className="code-laptop__trackpad" />
+              </div>
+            </div>
+          </section>
 
-              <p className="logic-terminal__lead">
-                Software Engineer · LOLC Fusion X.
-                <br />
-                Clean architecture. It works.
+          {/* 2. Calm Editorial Statement */}
+          <section className="code-statement" aria-label="Engineering Philosophy">
+            <div className="code-statement__meta">
+              <span className="code-brand-mark">
+                <span className="code-brand-mark__brace">{`{`}</span> CODE{' '}
+                <span className="code-brand-mark__brace">{`}`}</span>
+              </span>
+              <span className="code-year-tag">2022 - 2026</span>
+            </div>
+
+            <h1 className="code-statement__headline">
+              Precision in engineering,
+              <br />
+              focused on resilient code.
+            </h1>
+
+            <div className="code-statement__cols">
+              <p>
+                Software Engineer at LOLC Technologies (Fusion X), architecting
+                core banking and lending systems with clean TypeScript and
+                Spring Boot architecture.
               </p>
-
-              <p className="logic-terminal__comment">
-                // Full-stack engineer building React, TypeScript, Spring Boot &amp; CI/CD systems — plus open-source developer tools.
+              <p>
+                Combining enterprise reliability with AI/ML forecasting engines
+                and static-analysis developer tooling.
               </p>
+            </div>
+          </section>
 
-              <div className="logic-terminal__actions">
+          {/* 3. Minimal Dark Console Showcase */}
+          <section className="code-console-wrap" aria-label="Interactive System Console">
+            <div className="code-console">
+              <header className="code-console__bar">
+                <span className="code-console__logo">
+                  <span className="code-brand-mark__brace">{`{`}</span> CODE{' '}
+                  <span className="code-brand-mark__brace">{`}`}</span>
+                </span>
+                <div className="code-console__tabs" role="tablist" aria-label="Systems">
+                  {CONSOLE_SYSTEMS.map((sys) => {
+                    const isActive = sys.id === activeSystem.id;
+                    return (
+                      <button
+                        key={sys.id}
+                        type="button"
+                        role="tab"
+                        aria-selected={isActive}
+                        className={`code-console__tab ${isActive ? 'is-active' : ''}`}
+                        onClick={() => setActiveSystemId(sys.id)}
+                      >
+                        {sys.tab}
+                      </button>
+                    );
+                  })}
+                </div>
                 <a
                   href={EXTERNAL_LINKS.GITHUB}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="logic-terminal__btn logic-terminal__btn--solid"
+                  className="code-console__gh"
                 >
-                  [ view on github ]
+                  GitHub <ArrowUpRight size={12} />
                 </a>
-              </div>
-            </section>
+              </header>
 
-            {/* 2. Quote + Glowing Green 12-Month Contribution Matrix */}
-            <section className="logic-terminal__matrix-section" aria-label="Engineering Consistency">
-              <h2 className="logic-terminal__quote-title">
-                Do things that make time disappear,
-              </h2>
-              <p className="logic-terminal__quote-sub">
-                If you forget your surroundings while doing it, that&apos;s probably what your soul actually craves.
-              </p>
-
-              <div className="logic-terminal__months-scroll">
-                <div className="logic-terminal__months">
-                  {MONTHS.map((month, mIdx) => (
-                    <div key={month} className="logic-terminal__month">
-                      <span className="logic-terminal__month-label">{month}</span>
-                      <div className="logic-terminal__month-grid" aria-hidden="true">
-                        {getMonthCells(mIdx).map((lvl, cIdx) => (
-                          <span
-                            key={cIdx}
-                            className={`logic-terminal__cell ${
-                              lvl > 0 ? `logic-terminal__cell--${lvl}` : ''
-                            }`}
-                          />
-                        ))}
-                      </div>
-                      <span className="logic-terminal__month-label">{month}</span>
+              <div className="code-console__body">
+                <div className="code-console__terminal" aria-live="polite">
+                  {activeSystem.lines.map((line, idx) => (
+                    <div
+                      key={`${activeSystem.id}-${idx}`}
+                      className={`code-console__line ${
+                        line.startsWith('>>') ? 'is-accent' : ''
+                      }`}
+                    >
+                      {line}
                     </div>
                   ))}
+                  <div className="code-console__cursor-line">
+                    <span>&gt; inspect --module {activeSystem.id}</span>
+                    <span className="code-console__cursor" aria-hidden="true" />
+                  </div>
                 </div>
-              </div>
-            </section>
 
-            {/* 3. Experience */}
-            <section aria-label="Software Engineering Experience">
-              <div className="logic-terminal__section-head">
-                <h2 className="logic-terminal__section-kicker">// 01 · EXPERIENCE</h2>
-                <span className="logic-terminal__section-meta">LOLC Technologies · Fusion X</span>
+                <aside className="code-console__right">
+                  <span className="code-console__spec-org">{activeSystem.org}</span>
+                  <h2 className="code-console__spec-title">{activeSystem.name}</h2>
+                  <p className="code-console__spec-copy">{activeSystem.summary}</p>
+                  <div className="code-console__stack">
+                    {activeSystem.stack.map((tech) => (
+                      <span key={tech} className="code-console__chip">
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
+                  <a
+                    href={activeSystem.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="code-console__cta"
+                  >
+                    View Repository <ArrowUpRight size={13} />
+                  </a>
+                </aside>
               </div>
+            </div>
+          </section>
 
-              <div className="logic-terminal__exp-list">
-                {visibleLogicExperience.map((exp) => (
-                  <article key={exp.id} className="logic-terminal__exp-card">
-                    <div className="logic-terminal__exp-top">
-                      <h3 className="logic-terminal__exp-role">{exp.title}</h3>
-                      <span className="logic-terminal__exp-duration">{exp.duration}</span>
-                    </div>
-                    <p className="logic-terminal__exp-company">
+          {/* 4. Separate Detailed Experience Section (Low Clutter Editorial Layout) */}
+          <section className="code-experience" aria-label="Engineering Experience">
+            <header className="code-experience__header">
+              <span className="code-experience__kicker">
+                <span className="code-brand-mark__brace">{`{`}</span> EXPERIENCE{' '}
+                <span className="code-brand-mark__brace">{`}`}</span>
+              </span>
+              <h2 className="code-experience__title">
+                Roles &amp; engineering impact
+              </h2>
+            </header>
+
+            <div className="code-experience__list">
+              {visibleLogicExperience.map((exp, idx) => (
+                <article key={exp.id} className="code-experience__row">
+                  <div className="code-experience__meta">
+                    <span className="code-experience__index">
+                      {String(idx + 1).padStart(2, '0')}
+                    </span>
+                    <span className="code-experience__duration">{exp.duration}</span>
+                    <h3 className="code-experience__role">{exp.title}</h3>
+                    <p className="code-experience__company">
                       {exp.company} · {exp.role}
                     </p>
-                    <ul className="logic-terminal__exp-bullets">
-                      {exp.accomplishments.slice(0, 4).map((item) => (
+                  </div>
+
+                  <div className="code-experience__body">
+                    <ul className="code-experience__bullets">
+                      {exp.accomplishments.map((item) => (
                         <li key={item}>{item}</li>
                       ))}
                     </ul>
                     {exp.tech && exp.tech.length > 0 && (
-                      <div className="logic-terminal__tech-row">
-                        {exp.tech.map((t) => (
-                          <span key={t} className="logic-terminal__tech-tag">
-                            {t}
-                          </span>
-                        ))}
-                      </div>
+                      <p className="code-experience__tech">
+                        {exp.tech.join(' · ')}
+                      </p>
                     )}
-                  </article>
-                ))}
-              </div>
-            </section>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </section>
+        </main>
 
-            {/* 4. Technical Stack */}
-            <section aria-label="Technical Stack">
-              <div className="logic-terminal__section-head">
-                <h2 className="logic-terminal__section-kicker">// 02 · STACK</h2>
-                <span className="logic-terminal__section-meta">{skillsList.length} technologies</span>
-              </div>
+        <TestimonialsEditorialSection
+          theme={theme}
+          testimonials={portfolioContent.logicTestimonials}
+        />
 
-              <div className="logic-terminal__skills-grid">
-                {skillsList.map((skill) => (
-                  <span key={skill.text} className="logic-terminal__skill-pill">
-                    <Icon icon={skill.logo} width={16} height={16} />
-                    <span>{skill.text}</span>
-                  </span>
-                ))}
-              </div>
-            </section>
+        <SignatureFooterSection theme={theme} onNavigate={onNavigate} />
 
-          </div>
-
-          <TestimonialsEditorialSection
-            theme={theme}
-            testimonials={portfolioContent.logicTestimonials}
-          />
-
-          <SignatureFooterSection theme={theme} onNavigate={onNavigate} />
-
-          <ScrollToTopButton visible={showScrollTop} onClick={scrollToTop} />
-        </div>
+        <ScrollToTopButton visible={showScrollTop} onClick={scrollToTop} />
       </div>
-    </>
+    </div>
   );
 }

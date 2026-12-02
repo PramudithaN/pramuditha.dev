@@ -1,11 +1,11 @@
 /* ==========================================================================
-   Developer Journey — 3D Curved & Twisted Paper-Ribbon Infographic
+   Developer Journey — Seamless Sculptural 3D Curved Ribbon Timeline
    ========================================================================== */
 
 .dev-ribbon-section {
   position: relative;
   width: 100%;
-  padding: clamp(3.5rem, 7vw, 6rem) clamp(1.25rem, 4vw, 3.5rem);
+  padding: clamp(3.5rem, 6.5vw, 5.5rem) clamp(1.25rem, 4vw, 3.5rem);
   background: linear-gradient(180deg, #fafaf8 0%, #f4f4f2 55%, #ecece8 100%);
   color: #0a0a0b;
   font-family: var(--font-display, 'Plus Jakarta Sans', system-ui, sans-serif);
@@ -32,15 +32,15 @@
   align-items: flex-start;
   justify-content: space-between;
   gap: 1.5rem 2.5rem;
-  margin-bottom: clamp(1rem, 2.5vw, 2rem);
+  margin-bottom: clamp(1rem, 2.5vw, 1.75rem);
 }
 
 .dev-ribbon__header {
-  max-width: 460px;
+  max-width: 480px;
 }
 
 .dev-ribbon__title {
-  margin: 0 0 0.6rem;
+  margin: 0 0 0.55rem;
   font-size: clamp(1.85rem, 3.3vw, 2.6rem);
   font-weight: 700;
   letter-spacing: -0.04em;
@@ -62,7 +62,7 @@
   color: #4b4b52;
 }
 
-/* Focus Breakdown Pills (Clean HTML, Zero SVG Clipping) */
+/* Focus Breakdown Pills */
 .dev-ribbon__focus-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -73,8 +73,9 @@
   display: flex;
   align-items: center;
   gap: 0.55rem;
+  min-width: 0;
   padding: 0.45rem 0.75rem;
-  border-radius: 10px;
+  border-radius: 4px;
   background: rgba(255, 255, 255, 0.85);
   border: 1px solid rgba(10, 10, 11, 0.1);
 }
@@ -86,7 +87,7 @@
 
 .dev-ribbon__focus-metric {
   padding: 0.14rem 0.42rem;
-  border-radius: 5px;
+  border-radius: 3px;
   background: #0a0a0b;
   color: #f4f4f2;
   font-family: var(--font-mono, monospace);
@@ -114,6 +115,7 @@
 /* Desktop / Tablet Curved Ribbon SVG */
 .dev-ribbon__graphic-wrap {
   width: 100%;
+  margin-bottom: 0.5rem;
 }
 
 .dev-ribbon__svg {
@@ -122,17 +124,45 @@
   display: block;
 }
 
+.dev-ribbon__bar-name {
+  font-family: var(--font-mono, monospace);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  fill: rgba(244, 244, 242, 0.9);
+}
+
+.dev-ribbon__bar-range {
+  font-family: var(--font-mono, monospace);
+  font-size: 8px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  fill: #c8ff00;
+}
+
 .dev-ribbon__node {
   cursor: pointer;
   outline: none;
 }
 
+.dev-ribbon__present-badge {
+  font-family: var(--font-mono, monospace);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  fill: #c8ff00;
+}
+
 .dev-ribbon__metric {
-  font-size: 20px;
+  font-size: 19px;
   font-weight: 700;
   letter-spacing: -0.03em;
   fill: #0a0a0b;
   transition: fill 0.2s ease;
+}
+
+.dev-ribbon__metric.is-present {
+  fill: #0a0a0b;
 }
 
 .dev-ribbon__node.is-active .dev-ribbon__metric,
@@ -142,148 +172,160 @@
 
 .dev-ribbon__year {
   font-family: var(--font-mono, monospace);
-  font-size: 12.5px;
+  font-size: 12px;
   font-weight: 600;
-  fill: #52525b;
+  fill: #71717a;
+  transition: fill 0.2s ease;
 }
 
-.dev-ribbon__node.is-active .dev-ribbon__year {
+.dev-ribbon__year.is-present {
   fill: #0a0a0b;
   font-weight: 700;
 }
 
-/* Mobile Vertical Timeline (hidden on desktop) */
+.dev-ribbon__node.is-active .dev-ribbon__year {
+  fill: #2044ff;
+  font-weight: 700;
+}
+
+/* Mobile List (Hidden on Desktop) */
 .dev-ribbon__mobile-list {
   display: none;
 }
 
-/* Selected Milestone Detail Strip */
-.dev-ribbon__detail {
-  margin-top: 1.5rem;
-  padding: 1.2rem 1.4rem;
-  border-radius: 14px;
-  background: #ffffff;
+.dev-ribbon__step-present {
+  margin-left: auto;
+  padding: 0.14rem 0.44rem;
+  border-radius: 2px;
+  background: #c8ff00;
+  color: #0a0a0b;
+  font-family: var(--font-mono, monospace);
+  font-size: 0.58rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+/* Active Milestone Detail Card */
+.dev-ribbon__detail-card {
+  margin-top: 0.75rem;
+  padding: 1.15rem 1.35rem;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.92);
   border: 1px solid rgba(10, 10, 11, 0.12);
-  box-shadow: 0 12px 32px rgba(10, 10, 11, 0.06);
-  display: flex;
-  flex-direction: column;
-  gap: 0.45rem;
+  box-shadow: 0 12px 30px rgba(10, 10, 11, 0.06);
+}
+
+.dev-ribbon__detail-card.is-present {
+  border-left: 4px solid #c8ff00;
 }
 
 .dev-ribbon__detail-head {
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0.5rem 0.85rem;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+  margin-bottom: 0.45rem;
 }
 
 .dev-ribbon__detail-year {
-  padding: 0.2rem 0.6rem;
-  border-radius: 999px;
-  background: #c8ff00;
-  color: #0a0a0b;
+  padding: 0.16rem 0.55rem;
+  border-radius: 2px;
+  background: #0a0a0b;
+  color: #c8ff00;
   font-family: var(--font-mono, monospace);
-  font-size: 0.72rem;
+  font-size: 0.7rem;
   font-weight: 700;
 }
 
+.dev-ribbon__detail-present {
+  padding: 0.16rem 0.5rem;
+  border-radius: 2px;
+  background: #c8ff00;
+  color: #0a0a0b;
+  font-family: var(--font-mono, monospace);
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+}
+
 .dev-ribbon__detail-role {
-  margin: 0;
-  font-size: 1.05rem;
+  font-size: 0.96rem;
   font-weight: 700;
-  letter-spacing: -0.02em;
   color: #0a0a0b;
 }
 
 .dev-ribbon__detail-org {
-  font-size: 0.82rem;
-  font-weight: 600;
+  font-size: 0.8rem;
   color: #2044ff;
+  font-weight: 600;
 }
 
 .dev-ribbon__detail-desc {
-  margin: 0;
-  font-size: 0.88rem;
+  margin: 0 0 0.7rem;
+  font-size: 0.85rem;
   line-height: 1.55;
   color: #3f3f46;
 }
 
 .dev-ribbon__detail-stack {
-  font-family: var(--font-mono, monospace);
-  font-size: 0.72rem;
-  font-weight: 600;
-  color: #71717a;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
 }
 
-@media (max-width: 720px) {
+.dev-ribbon__detail-chip {
+  padding: 0.18rem 0.55rem;
+  border-radius: 2px;
+  background: rgba(10, 10, 11, 0.06);
+  font-family: var(--font-mono, monospace);
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: #18181b;
+}
+
+@media (max-width: 768px) {
+  .dev-ribbon__graphic-wrap {
+    display: none;
+  }
+
   .dev-ribbon__focus-grid {
     width: 100%;
     grid-template-columns: 1fr;
   }
 
-  .dev-ribbon__graphic-wrap {
-    display: none;
+  .dev-ribbon__focus-label {
+    white-space: normal;
+    overflow-wrap: anywhere;
   }
 
   .dev-ribbon__mobile-list {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    gap: 0.65rem;
-    padding-left: 1.45rem;
-    margin-top: 0.25rem;
-  }
-
-  /* Vertical curved/solid spine on mobile */
-  .dev-ribbon__mobile-list::before {
-    content: '';
-    position: absolute;
-    left: 6px;
-    top: 14px;
-    bottom: 14px;
-    width: 4px;
-    border-radius: 999px;
-    background: linear-gradient(180deg, #0a0a0b 0%, #2044ff 65%, #c8ff00 100%);
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.55rem;
+    margin: 0.5rem 0 0.75rem;
   }
 
   .dev-ribbon__mobile-item {
-    position: relative;
     display: flex;
-    flex-wrap: wrap;
     align-items: center;
-    gap: 0.4rem 0.65rem;
-    width: 100%;
+    gap: 0.75rem;
     padding: 0.75rem 0.9rem;
-    border-radius: 12px;
+    border-radius: 4px;
     border: 1px solid rgba(10, 10, 11, 0.12);
     background: #ffffff;
-    text-align: left;
+    color: #0a0a0b;
     cursor: pointer;
-    transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+    text-align: left;
+  }
+
+  .dev-ribbon__mobile-item.is-present {
+    border-left: 3px solid #c8ff00;
   }
 
   .dev-ribbon__mobile-item.is-active {
     background: #0a0a0b;
-    border-color: #0a0a0b;
     color: #f4f4f2;
-  }
-
-  .dev-ribbon__mobile-dot {
-    position: absolute;
-    left: -1.42rem;
-    top: 50%;
-    transform: translateY(-50%);
-    width: 12px;
-    height: 12px;
-    border-radius: 50%;
-    background: #ffffff;
-    border: 2.5px solid #0a0a0b;
-  }
-
-  .dev-ribbon__mobile-item.is-active .dev-ribbon__mobile-dot {
-    background: #c8ff00;
     border-color: #0a0a0b;
-    box-shadow: 0 0 0 3px rgba(200, 255, 0, 0.35);
   }
 
   .dev-ribbon__mobile-year {
@@ -298,18 +340,7 @@
   }
 
   .dev-ribbon__mobile-metric {
-    font-size: 0.92rem;
+    font-size: 0.88rem;
     font-weight: 700;
-    color: inherit;
-  }
-
-  .dev-ribbon__mobile-org {
-    width: 100%;
-    font-size: 0.74rem;
-    color: #71717a;
-  }
-
-  .dev-ribbon__mobile-item.is-active .dev-ribbon__mobile-org {
-    color: rgba(244, 244, 242, 0.72);
   }
 }

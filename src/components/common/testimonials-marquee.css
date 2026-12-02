@@ -375,9 +375,14 @@
 }
 
 @media (max-width: 768px) {
+  .cluster-testimonials {
+    --orbit-radius: 88px;
+    padding: 0.5rem 0 1rem;
+  }
+
   .cluster-testimonials__stage {
     min-height: auto;
-    padding: 0.75rem 0;
+    padding: 0.5rem 0;
   }
 
   .cluster-default-row {
@@ -391,21 +396,32 @@
 
   .cluster-focused {
     grid-template-columns: 1fr;
-    gap: 1.25rem;
+    gap: 1rem;
+  }
+
+  .cluster-orbit-hub {
+    width: 170px;
+    height: 170px;
   }
 
   .cluster-main-bubble__circle {
-    width: 102px;
-    height: 102px;
+    width: 96px;
+    height: 96px;
   }
 
   .cluster-sub-bubble__circle {
-    width: 44px;
-    height: 44px;
+    width: 42px;
+    height: 42px;
   }
 
   .cluster-focused__card {
-    padding: 1.15rem 1.2rem;
+    padding: 1rem 1.05rem;
+  }
+
+  .cluster-node__popover-quote {
+    font-size: 0.88rem;
+    line-height: 1.42;
+    margin-bottom: 0.65rem;
   }
 
   .cluster-spark {

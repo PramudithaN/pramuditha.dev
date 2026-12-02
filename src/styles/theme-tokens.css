@@ -191,9 +191,12 @@
 .subpage-header-extended,
 .subpage-header-extended.is-initial,
 .subpage-header-extended.is-scrolled {
-  background: linear-gradient(180deg, var(--site-bg) 0%, var(--site-overlay) 100%) !important;
-  border-bottom: 1px solid var(--site-border) !important;
-  color: var(--site-ink) !important;
+  background: rgba(10, 10, 11, 0.92) !important;
+  border: 1px solid rgba(244, 244, 242, 0.18) !important;
+  border-radius: 2px !important;
+  color: #f4f4f2 !important;
+  -webkit-backdrop-filter: blur(20px) saturate(160%) !important;
+  backdrop-filter: blur(20px) saturate(160%) !important;
 }
 
 .transition-rect.rect-1 {
@@ -210,16 +213,33 @@
 
 .subpage-header-extended .stacked-logo,
 .subpage-header-extended .header-nav-pill {
-  color: var(--site-ink) !important;
+  color: #f4f4f2 !important;
+  border-radius: 2px !important;
 }
 
 .subpage-header-extended .header-nav-pill:hover {
-  border-color: var(--site-primary) !important;
-  color: var(--site-primary) !important;
+  background: rgba(200, 255, 0, 0.14) !important;
+  border-color: rgba(200, 255, 0, 0.65) !important;
+  color: #c8ff00 !important;
 }
 
 .subpage-header-extended .header-nav-pill.active {
   background-color: var(--site-primary) !important;
+  border-color: var(--site-primary) !important;
+  color: var(--site-primary-ink) !important;
+}
+
+.subpage-header-extended .header-buttons button,
+.subpage-header-extended .header-back-btn {
+  border-radius: 2px !important;
+  background: rgba(255, 255, 255, 0.08) !important;
+  border: 1px solid rgba(244, 244, 242, 0.24) !important;
+  color: #f4f4f2 !important;
+}
+
+.subpage-header-extended .header-buttons button:hover,
+.subpage-header-extended .header-back-btn:hover {
+  background: var(--site-primary) !important;
   border-color: var(--site-primary) !important;
   color: var(--site-primary-ink) !important;
 }

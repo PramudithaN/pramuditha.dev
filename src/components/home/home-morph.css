@@ -784,6 +784,23 @@
   }
 }
 
+/* Theme-aligned Buy Me a Coffee floating widget */
+#bmc-wbtn {
+  background-color: #c8ff00 !important;
+  border: 1.5px solid #0a0a0b !important;
+  box-shadow: 0 10px 26px rgba(10, 10, 11, 0.28) !important;
+  transition: transform 0.22s ease, box-shadow 0.22s ease !important;
+}
+
+#bmc-wbtn:hover {
+  transform: translateY(-2px) !important;
+  box-shadow: 0 14px 32px rgba(200, 255, 0, 0.28), 0 8px 20px rgba(10, 10, 11, 0.35) !important;
+}
+
+#bmc-wbtn img {
+  filter: brightness(0) !important;
+}
+
 /* Scale and position BMC widget cleanly on mobile */
 @media (max-width: 768px) {
   #bmc-wbtn {

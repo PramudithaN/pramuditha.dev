@@ -203,7 +203,7 @@ export default function SignatureFooterSection({
               className="profile-footer__nav-btn"
               onClick={() => onNavigate?.('logic')}
             >
-              Logic
+              Code
             </button>
             <button
               type="button"
