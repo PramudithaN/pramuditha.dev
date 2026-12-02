@@ -6,22 +6,16 @@
    ========================================================================== */
 
 .testimonials-speak {
-  --ts-bg: var(--site-surface);
-  --ts-ink: var(--site-ink);
-  --ts-ink-body: var(--site-ink);
+  --ts-bg: var(--site-bg, #f4f4f2);
+  --ts-ink: var(--site-ink, #0a0a0b);
+  --ts-ink-body: var(--site-ink, #0a0a0b);
   --ts-ink-muted: var(--site-ink-muted);
-  --ts-pill-bg: var(--site-primary);
-  --ts-pill-ink: var(--site-primary-ink);
-  --ts-pill-role: color-mix(in srgb, var(--site-primary-ink) 80%, transparent);
-  --ts-avatar-bg: var(--site-surface-alt);
-  --ts-avatar-ring: var(--site-border);
 
   position: relative;
   width: 100%;
   padding: clamp(4rem, 7vw, 6.25rem) clamp(1.5rem, 5vw, 4rem);
   background-color: var(--ts-bg);
   color: var(--ts-ink);
-  border-top: 1px solid var(--site-border);
 }
 
 .testimonials-speak--dark {
@@ -29,17 +23,21 @@
 }
 
 .testimonials-speak__inner {
-  max-width: 920px;
+  max-width: 960px;
   margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
 }
 
 .testimonials-speak__heading {
-  margin: 0 0 clamp(2.25rem, 4.5vw, 3.5rem);
-  font-family: 'Inter', system-ui, -apple-system, sans-serif;
-  font-weight: 600;
-  font-size: clamp(2rem, 4.2vw, 3rem);
-  letter-spacing: -0.03em;
-  line-height: 1.1;
+  margin: 0 0 1.25rem;
+  font-family: var(--font-display, 'Plus Jakarta Sans', system-ui, sans-serif);
+  font-weight: 700;
+  font-size: clamp(1.85rem, 3.6vw, 2.75rem);
+  letter-spacing: -0.04em;
+  line-height: 1.08;
   color: var(--ts-ink);
 }
 

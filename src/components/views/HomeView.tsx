@@ -11,6 +11,7 @@ import ProjectsEditorialSection from '../home/ProjectsEditorialSection';
 import GraphicTimelineSection from '../home/GraphicTimelineSection';
 import AestheticsCollageSection from '../home/AestheticsCollageSection';
 import SpotlightSection from '../home/SpotlightSection';
+import TestimonialsEditorialSection from '../home/TestimonialsEditorialSection';
 import BrandStatementSection from '../home/BrandStatementSection';
 import SignatureFooterSection from '../home/SignatureFooterSection';
 import '../home/theme-switcher.css';
@@ -231,6 +232,7 @@ export default function HomeView({
             <GraphicTimelineSection />
             <AestheticsCollageSection />
             <SpotlightSection />
+            <TestimonialsEditorialSection theme={theme} />
             <BrandStatementSection />
             <SignatureFooterSection theme={theme} onNavigate={onNavigate} />
           </motion.main>

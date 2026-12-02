@@ -1,208 +1,402 @@
 /* ==========================================================================
-   Graphic Designer Timeline Section — Staggered Vertical Photo-Strip Axis
-   Recreated purely in code: off-white gallery canvas, underlined serif title,
-   7 staggered vertical monochrome strips, dashed stems, dots & horizontal axis.
+   Graphic Designer Timeline — Vanity Fair Magazine-Spread Editorial Timeline
    ========================================================================== */
 
-.graphic-timeline {
-  --gt-bg: var(--site-bg);
-  --gt-ink: var(--site-ink);
-  --gt-ink-muted: var(--site-ink-muted);
-  --gt-line: var(--site-primary);
-
+.designer-spread {
   position: relative;
   width: 100%;
-  background-color: var(--gt-bg);
-  color: var(--gt-ink);
-  padding: clamp(4rem, 7vw, 6.5rem) clamp(1.25rem, 4vw, 3.5rem);
+  padding: clamp(3.5rem, 7vw, 6rem) clamp(1.25rem, 4vw, 3rem);
+  background-color: var(--site-bg, #f4f4f2);
+  color: #0a0a0b;
+  font-family: var(--font-display, 'Plus Jakarta Sans', system-ui, sans-serif);
   overflow: hidden;
+  border-top: 1px solid rgba(10, 10, 11, 0.08);
 }
 
-.graphic-timeline__inner {
+.designer-spread__book {
+  position: relative;
   max-width: 1120px;
   margin: 0 auto;
+  padding: clamp(2rem, 4.5vw, 3.5rem) clamp(1.25rem, 4vw, 3rem)
+    clamp(1.75rem, 3.5vw, 2.75rem);
+  background: #ffffff;
+  border: 1px solid rgba(10, 10, 11, 0.12);
+  box-shadow:
+    0 24px 60px rgba(10, 10, 11, 0.08),
+    0 4px 14px rgba(10, 10, 11, 0.04);
+  overflow: hidden;
+}
+
+/* Top Year Header */
+.designer-spread__top {
+  position: relative;
+  z-index: 2;
   display: flex;
   flex-direction: column;
   align-items: center;
-}
-
-/* Centered Underlined Serif Title */
-.graphic-timeline__header {
   text-align: center;
-  margin-bottom: clamp(2.5rem, 5vw, 4rem);
+  margin-bottom: clamp(1.5rem, 3.5vw, 2.75rem);
 }
 
-.graphic-timeline__title {
+.designer-spread__eyebrow {
+  font-family: var(--font-mono, monospace);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #71717a;
+  margin-bottom: 0.35rem;
+}
+
+.designer-spread__year {
   margin: 0;
   font-family: var(--font-serif, 'Instrument Serif', Georgia, serif);
+  font-size: clamp(3.6rem, 8.5vw, 6.2rem);
   font-weight: 400;
-  font-style: italic;
-  font-size: clamp(2rem, 3.8vw, 3rem);
-  letter-spacing: -0.01em;
-  color: var(--gt-ink);
-  padding-bottom: 0.45rem;
-  border-bottom: 1.5px solid var(--gt-line);
-  display: inline-block;
+  line-height: 0.88;
+  letter-spacing: -0.02em;
+  color: #2044ff;
+  animation: spreadFadeIn 0.35s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* ==========================================================================
-   7-Column Staggered Vertical Photo-Strip Timeline
-   ========================================================================== */
-
-.graphic-timeline__scroll {
-  width: 100%;
-  overflow-x: auto;
-  padding-bottom: 0.5rem;
+.designer-spread__span {
+  margin-top: 0.45rem;
+  padding: 0.16rem 0.6rem;
+  border-radius: 999px;
+  background: #c8ff00;
+  color: #0a0a0b;
+  font-family: var(--font-mono, monospace);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
 }
 
-.graphic-timeline__track {
+/* Two-Page Spread Grid */
+.designer-spread__pages {
   position: relative;
-  min-width: 820px;
+  z-index: 2;
   display: grid;
-  grid-template-columns: repeat(7, 1fr);
-  gap: clamp(0.85rem, 2vw, 1.75rem);
-  align-items: end;
-}
-
-/* Continuous Horizontal Baseline Axis with End Ticks */
-.graphic-timeline__axis-wrap {
-  position: relative;
-  min-width: 820px;
-  width: 100%;
-  height: 16px;
-  display: flex;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: clamp(2rem, 5vw, 4.5rem);
   align-items: center;
+  min-height: 310px;
 }
 
-.graphic-timeline__axis {
-  width: 100%;
-  height: 1px;
-  background-color: var(--gt-line);
-  position: relative;
-}
-
-.graphic-timeline__axis::before,
-.graphic-timeline__axis::after {
-  content: '';
-  position: absolute;
-  top: -5px;
-  width: 1.5px;
-  height: 11px;
-  background-color: var(--gt-line);
-}
-
-.graphic-timeline__axis::before {
-  left: 0;
-}
-
-.graphic-timeline__axis::after {
-  right: 0;
-}
-
-/* Individual Strip Column (Top Half: Year + Photo + Dashed Stem + Dot) */
-.graphic-timeline__col-top {
+/* Left Page */
+.designer-spread__left {
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: flex-end;
-  height: 390px;
+  text-align: center;
+  padding: 0 clamp(0.5rem, 2vw, 1.75rem);
 }
 
-.graphic-timeline__strip-wrap {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  width: clamp(68px, 6.8vw, 88px);
+.designer-spread__title {
+  margin: 0;
+  font-family: var(--font-serif, 'Instrument Serif', Georgia, serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(1.9rem, 3.6vw, 2.75rem);
+  line-height: 1.05;
+  color: #0a0a0b;
 }
 
-.graphic-timeline__year {
-  margin: 0 0 0.25rem;
-  font-family: Georgia, 'Times New Roman', Times, serif;
+.designer-spread__rule {
+  width: 58px;
+  height: 1.5px;
+  background: #0a0a0b;
+  margin: 0.85rem 0 0.7rem;
+  opacity: 0.45;
+}
+
+.designer-spread__role {
+  margin: 0 0 0.65rem;
+  font-family: var(--font-mono, monospace);
   font-size: 0.72rem;
   font-weight: 700;
-  color: var(--gt-ink);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #2044ff;
 }
 
-.graphic-timeline__strip {
-  width: 100%;
-  height: clamp(195px, 21vw, 245px);
-  overflow: hidden;
-  background-color: #d4d4d8;
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+.designer-spread__desc {
+  margin: 0;
+  font-family: var(--font-serif, 'Instrument Serif', Georgia, serif);
+  font-size: clamp(1.02rem, 1.4vw, 1.18rem);
+  line-height: 1.48;
+  color: #2e2e32;
+  max-width: 34ch;
 }
 
-.graphic-timeline__strip img {
+.designer-spread__nav {
+  margin-top: 1.35rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.designer-spread__nav-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid rgba(10, 10, 11, 0.18);
+  background: #ffffff;
+  color: #0a0a0b;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.designer-spread__nav-btn:hover {
+  background: #c8ff00;
+  border-color: #0a0a0b;
+  transform: scale(1.06);
+}
+
+.designer-spread__counter {
+  font-family: var(--font-mono, monospace);
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: #52525b;
+}
+
+/* Right Page: Overlapping 4-Photo B&W Collage */
+.designer-spread__right {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.designer-spread__collage {
+  position: relative;
+  width: min(440px, 100%);
+  aspect-ratio: 4 / 3.1;
+}
+
+.designer-spread__shot {
+  position: absolute;
+  padding: 0;
+  border: 2px solid #ffffff;
+  background: #141416;
+  overflow: visible;
+  cursor: pointer;
+  box-shadow: 0 12px 28px rgba(10, 10, 11, 0.18);
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease;
+}
+
+.designer-spread__shot img {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  display: block;
-  filter: grayscale(100%) contrast(1.08);
-  transition: filter 0.35s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  filter: grayscale(1) contrast(1.12);
+  transition: filter 0.25s ease;
 }
 
-.graphic-timeline__col-top:hover .graphic-timeline__strip img {
-  filter: grayscale(10%) contrast(1.04);
+.designer-spread__shot:hover {
+  transform: translateY(-3px) scale(1.03);
+  z-index: 8;
+  box-shadow: 0 18px 36px rgba(10, 10, 11, 0.26);
+}
+
+.designer-spread__shot:hover img,
+.designer-spread__shot.is-front img {
+  filter: grayscale(0.2) contrast(1.06);
+}
+
+.designer-spread__shot.is-front {
+  z-index: 9;
   transform: scale(1.05);
 }
 
-/* Staggered Vertical Offsets matching the reference wave */
-.graphic-timeline__stem {
-  width: 0;
-  border-left: 1.2px dashed var(--gt-line);
-  margin: 0 auto;
-}
-
-.graphic-timeline__dot {
-  width: 11px;
-  height: 11px;
-  border-radius: 50%;
-  background-color: var(--gt-ink);
-  margin-bottom: -13.5px;
-  position: relative;
+/* Staggered Collage Positions Matching Reference */
+.designer-spread__shot--1 {
+  left: 16%;
+  top: 0%;
+  width: 44%;
+  height: 46%;
   z-index: 3;
 }
 
-/* Bottom Half: Event Titles & Descriptions */
-.graphic-timeline__details-row {
-  min-width: 820px;
-  display: grid;
-  grid-template-columns: repeat(7, 1fr);
-  gap: clamp(0.85rem, 2vw, 1.75rem);
-  margin-top: 1rem;
+.designer-spread__shot--2 {
+  right: 0%;
+  top: 14%;
+  width: 46%;
+  height: 44%;
+  z-index: 2;
 }
 
-.graphic-timeline__event {
+.designer-spread__shot--3 {
+  left: 0%;
+  top: 34%;
+  width: 48%;
+  height: 48%;
+  z-index: 4;
+}
+
+.designer-spread__shot--4 {
+  right: 8%;
+  bottom: 0%;
+  width: 46%;
+  height: 46%;
+  z-index: 5;
+}
+
+/* Numbered Corner Badge (1, 2, 3, 4) */
+.designer-spread__badge {
+  position: absolute;
+  top: -7px;
+  left: -7px;
+  z-index: 10;
+  width: 20px;
+  height: 20px;
+  background: #c8ff00;
+  color: #0a0a0b;
+  border: 1px solid #0a0a0b;
+  font-family: var(--font-mono, monospace);
+  font-size: 0.65rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.designer-spread__shot--2 .designer-spread__badge,
+.designer-spread__shot--4 .designer-spread__badge {
+  left: auto;
+  right: -7px;
+}
+
+/* Bottom Dotted Axis + Circular Scrubber */
+.designer-spread__scrubber-wrap {
+  position: relative;
+  z-index: 2;
+  margin-top: clamp(2rem, 4.5vw, 3rem);
+  padding-top: 0.5rem;
+}
+
+.designer-spread__axis {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 34px;
+  height: 1px;
+  border-top: 1.5px dotted rgba(10, 10, 11, 0.28);
+  pointer-events: none;
+}
+
+.designer-spread__scrubber {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.5rem;
+  overflow-x: auto;
+  padding: 6px 4px 2px;
+  scrollbar-width: none;
+}
+
+.designer-spread__scrubber::-webkit-scrollbar {
+  display: none;
+}
+
+.designer-spread__node {
   display: flex;
   flex-direction: column;
-  gap: 0.35rem;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  flex-shrink: 0;
 }
 
-.graphic-timeline__event-title {
-  margin: 0;
-  font-family: Georgia, 'Times New Roman', Times, serif;
-  font-size: 0.98rem;
+.designer-spread__thumb {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 2px solid rgba(10, 10, 11, 0.22);
+  background: #ffffff;
+  padding: 2px;
+  transition: transform 0.22s ease, border-color 0.2s ease, box-shadow 0.22s ease;
+}
+
+.designer-spread__thumb img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  filter: grayscale(1);
+  opacity: 0.52;
+  transition: opacity 0.22s ease, filter 0.22s ease;
+}
+
+.designer-spread__node:hover .designer-spread__thumb img {
+  opacity: 0.85;
+}
+
+.designer-spread__node.is-active .designer-spread__thumb {
+  border-color: #0a0a0b;
+  box-shadow: 0 0 0 3px #c8ff00, 0 8px 20px rgba(10, 10, 11, 0.16);
+  transform: scale(1.1);
+}
+
+.designer-spread__node.is-active .designer-spread__thumb img {
+  opacity: 1;
+  filter: grayscale(0.15) contrast(1.08);
+}
+
+.designer-spread__node-year {
+  font-family: var(--font-mono, monospace);
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: #71717a;
+}
+
+.designer-spread__node.is-active .designer-spread__node-year {
+  color: #2044ff;
   font-weight: 700;
-  color: var(--gt-ink);
 }
 
-.graphic-timeline__event-role {
-  margin: 0;
-  font-family: 'JetBrains Mono', 'Courier New', monospace;
-  font-size: 0.62rem;
-  letter-spacing: 0.04em;
-  color: var(--gt-ink-muted);
+@keyframes spreadFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
-.graphic-timeline__event-desc {
-  margin: 0;
-  font-family: 'Inter', 'Helvetica Neue', Arial, sans-serif;
-  font-size: 0.72rem;
-  line-height: 1.48;
-  color: var(--gt-ink-muted);
+@media (max-width: 768px) {
+  .designer-spread__pages {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .designer-spread__thumb {
+    width: 40px;
+    height: 40px;
+  }
+
+  .designer-spread__scrubber {
+    gap: 0.25rem;
+    padding: 6px 6px 2px;
+  }
+
+  .designer-spread__axis {
+    top: 28px;
+  }
 }
 
-@media (max-width: 860px) {
-  .graphic-timeline__scroll {
-    padding-bottom: 1rem;
+@media (prefers-reduced-motion: reduce) {
+  .designer-spread__year {
+    animation: none;
   }
 }
