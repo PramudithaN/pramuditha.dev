@@ -9,12 +9,12 @@
 .brand-statement {
   position: relative;
   width: 100%;
-  background-color: var(--site-surface);
+  background-color: var(--site-bg);
   color: var(--site-ink);
   padding: clamp(4.5rem, 8vw, 7rem) clamp(1.5rem, 5vw, 4rem);
   overflow: hidden;
   border-top: 1px solid var(--site-border);
-  font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+  font-family: var(--font-display, 'Plus Jakarta Sans', system-ui, sans-serif);
 }
 
 .brand-statement__watermark {
@@ -68,20 +68,24 @@
 }
 
 .brand-statement__italic {
+  font-family: var(--font-serif, 'Instrument Serif', Georgia, serif);
   font-style: italic;
   font-weight: 400;
 }
 
-/* Selection-Handle Highlight Bar */
+/* Selection-Handle Highlight Bar (Reference Electric Cobalt) */
 .brand-statement__highlight {
   position: relative;
   display: inline-block;
   margin-top: 0.14em;
-  padding: 0.14em 0.34em 0.18em;
-  background-color: var(--site-primary);
-  color: var(--site-primary-ink);
+  padding: 0.08em 0.3em 0.14em;
+  background-color: var(--site-secondary-soft);
+  border-left: 2.5px solid var(--site-secondary);
+  border-right: 2.5px solid var(--site-secondary);
+  color: color-mix(in srgb, var(--site-secondary) 75%, var(--site-ink));
+  font-family: var(--font-serif, 'Instrument Serif', Georgia, serif);
   font-style: italic;
-  font-weight: 500;
+  font-weight: 400;
   line-height: 1.05;
 }
 
@@ -89,7 +93,7 @@
   position: absolute;
   width: 2px;
   height: 22px;
-  background-color: var(--site-primary);
+  background-color: var(--site-secondary);
   pointer-events: none;
 }
 
@@ -101,7 +105,7 @@
   width: 14px;
   height: 14px;
   border-radius: 50%;
-  background-color: var(--site-primary);
+  background-color: var(--site-secondary);
 }
 
 .brand-statement__pin--tl {

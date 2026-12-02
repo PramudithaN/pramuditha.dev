@@ -65,10 +65,10 @@
   align-items: center;
   padding: 1.15rem 1.35rem 1.15rem 1.15rem;
   border-radius: 26px;
-  background-color: #a3f72d;
-  background-image: radial-gradient(rgba(132, 204, 22, 0.45) 1.5px, transparent 1.5px);
+  background-color: var(--site-primary);
+  background-image: radial-gradient(rgba(10, 10, 11, 0.14) 1.5px, transparent 1.5px);
   background-size: 8px 8px;
-  color: #111315;
+  color: var(--site-primary-ink);
   box-shadow:
     0 28px 60px rgba(0, 0, 0, 0.62),
     0 0 0 1px rgba(255, 255, 255, 0.14) inset;
@@ -99,7 +99,7 @@
   left: 50%;
   width: 20px;
   height: 20px;
-  background-color: #a3f72d;
+  background-color: var(--site-primary);
   transform: translateX(-50%) rotate(45deg);
   border-radius: 3px;
   pointer-events: none;

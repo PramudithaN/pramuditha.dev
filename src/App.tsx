@@ -2,7 +2,6 @@ import { useState, useEffect, useCallback } from 'react';
 import { Analytics } from '@vercel/analytics/react';
 import { getStoredContent, type PortfolioContent, soundEngine } from './services';
 import { useTheme, useNavigation } from './hooks';
-import { THEME_PALETTES } from './hooks/useTheme';
 import {
   HomeView,
   AboutView,
@@ -11,7 +10,8 @@ import {
   ReminderReleaseView,
   LocalizationReleaseView,
   AdminPanelView,
-  PlaygroundView
+  PlaygroundView,
+  NotFoundView
 } from './components/views';
 import { PageTransitionOverlay, CommandPalette } from './components/common';
 import MaintenanceView from './components/views/MaintenanceView';
@@ -41,7 +41,7 @@ export default function App() {
 }
 
 function PortfolioApp() {
-  const { theme, toggleTheme, palette, setPalette } = useTheme();
+  const { theme, toggleTheme } = useTheme();
   const {
     page,
     prevPage,
@@ -221,6 +221,11 @@ function PortfolioApp() {
         />
       )}
 
+      {/* 404 Not Found View */}
+      {page === 'not-found' && (
+        <NotFoundView onNavigate={navigateTo} />
+      )}
+
       {/* Main Home Layout */}
       {page === 'home' && (
         <div className="scroll-container">
@@ -236,27 +241,6 @@ function PortfolioApp() {
             }}
           />
           <Analytics />
-        </div>
-      )}
-
-      {/* Global JP3N-Style Color Palette Switcher Dock */}
-      {page !== 'admin' && (
-        <div className="site-theme-dock" role="region" aria-label="Color palette switcher">
-          <div className="site-palette-dots" role="radiogroup" aria-label="Color palette">
-            {THEME_PALETTES.map((item) => (
-              <button
-                key={item.id}
-                type="button"
-                role="radio"
-                aria-checked={palette === item.id}
-                aria-label={`${item.label} palette`}
-                title={item.label}
-                className={`site-palette-dot ${palette === item.id ? 'is-active' : ''}`}
-                style={{ backgroundColor: item.primary }}
-                onClick={() => setPalette(item.id)}
-              />
-            ))}
-          </div>
         </div>
       )}
     </>

@@ -1,8 +1,55 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
 import type { PageType } from '../types';
 
+const REMINDER_ROUTES = new Set([
+  '/reminder',
+  '/release',
+  '/reminder.afk',
+  '/reminder.apk',
+]);
+
+const LOCALIZATION_ROUTES = new Set([
+  '/localization',
+  '/localization-check',
+  '/localization.check',
+  '/vscode-extension',
+]);
+
+function normalizeRoutePath(pathname: string): string {
+  const trimmed = pathname.toLowerCase().replace(/\/+$/, '');
+  return trimmed || '/';
+}
+
+function normalizeHashRoute(hash: string): string {
+  const clean = hash.toLowerCase().replace(/^#\/?/, '');
+  return clean ? `/${clean}` : '';
+}
+
+function resolvePageFromLocation(pathname: string, hash: string): PageType {
+  const path = normalizeRoutePath(pathname);
+  const hashRoute = normalizeHashRoute(hash);
+  const target = hashRoute || path;
+
+  if (target === '/' || target === '/index.html' || target === '/home') {
+    return 'home';
+  }
+  if (target === '/logic') return 'logic';
+  if (target === '/aesthetics') return 'aesthetics';
+  if (target === '/about') return 'about';
+  if (REMINDER_ROUTES.has(target)) return 'reminder';
+  if (LOCALIZATION_ROUTES.has(target)) return 'localization';
+  if (target === '/admin') return 'admin';
+  if (target === '/playground' || target === '/fun') return 'playground';
+
+  return 'not-found';
+}
+
 export function useNavigation() {
-  const [page, setPage] = useState<PageType>('home');
+  const [page, setPage] = useState<PageType>(() =>
+    typeof window !== 'undefined'
+      ? resolvePageFromLocation(window.location.pathname, window.location.hash)
+      : 'home'
+  );
   const [prevPage, setPrevPage] = useState<PageType>('home');
   const [isTransitioning, setIsTransitioning] = useState<boolean>(false);
   const [transitionPhase, setTransitionPhase] = useState<'idle' | 'enter' | 'exit'>('idle');
@@ -12,7 +59,7 @@ export function useNavigation() {
   const transitionTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const navigateTo = useCallback(
-    (newPage: PageType) => {
+    (newPage: PageType, options?: { skipPush?: boolean }) => {
       // If clicking same page, just scroll to top smoothly
       if (newPage === page) {
         if (newPage === 'home') {
@@ -42,8 +89,10 @@ export function useNavigation() {
           return newPage;
         });
 
-        const path = newPage === 'home' ? '/' : `/${newPage}`;
-        window.history.pushState({ page: newPage }, '', path);
+        if (!options?.skipPush) {
+          const path = newPage === 'home' ? '/' : `/${newPage}`;
+          window.history.pushState({ page: newPage }, '', path);
+        }
 
         // Reset scroll position immediately while screen is covered
         window.scrollTo(0, 0);
@@ -70,113 +119,39 @@ export function useNavigation() {
   // Sync state with browser URLs & history popstates (Back/Forward buttons)
   useEffect(() => {
     const handlePopState = (event?: Event) => {
-      const statePage = (event && 'state' in event ? (event as PopStateEvent).state?.page : undefined) as PageType | undefined;
-      const targetPage: PageType = statePage || (() => {
-        const path = window.location.pathname.toLowerCase();
-        const hash = window.location.hash.toLowerCase();
-        if (path === '/logic' || hash === '#logic' || hash === '#/logic') return 'logic';
-        if (path === '/aesthetics' || hash === '#aesthetics' || hash === '#/aesthetics') return 'aesthetics';
-        if (path === '/about' || hash === '#about' || hash === '#/about') return 'about';
-        if (
-          path === '/reminder' ||
-          hash === '#reminder' ||
-          hash === '#/reminder' ||
-          path === '/release' ||
-          hash === '#release' ||
-          hash === '#/release' ||
-          path === '/reminder.afk' ||
-          hash === '#reminder.afk' ||
-          hash === '#/reminder.afk' ||
-          path === '/reminder.apk' ||
-          hash === '#reminder.apk' ||
-          hash === '#/reminder.apk'
-        ) {
-          return 'reminder';
-        }
-        if (
-          path === '/localization' ||
-          hash === '#localization' ||
-          hash === '#/localization' ||
-          path === '/localization-check' ||
-          hash === '#localization-check' ||
-          hash === '#/localization-check' ||
-          path === '/localization.check' ||
-          hash === '#localization.check' ||
-          hash === '#/localization.check' ||
-          path === '/vscode-extension' ||
-          hash === '#vscode-extension' ||
-          hash === '#/vscode-extension'
-        ) {
-          return 'localization';
-        }
-        if (path === '/admin' || hash === '#admin' || hash === '#/admin') return 'admin';
-        if (path === '/playground' || hash === '#playground' || hash === '#/playground' || path === '/fun' || hash === '#fun') return 'playground';
-        return 'home';
-      })();
+      const statePage = (
+        event && 'state' in event ? (event as PopStateEvent).state?.page : undefined
+      ) as PageType | undefined;
+      const targetPage =
+        statePage ||
+        resolvePageFromLocation(window.location.pathname, window.location.hash);
 
-      navigateTo(targetPage);
+      navigateTo(targetPage, { skipPush: true });
     };
 
     window.addEventListener('popstate', handlePopState);
     window.addEventListener('hashchange', handlePopState);
 
-    // Initial check on page load / refresh
-    const initialPath = window.location.pathname.toLowerCase();
-    const initialHash = window.location.hash.toLowerCase();
-    if (initialPath === '/logic' || initialHash === '#logic' || initialHash === '#/logic') {
-      setPage('logic');
-    } else if (initialPath === '/aesthetics' || initialHash === '#aesthetics' || initialHash === '#/aesthetics') {
-      setPage('aesthetics');
-    } else if (initialPath === '/about' || initialHash === '#about' || initialHash === '#/about') {
-      setPage('about');
-    } else if (
-      initialPath === '/reminder' ||
-      initialHash === '#reminder' ||
-      initialHash === '#/reminder' ||
-      initialPath === '/release' ||
-      initialHash === '#release' ||
-      initialHash === '#/release' ||
-      initialPath === '/reminder.afk' ||
-      initialHash === '#reminder.afk' ||
-      initialHash === '#/reminder.afk' ||
-      initialPath === '/reminder.apk' ||
-      initialHash === '#reminder.apk' ||
-      initialHash === '#/reminder.apk'
-    ) {
-      setPage('reminder');
-    } else if (
-      initialPath === '/localization' ||
-      initialHash === '#localization' ||
-      initialHash === '#/localization' ||
-      initialPath === '/localization-check' ||
-      initialHash === '#localization-check' ||
-      initialHash === '#/localization-check' ||
-      initialPath === '/localization.check' ||
-      initialHash === '#localization.check' ||
-      initialHash === '#/localization.check' ||
-      initialPath === '/vscode-extension' ||
-      initialHash === '#vscode-extension' ||
-      initialHash === '#/vscode-extension'
-    ) {
-      setPage('localization');
-    } else if (initialPath === '/admin' || initialHash === '#admin' || initialHash === '#/admin') {
-      setPage('admin');
-    } else {
-      setPage('home');
-    }
-
     return () => {
       window.removeEventListener('popstate', handlePopState);
+      window.removeEventListener('hashchange', handlePopState);
       if (transitionTimeoutRef.current) {
         clearTimeout(transitionTimeoutRef.current);
       }
     };
   }, [navigateTo]);
 
-
   // Scroll to top instantly when entering a subpage
   useEffect(() => {
-    if (page === 'logic' || page === 'aesthetics' || page === 'about' || page === 'reminder' || page === 'localization' || page === 'playground') {
+    if (
+      page === 'logic' ||
+      page === 'aesthetics' ||
+      page === 'about' ||
+      page === 'reminder' ||
+      page === 'localization' ||
+      page === 'playground' ||
+      page === 'not-found'
+    ) {
       window.scrollTo(0, 0);
       document.documentElement.scrollTo(0, 0);
       document.body.scrollTo(0, 0);
@@ -198,6 +173,6 @@ export function useNavigation() {
     transitionPhase,
     navigateTo,
     section2Ref,
-    subpageRef
+    subpageRef,
   };
 }

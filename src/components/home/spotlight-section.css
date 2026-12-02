@@ -1,0 +1,98 @@
+/* ==========================================================================
+   Spotlight Section — Hanging Lamps & Acid-Lime Beam on Crisp Paper
+   ========================================================================== */
+
+.spotlight-section {
+  position: relative;
+  width: 100%;
+  min-height: 82svh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem clamp(1.25rem, 4vw, 3.5rem);
+  background-color: var(--site-bg, #f4f4f2);
+  color: var(--site-ink, #0a0a0b);
+  font-family: var(--font-display, 'Plus Jakarta Sans', system-ui, sans-serif);
+  overflow: hidden;
+}
+
+.spotlight-section__scene {
+  width: min(1040px, 96vw);
+  height: auto;
+  display: block;
+  user-select: none;
+  pointer-events: none;
+}
+
+.spotlight-section__beam {
+  animation: spotlightBreathe 4.2s ease-in-out infinite alternate;
+}
+
+.spotlight-section__copy {
+  position: absolute;
+  top: 48%;
+  left: 50%;
+  transform: translate(-62%, -50%);
+  z-index: 2;
+  text-align: right;
+  pointer-events: none;
+}
+
+.spotlight-section__text {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  font-size: clamp(1.25rem, 2.5vw, 2.05rem);
+  font-weight: 500;
+  line-height: 1.24;
+  letter-spacing: -0.03em;
+  color: var(--site-ink, #0a0a0b);
+}
+
+.spotlight-section__highlight {
+  display: inline-block;
+  margin: 0.14em 0;
+  padding: 0.06em 0.34em;
+  background-color: #c8ff00;
+  color: #0a0a0b;
+  font-weight: 800;
+  border-radius: 4px;
+}
+
+.spotlight-section__text em {
+  font-family: var(--font-serif, 'Instrument Serif', Georgia, serif);
+  font-style: italic;
+  font-size: 1.16em;
+  color: #2044ff;
+}
+
+@keyframes spotlightBreathe {
+  0% {
+    opacity: 0.88;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@media (max-width: 720px) {
+  .spotlight-section {
+    min-height: 62svh;
+  }
+
+  .spotlight-section__copy {
+    top: 42%;
+    transform: translate(-54%, -50%);
+  }
+
+  .spotlight-section__text {
+    font-size: clamp(0.95rem, 3.6vw, 1.3rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spotlight-section__beam {
+    animation: none;
+  }
+}

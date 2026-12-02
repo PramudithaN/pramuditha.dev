@@ -5,12 +5,12 @@ import type { PageType, ThemeMode } from '../../types';
 import HomeMorphStage from '../home/HomeMorphStage';
 import HeroSection from '../home/HeroSection';
 import ManifestoSection from '../home/ManifestoSection';
-import ChatPhilosophySection from '../home/ChatPhilosophySection';
 import StorySection from '../home/StorySection';
 import DeveloperTimelineSection from '../home/DeveloperTimelineSection';
 import ProjectsEditorialSection from '../home/ProjectsEditorialSection';
 import GraphicTimelineSection from '../home/GraphicTimelineSection';
 import AestheticsCollageSection from '../home/AestheticsCollageSection';
+import SpotlightSection from '../home/SpotlightSection';
 import BrandStatementSection from '../home/BrandStatementSection';
 import SignatureFooterSection from '../home/SignatureFooterSection';
 import '../home/theme-switcher.css';
@@ -225,12 +225,12 @@ export default function HomeView({
                 isRevealed={isManifestoRevealed}
               />
             </div>
-            <ChatPhilosophySection theme={theme} onNavigate={onNavigate} />
             <StorySection theme={theme} onNavigate={onNavigate} />
             <DeveloperTimelineSection theme={theme} />
             <ProjectsEditorialSection theme={theme} onNavigate={onNavigate} />
             <GraphicTimelineSection />
             <AestheticsCollageSection />
+            <SpotlightSection />
             <BrandStatementSection />
             <SignatureFooterSection theme={theme} onNavigate={onNavigate} />
           </motion.main>

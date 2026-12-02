@@ -1,4 +1,4 @@
-export type PageType = 'home' | 'logic' | 'aesthetics' | 'about' | 'admin' | 'reminder' | 'localization' | 'playground';
+export type PageType = 'home' | 'logic' | 'aesthetics' | 'about' | 'admin' | 'reminder' | 'localization' | 'playground' | 'not-found';
 export type ThemeMode = 'light' | 'dark';
 
 export interface TestimonialItem {
