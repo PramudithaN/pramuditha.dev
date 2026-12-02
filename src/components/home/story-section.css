@@ -119,9 +119,9 @@
   width: 26px;
   height: 26px;
   border-radius: 50%;
-  border: none;
-  background: #141416;
-  color: #facc15;
+  border: 1px solid rgba(200, 255, 0, 0.45);
+  background: #0a0a0b;
+  color: #c8ff00;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -172,13 +172,13 @@
   }
 }
 
-/* Yellow Speech Bubble Pill */
+/* Acid-Lime Speech Bubble Pill */
 .story-beyond__pill {
   position: relative;
   appearance: none;
-  border: 1.5px solid #141416;
-  background: #facc15;
-  color: #141416;
+  border: 1.5px solid #0a0a0b;
+  background: #c8ff00;
+  color: #0a0a0b;
   font-family: inherit;
   font-size: 0.78rem;
   font-weight: 700;
@@ -191,7 +191,7 @@
 
 .story-beyond__pill:hover {
   transform: translateY(-1px);
-  box-shadow: 0 6px 14px rgba(250, 204, 21, 0.28);
+  box-shadow: 0 6px 14px rgba(200, 255, 0, 0.32);
 }
 
 .story-beyond__pill-tail {
@@ -200,9 +200,9 @@
   bottom: -5px;
   width: 8px;
   height: 8px;
-  background: #facc15;
-  border-right: 1.5px solid #141416;
-  border-bottom: 1.5px solid #141416;
+  background: #c8ff00;
+  border-right: 1.5px solid #0a0a0b;
+  border-bottom: 1.5px solid #0a0a0b;
   transform: rotate(45deg);
 }
 

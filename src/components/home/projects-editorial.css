@@ -12,17 +12,12 @@
 
   position: relative;
   width: 100%;
-  min-height: 92svh;
   background-color: var(--pf-bg);
   color: var(--pf-ink);
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  padding: clamp(2.5rem, 6vw, 4rem) clamp(1.5rem, 5vw, 3.5rem);
+  padding: clamp(3.25rem, 5.5vw, 4.75rem) clamp(1.25rem, 4vw, 3.5rem);
   font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
   overflow: hidden;
   touch-action: pan-y;
-  user-select: none;
 }
 
 .proj-folder-section[data-theme='dark'] {
@@ -66,6 +61,214 @@
 /* ==========================================================================
    Pure CSS Frosted Glass Folder Icon
    ========================================================================== */
+
+/* Compact Showcase Layout & Rich Project Details Grid */
+.proj-showcase__wrap {
+  max-width: 1180px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.proj-showcase__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.proj-showcase__intro {
+  display: flex;
+  align-items: center;
+  gap: 1.35rem;
+}
+
+.proj-folder--compact {
+  width: 96px !important;
+  height: 74px !important;
+  margin-bottom: 0 !important;
+  flex-shrink: 0;
+}
+
+.proj-showcase__kicker {
+  display: inline-block;
+  font-family: var(--font-mono, monospace);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: #2044ff;
+  margin-bottom: 0.25rem;
+}
+
+.proj-showcase__heading {
+  margin: 0 0 0.25rem;
+  font-size: clamp(1.65rem, 3vw, 2.35rem);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  color: var(--pf-ink);
+}
+
+.proj-showcase__sub {
+  margin: 0;
+  font-size: 0.86rem;
+  color: var(--pf-ink-muted);
+  max-width: 52ch;
+}
+
+.proj-showcase__all-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.6rem 1.15rem;
+  border-radius: 2px;
+  border: 1px solid #0a0a0b;
+  background: #0a0a0b;
+  color: #c8ff00;
+  font-family: var(--font-mono, monospace);
+  font-size: 0.74rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.proj-showcase__all-btn:hover {
+  background: #c8ff00;
+  color: #0a0a0b;
+}
+
+.proj-details-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.proj-detail-card {
+  display: flex;
+  flex-direction: column;
+  padding: 1.15rem 1.25rem;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(10, 10, 11, 0.1);
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.proj-folder-section[data-theme='dark'] .proj-detail-card {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(244, 244, 242, 0.12);
+}
+
+.proj-detail-card:hover {
+  transform: translateY(-3px);
+  border-color: #2044ff;
+  box-shadow: 0 14px 30px rgba(10, 10, 11, 0.08);
+}
+
+.proj-detail-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.6rem;
+}
+
+.proj-detail-card__lang {
+  padding: 0.14rem 0.48rem;
+  border-radius: 2px;
+  background: #0a0a0b;
+  color: #c8ff00;
+  font-family: var(--font-mono, monospace);
+  font-size: 0.64rem;
+  font-weight: 700;
+}
+
+.proj-detail-card__stars {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+  font-family: var(--font-mono, monospace);
+  font-size: 0.68rem;
+  color: var(--pf-ink-muted);
+}
+
+.proj-detail-card__title {
+  margin: 0 0 0.35rem;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--pf-ink);
+}
+
+.proj-detail-card__desc {
+  margin: 0 0 0.9rem;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--pf-ink-muted);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  flex: 1 1 auto;
+}
+
+.proj-detail-card__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding-top: 0.65rem;
+  border-top: 1px solid rgba(10, 10, 11, 0.08);
+}
+
+.proj-folder-section[data-theme='dark'] .proj-detail-card__foot {
+  border-top-color: rgba(244, 244, 242, 0.1);
+}
+
+.proj-detail-card__topics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+}
+
+.proj-detail-card__topics span {
+  padding: 0.12rem 0.4rem;
+  border-radius: 2px;
+  background: rgba(10, 10, 11, 0.06);
+  font-family: var(--font-mono, monospace);
+  font-size: 0.62rem;
+  color: var(--pf-ink);
+}
+
+.proj-detail-card__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+  font-family: var(--font-mono, monospace);
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #2044ff;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.proj-detail-card__link:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 960px) {
+  .proj-details-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .proj-details-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .proj-showcase__intro {
+    align-items: flex-start;
+  }
+}
 
 .proj-folder {
   position: relative;

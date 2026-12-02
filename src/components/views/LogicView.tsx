@@ -5,6 +5,7 @@ import SubpageHeader from '../common/SubpageHeader';
 import ScrollToTopButton from '../common/ScrollToTopButton';
 import TestimonialsEditorialSection from '../home/TestimonialsEditorialSection';
 import SignatureFooterSection from '../home/SignatureFooterSection';
+import GitHubContributionGraph from '../showcase/GitHubContributionGraph';
 import { EXTERNAL_LINKS } from '../../constants/links';
 import { useScrollTop } from '../../hooks/useScrollTop';
 import '../../styles/logic-terminal.css';
@@ -250,6 +251,9 @@ export default function LogicView({
               </div>
             </div>
           </section>
+
+          {/* 3.5 Real GitHub Contribution Graph */}
+          <GitHubContributionGraph />
 
           {/* 4. Separate Detailed Experience Section (Low Clutter Editorial Layout) */}
           <section className="code-experience" aria-label="Engineering Experience">

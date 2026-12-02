@@ -1292,13 +1292,13 @@
   }
 
   .header-hamburger-btn.open {
-    background: rgba(229, 29, 29, 0.18) !important;
-    border-color: rgba(229, 29, 29, 0.6) !important;
-    color: var(--accent-red, #e51d1d) !important;
+    background: #c8ff00 !important;
+    border-color: #c8ff00 !important;
+    color: #0a0a0b !important;
   }
 
   .header-hamburger-btn.open .header-hamburger-icon {
-    color: var(--accent-red, #e51d1d) !important;
+    color: #0a0a0b !important;
     transform: rotate(90deg);
   }
 

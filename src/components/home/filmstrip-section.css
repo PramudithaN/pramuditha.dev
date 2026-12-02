@@ -1,0 +1,193 @@
+/* ==========================================================================
+   35mm Filmstrip Video Tape Section (Separate Home Showcase)
+   ========================================================================== */
+
+.filmstrip-section {
+  position: relative;
+  width: 100%;
+  padding: clamp(4rem, 7vw, 6rem) 0;
+  background:
+    radial-gradient(ellipse 65% 50% at 15% 25%, rgba(200, 255, 0, 0.08) 0%, transparent 60%),
+    radial-gradient(ellipse 55% 45% at 88% 75%, rgba(32, 68, 255, 0.1) 0%, transparent 60%),
+    #0a0a0b;
+  color: #f4f4f2;
+  font-family: var(--font-display, 'Plus Jakarta Sans', system-ui, sans-serif);
+  overflow: hidden;
+  border-top: 1px solid rgba(244, 244, 242, 0.08);
+}
+
+.filmstrip-section__head {
+  max-width: 1120px;
+  margin: 0 auto clamp(2rem, 4vw, 3rem);
+  padding: 0 clamp(1.25rem, 4vw, 3rem);
+  text-align: center;
+}
+
+.filmstrip-section__kicker {
+  display: inline-block;
+  font-family: var(--font-mono, monospace);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: #c8ff00;
+  margin-bottom: 0.45rem;
+}
+
+.filmstrip-section__title {
+  margin: 0 0 0.5rem;
+  font-size: clamp(2rem, 3.8vw, 2.9rem);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  color: #f4f4f2;
+}
+
+.filmstrip-section__title em {
+  font-family: var(--font-serif, 'Instrument Serif', Georgia, serif);
+  font-style: italic;
+  font-weight: 400;
+  color: #c8ff00;
+}
+
+.filmstrip-section__note {
+  margin: 0 auto;
+  font-family: var(--font-mono, monospace);
+  font-size: 0.76rem;
+  color: rgba(244, 244, 242, 0.58);
+  max-width: 58ch;
+}
+
+/* Filmstrip Band */
+.filmstrip-band {
+  width: 108%;
+  margin-left: -4%;
+  padding: 8px 0;
+  background: #050506;
+  border-top: 1px solid rgba(244, 244, 242, 0.14);
+  border-bottom: 1px solid rgba(244, 244, 242, 0.14);
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.65);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.filmstrip-band--tilt-left {
+  transform: rotate(-1.4deg);
+  margin-bottom: 1.5rem;
+}
+
+.filmstrip-band--tilt-right {
+  transform: rotate(1.1deg);
+}
+
+.filmstrip-band__sprockets {
+  width: 100%;
+  height: 11px;
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(244, 244, 242, 0.52) 0 12px,
+    transparent 12px 26px
+  );
+  opacity: 0.68;
+}
+
+.filmstrip-band__viewport {
+  width: 100%;
+  overflow: hidden;
+}
+
+.filmstrip-band__track {
+  display: flex;
+  width: max-content;
+  gap: 12px;
+}
+
+.filmstrip-band__track--fwd {
+  animation: filmLoopFwd 34s linear infinite;
+}
+
+.filmstrip-band__track--rev {
+  animation: filmLoopRev 38s linear infinite;
+}
+
+.filmstrip-band:hover .filmstrip-band__track {
+  animation-play-state: paused;
+}
+
+@keyframes filmLoopFwd {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes filmLoopRev {
+  from {
+    transform: translateX(-50%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+.filmstrip-frame {
+  position: relative;
+  width: clamp(210px, 24vw, 310px);
+  aspect-ratio: 16 / 10;
+  flex-shrink: 0;
+  padding: 0;
+  border: 1px solid rgba(244, 244, 242, 0.18);
+  border-radius: 2px;
+  background: #141518;
+  overflow: hidden;
+  cursor: pointer;
+  transition: border-color 0.22s ease, transform 0.22s ease;
+}
+
+.filmstrip-frame:hover {
+  border-color: #c8ff00;
+  transform: scale(1.03);
+}
+
+.filmstrip-frame__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(0.75) contrast(1.1);
+  transition: filter 0.3s ease, transform 0.6s ease;
+}
+
+.filmstrip-frame:hover .filmstrip-frame__img {
+  filter: grayscale(0.1) contrast(1.04);
+  transform: scale(1.06);
+}
+
+.filmstrip-frame__meta {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 0.45rem 0.65rem;
+  background: linear-gradient(180deg, transparent 0%, rgba(10, 10, 11, 0.9) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-family: var(--font-mono, monospace);
+  font-size: 0.62rem;
+  color: #f4f4f2;
+}
+
+.filmstrip-frame__meta span:first-child {
+  color: #c8ff00;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.filmstrip-frame__meta span:last-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

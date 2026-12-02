@@ -35,8 +35,8 @@ const NAV_TABS: NavTab[] = [
   },
   {
     id: 'aesthetics',
-    label: 'Aesthetics & Motion',
-    shortLabel: 'Aesthetics',
+    label: 'Graphics',
+    shortLabel: 'Graphics',
     icon: Palette
   },
   {

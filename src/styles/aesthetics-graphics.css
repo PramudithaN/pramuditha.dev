@@ -1,0 +1,844 @@
+/* ==========================================================================
+   Graphics Page — 4-Part Visual Showcase (Theme-Aligned)
+   ========================================================================== */
+
+.graphics-subpage {
+  background: #0a0a0b !important;
+  color: #f4f4f2 !important;
+}
+
+.gfx-page {
+  width: 100%;
+  font-family: var(--font-display, 'Plus Jakarta Sans', system-ui, sans-serif);
+}
+
+/* --------------------------------------------------------------------------
+   1. Scattered Dark Editorial Poster Collage (Ref 2)
+   -------------------------------------------------------------------------- */
+.gfx-collage {
+  width: 100%;
+  padding: clamp(2.5rem, 5vw, 4.5rem) clamp(1.25rem, 4vw, 3rem);
+  background:
+    radial-gradient(circle at 25% 50%, rgba(32, 68, 255, 0.08) 0%, transparent 55%),
+    #0a0a0b;
+  color: #f4f4f2;
+  overflow: hidden;
+}
+
+.gfx-collage__inner {
+  max-width: 1180px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(260px, 0.85fr);
+  gap: clamp(2rem, 4vw, 3.5rem);
+  align-items: center;
+}
+
+.gfx-collage__pile {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+  padding: 0.5rem;
+}
+
+.gfx-collage__card {
+  position: relative;
+  padding: 6px;
+  background: #f4f4f2;
+  border: 0;
+  border-radius: 2px;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  cursor: pointer;
+  transform: rotate(var(--tilt, 0deg));
+  box-shadow: 0 18px 36px rgba(0, 0, 0, 0.55);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
+}
+
+.gfx-collage__card:hover {
+  transform: rotate(0deg) scale(1.06);
+  z-index: 4;
+  box-shadow: 0 0 0 2px #c8ff00, 0 24px 48px rgba(0, 0, 0, 0.7);
+}
+
+.gfx-collage__card img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.gfx-collage__copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.9rem;
+}
+
+.gfx-collage__kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.2rem 0.55rem;
+  border-radius: 2px;
+  background: rgba(200, 255, 0, 0.12);
+  border: 1px solid rgba(200, 255, 0, 0.35);
+  font-family: var(--font-mono, monospace);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: #c8ff00;
+}
+
+.gfx-collage__title {
+  margin: 0;
+  font-size: clamp(2.1rem, 4vw, 3.2rem);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1.04;
+  color: #f4f4f2;
+}
+
+.gfx-collage__desc {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: rgba(244, 244, 242, 0.68);
+  max-width: 38ch;
+}
+
+.gfx-collage__sig {
+  position: relative;
+  width: 190px;
+  height: 66px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 0.35rem;
+}
+
+.gfx-collage__sig-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.gfx-collage__sig span {
+  font-family: var(--font-serif, 'Instrument Serif', Georgia, serif);
+  font-style: italic;
+  font-size: 1.75rem;
+  color: #f4f4f2;
+}
+
+/* --------------------------------------------------------------------------
+   2. Rotating Disc Series Showcase (Ref 1 — Crisp Light Strip)
+   -------------------------------------------------------------------------- */
+.gfx-discs {
+  width: 100%;
+  padding: clamp(3rem, 6vw, 4.75rem) clamp(1.25rem, 4vw, 3rem);
+  background: #f4f4f2;
+  color: #0a0a0b;
+}
+
+.gfx-discs__inner {
+  max-width: 1180px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(220px, 0.72fr) minmax(0, 1.45fr);
+  gap: clamp(1.75rem, 4vw, 3rem);
+  align-items: center;
+}
+
+.gfx-discs__title {
+  margin: 0 0 1.25rem;
+  font-family: var(--font-serif, 'Instrument Serif', Georgia, serif);
+  font-size: clamp(1.65rem, 2.8vw, 2.3rem);
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  white-space: pre-line;
+  color: #0a0a0b;
+}
+
+.gfx-discs__table {
+  margin: 0 0 1.25rem;
+  border-top: 1px solid rgba(10, 10, 11, 0.2);
+}
+
+.gfx-discs__table > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.45rem 0;
+  border-bottom: 1px solid rgba(10, 10, 11, 0.14);
+  font-size: 0.72rem;
+}
+
+.gfx-discs__table dt {
+  font-family: var(--font-mono, monospace);
+  font-weight: 700;
+  color: #71717a;
+}
+
+.gfx-discs__table dd {
+  margin: 0;
+  font-weight: 600;
+  color: #0a0a0b;
+  text-align: right;
+}
+
+.gfx-discs__quote {
+  margin: 0;
+  font-family: var(--font-serif, 'Instrument Serif', Georgia, serif);
+  font-style: italic;
+  font-size: 1rem;
+  color: #3f3f46;
+}
+
+.gfx-discs__rack {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: center;
+  gap: 1.15rem;
+  padding: 1.25rem 0.5rem;
+  overflow: visible;
+}
+
+.gfx-disc {
+  position: relative;
+  width: 100%;
+  max-width: 175px;
+  aspect-ratio: 1 / 1;
+  justify-self: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #141518;
+  cursor: pointer;
+  overflow: hidden;
+  box-shadow: 0 18px 34px rgba(10, 10, 11, 0.22);
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
+}
+
+.gfx-disc:hover {
+  transform: translateY(-6px) rotate(12deg);
+}
+
+.gfx-disc.is-active {
+  transform: scale(1.08) rotate(18deg);
+  box-shadow: 0 0 0 3px #c8ff00, 0 24px 44px rgba(10, 10, 11, 0.32);
+}
+
+.gfx-disc__art {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.88;
+}
+
+.gfx-disc__ring {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 32%;
+  height: 32%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: #f4f4f2;
+  border: 5px solid rgba(255, 255, 255, 0.65);
+  box-shadow: inset 0 0 0 2px rgba(10, 10, 11, 0.25);
+}
+
+.gfx-disc__label {
+  position: absolute;
+  left: 50%;
+  bottom: 14%;
+  transform: translateX(-50%);
+  padding: 0.14rem 0.45rem;
+  border-radius: 2px;
+  background: rgba(10, 10, 11, 0.85);
+  color: #c8ff00;
+  font-family: var(--font-mono, monospace);
+  font-size: 0.58rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+/* --------------------------------------------------------------------------
+   3. Technical Brand & Social Kit Board (Ref 3)
+   -------------------------------------------------------------------------- */
+.gfx-board {
+  width: 100%;
+  padding: clamp(3rem, 6vw, 4.75rem) clamp(1.25rem, 4vw, 3rem);
+  background: #0a0a0b;
+  color: #f4f4f2;
+  border-top: 1px solid rgba(244, 244, 242, 0.1);
+}
+
+.gfx-board__inner {
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+.gfx-board__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  padding-bottom: 1.25rem;
+  margin-bottom: 1.5rem;
+  border-bottom: 1px solid rgba(244, 244, 242, 0.14);
+}
+
+.gfx-board__title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.gfx-board__num {
+  font-family: 'Anton', sans-serif;
+  font-size: 2.6rem;
+  line-height: 1;
+  color: #c8ff00;
+}
+
+.gfx-board__title {
+  margin: 0 0 0.2rem;
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+.gfx-board__sub {
+  margin: 0;
+  font-family: var(--font-mono, monospace);
+  font-size: 0.68rem;
+  color: rgba(244, 244, 242, 0.55);
+}
+
+.gfx-board__filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.gfx-board__tab {
+  padding: 0.36rem 0.8rem;
+  border-radius: 2px;
+  border: 1px solid rgba(244, 244, 242, 0.16);
+  background: transparent;
+  color: rgba(244, 244, 242, 0.72);
+  font-family: var(--font-mono, monospace);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.gfx-board__tab.is-active,
+.gfx-board__tab:hover {
+  background: #c8ff00;
+  border-color: #c8ff00;
+  color: #0a0a0b;
+  font-weight: 700;
+}
+
+.gfx-board__grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+.gfx-board__cell {
+  position: relative;
+  padding: 0;
+  border: 1px solid rgba(244, 244, 242, 0.14);
+  border-radius: 2px;
+  background: #111216;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  cursor: pointer;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.gfx-board__cell--wide {
+  grid-column: span 2;
+  aspect-ratio: 16 / 9;
+}
+
+.gfx-board__cell--tall {
+  grid-row: span 2;
+  aspect-ratio: auto;
+}
+
+.gfx-board__cell:hover {
+  border-color: #c8ff00;
+  transform: translateY(-2px);
+}
+
+.gfx-board__cell img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.gfx-board__cell-tag {
+  position: absolute;
+  bottom: 8px;
+  left: 8px;
+  padding: 0.14rem 0.4rem;
+  border-radius: 2px;
+  background: rgba(10, 10, 11, 0.85);
+  color: #c8ff00;
+  font-family: var(--font-mono, monospace);
+  font-size: 0.62rem;
+  font-weight: 700;
+}
+
+/* --------------------------------------------------------------------------
+   4. Cinema Video Reels Player & Horizontal Poster Strip (Ref 4)
+   -------------------------------------------------------------------------- */
+.gfx-cinema {
+  width: 100%;
+  padding: clamp(3rem, 6vw, 4.75rem) clamp(1.25rem, 4vw, 3rem);
+  background: #07080a;
+  color: #f4f4f2;
+  border-top: 1px solid rgba(244, 244, 242, 0.1);
+}
+
+.gfx-cinema__stage {
+  max-width: 1180px;
+  margin: 0 auto 2.5rem;
+}
+
+.gfx-cinema__backdrop {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 8.2;
+  border-radius: 4px;
+  overflow: hidden;
+  background: #0a0a0b;
+  border: 1px solid rgba(244, 244, 242, 0.14);
+}
+
+.gfx-cinema__iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.gfx-cinema__poster-bg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.gfx-cinema__scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(10, 10, 11, 0.25) 0%,
+    rgba(10, 10, 11, 0.85) 100%
+  );
+}
+
+.gfx-cinema__play {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  border: 2px solid #c8ff00;
+  background: rgba(10, 10, 11, 0.82);
+  color: #c8ff00;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.22s ease, background-color 0.22s ease, color 0.22s ease;
+}
+
+.gfx-cinema__play:hover {
+  transform: translate(-50%, -50%) scale(1.08);
+  background: #c8ff00;
+  color: #0a0a0b;
+}
+
+.gfx-cinema__info {
+  display: grid;
+  grid-template-columns: 120px minmax(0, 1fr);
+  gap: 1.5rem;
+  align-items: end;
+  margin-top: -3.25rem;
+  padding: 0 1.5rem;
+  position: relative;
+  z-index: 2;
+}
+
+.gfx-cinema__thumb {
+  width: 120px;
+  aspect-ratio: 3 / 4;
+  border-radius: 3px;
+  overflow: hidden;
+  border: 2px solid #f4f4f2;
+  box-shadow: 0 18px 36px rgba(0, 0, 0, 0.7);
+}
+
+.gfx-cinema__thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.gfx-cinema__badges {
+  display: flex;
+  gap: 0.4rem;
+  margin-bottom: 0.45rem;
+}
+
+.gfx-cinema__badge {
+  padding: 0.16rem 0.5rem;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.1);
+  font-family: var(--font-mono, monospace);
+  font-size: 0.64rem;
+  font-weight: 700;
+  color: #f4f4f2;
+}
+
+.gfx-cinema__badge.is-lime {
+  background: #c8ff00;
+  color: #0a0a0b;
+}
+
+.gfx-cinema__title {
+  margin: 0 0 0.35rem;
+  font-size: clamp(1.4rem, 2.6vw, 2rem);
+  font-weight: 700;
+  color: #f4f4f2;
+}
+
+.gfx-cinema__desc {
+  margin: 0;
+  font-size: 0.85rem;
+  line-height: 1.55;
+  color: rgba(244, 244, 242, 0.68);
+  max-width: 65ch;
+}
+
+.gfx-cinema__strip-wrap {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(244, 244, 242, 0.1);
+}
+
+.gfx-cinema__strip-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+.gfx-cinema__strip-head h3 {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #f4f4f2;
+}
+
+.gfx-cinema__strip-head span {
+  font-family: var(--font-mono, monospace);
+  font-size: 0.68rem;
+  color: #c8ff00;
+}
+
+.gfx-cinema__strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+  gap: 0.9rem;
+}
+
+.gfx-cinema__reel-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.3rem;
+  padding: 0.5rem;
+  border-radius: 3px;
+  border: 1px solid rgba(244, 244, 242, 0.12);
+  background: rgba(255, 255, 255, 0.03);
+  color: #f4f4f2;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.gfx-cinema__reel-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(244, 244, 242, 0.35);
+}
+
+.gfx-cinema__reel-card.is-active {
+  border-color: #c8ff00;
+  background: rgba(200, 255, 0, 0.06);
+}
+
+.gfx-cinema__reel-img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.gfx-cinema__reel-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.gfx-cinema__reel-card strong {
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.gfx-cinema__reel-card span {
+  font-family: var(--font-mono, monospace);
+  font-size: 0.62rem;
+  color: rgba(244, 244, 242, 0.55);
+}
+
+@media (max-width: 900px) {
+  .gfx-collage__inner,
+  .gfx-discs__inner {
+    grid-template-columns: 1fr;
+  }
+
+  .gfx-discs__rack {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    padding: 0.75rem 0;
+  }
+
+  .gfx-disc {
+    max-width: 165px;
+  }
+
+  .gfx-board__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .gfx-collage__pile {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .gfx-cinema__info {
+    grid-template-columns: 1fr;
+    margin-top: 1rem;
+    padding: 0;
+  }
+
+  .gfx-cinema__thumb {
+    display: none;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   5. Floating Glass Card Lightbox with Blurred Backdrop (Ref 5)
+   -------------------------------------------------------------------------- */
+.gfx-lightbox-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+  background: rgba(10, 10, 11, 0.72);
+  -webkit-backdrop-filter: blur(26px) saturate(140%);
+  backdrop-filter: blur(26px) saturate(140%);
+}
+
+.gfx-lightbox-card {
+  position: relative;
+  width: min(430px, 92vw);
+  height: min(610px, 86dvh);
+  border-radius: 22px;
+  overflow: hidden;
+  background: #0a0a0b;
+  border: 1px solid rgba(244, 244, 242, 0.18);
+  box-shadow: 0 36px 90px rgba(0, 0, 0, 0.75);
+  display: flex;
+  flex-direction: column;
+}
+
+.gfx-lightbox-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 4;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid rgba(244, 244, 242, 0.25);
+  background: rgba(10, 10, 11, 0.62);
+  color: #f4f4f2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.gfx-lightbox-close:hover {
+  background: #c8ff00;
+  border-color: #c8ff00;
+  color: #0a0a0b;
+}
+
+.gfx-lightbox-media {
+  position: relative;
+  flex: 1 1 auto;
+  width: 100%;
+  height: 100%;
+  background: #0a0a0b;
+}
+
+.gfx-lightbox-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.gfx-lightbox-img.is-ready {
+  opacity: 1;
+}
+
+.gfx-lightbox-overlay {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 3;
+  padding: 2.5rem 1.35rem 1.35rem;
+  background: linear-gradient(
+    180deg,
+    rgba(10, 10, 11, 0) 0%,
+    rgba(10, 10, 11, 0.78) 42%,
+    rgba(10, 10, 11, 0.96) 100%
+  );
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  color: #f4f4f2;
+}
+
+.gfx-lightbox-dots {
+  display: flex;
+  justify-content: center;
+  gap: 5px;
+  margin-bottom: 0.75rem;
+}
+
+.gfx-lightbox-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(244, 244, 242, 0.4);
+  transition: width 0.2s ease, background-color 0.2s ease;
+}
+
+.gfx-lightbox-dot.is-active {
+  width: 16px;
+  background: #c8ff00;
+}
+
+.gfx-lightbox-title {
+  margin: 0 0 0.25rem;
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #f4f4f2;
+}
+
+.gfx-lightbox-meta {
+  margin: 0 0 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--font-mono, monospace);
+  font-size: 0.7rem;
+  color: rgba(244, 244, 242, 0.74);
+}
+
+.gfx-lightbox-sep {
+  opacity: 0.4;
+}
+
+.gfx-lightbox-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.gfx-lightbox-nav-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.45rem 0.65rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #f4f4f2;
+  font-family: var(--font-mono, monospace);
+  font-size: 0.74rem;
+  font-weight: 700;
+}
+
+.gfx-lightbox-nav-pill button {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #f4f4f2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.gfx-lightbox-nav-pill button:hover {
+  color: #c8ff00;
+}
+
+.gfx-lightbox-cta {
+  flex: 1 1 auto;
+  height: 40px;
+  border-radius: 999px;
+  border: 0;
+  background: #f4f4f2;
+  color: #0a0a0b;
+  font-family: var(--font-display, 'Plus Jakarta Sans', system-ui, sans-serif);
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.gfx-lightbox-cta:hover {
+  background: #c8ff00;
+  transform: translateY(-1px);
+}

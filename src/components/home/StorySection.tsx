@@ -69,7 +69,7 @@ export default function StorySection({ theme, onNavigate }: StorySectionProps) {
             <path
               pathLength={1}
               d="M4 8H62L62 28L94 8H276"
-              stroke="#facc15"
+              stroke="#c8ff00"
               strokeWidth="7"
               strokeLinecap="round"
               strokeLinejoin="round"
@@ -88,9 +88,9 @@ export default function StorySection({ theme, onNavigate }: StorySectionProps) {
               title={isPlaying ? 'Pause' : 'Play'}
             >
               {isPlaying ? (
-                <Pause size={11} fill="#facc15" stroke="#facc15" />
+                <Pause size={11} fill="#c8ff00" stroke="#c8ff00" />
               ) : (
-                <Play size={11} fill="#facc15" stroke="#facc15" />
+                <Play size={11} fill="#c8ff00" stroke="#c8ff00" />
               )}
             </button>
 

@@ -381,6 +381,191 @@
 }
 
 /* --------------------------------------------------------------------------
+   3.5 Real GitHub Contribution Graph (Theme-Aligned)
+   -------------------------------------------------------------------------- */
+.code-contrib {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 clamp(1.25rem, 4vw, 3rem) 4rem;
+}
+
+.code-contrib__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.code-contrib__kicker {
+  display: inline-block;
+  margin-bottom: 0.45rem;
+  font-family: var(--font-mono, monospace);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: rgba(244, 244, 242, 0.72);
+}
+
+.code-contrib__title {
+  margin: 0;
+  font-size: clamp(1.2rem, 2.3vw, 1.55rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: #f4f4f2;
+}
+
+.code-contrib__years {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.code-contrib__year-btn {
+  padding: 0.3rem 0.65rem;
+  border-radius: 2px;
+  border: 1px solid rgba(244, 244, 242, 0.14);
+  background: transparent;
+  color: rgba(244, 244, 242, 0.65);
+  font-family: var(--font-mono, monospace);
+  font-size: 0.68rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.code-contrib__year-btn:hover {
+  border-color: rgba(244, 244, 242, 0.4);
+  color: #f4f4f2;
+}
+
+.code-contrib__year-btn.is-active {
+  background: #c8ff00;
+  border-color: #c8ff00;
+  color: #0a0a0b;
+  font-weight: 700;
+}
+
+.code-contrib__card {
+  padding: 1.25rem 1.35rem;
+  border-radius: 4px;
+  background: #07080a;
+  border: 1px solid rgba(244, 244, 242, 0.12);
+}
+
+.code-contrib__scroll {
+  width: 100%;
+  overflow-x: auto;
+  padding-bottom: 0.35rem;
+}
+
+.code-contrib__matrix-wrap {
+  min-width: 720px;
+}
+
+.code-contrib__months {
+  display: grid;
+  grid-template-columns: repeat(53, 1fr);
+  padding-left: 32px;
+  margin-bottom: 0.4rem;
+  font-family: var(--font-mono, monospace);
+  font-size: 0.64rem;
+  color: rgba(244, 244, 242, 0.55);
+}
+
+.code-contrib__grid-row {
+  display: flex;
+  gap: 8px;
+}
+
+.code-contrib__weekdays {
+  width: 24px;
+  flex-shrink: 0;
+  display: grid;
+  grid-template-rows: repeat(7, 11px);
+  gap: 3px;
+  font-family: var(--font-mono, monospace);
+  font-size: 0.6rem;
+  line-height: 11px;
+  color: rgba(244, 244, 242, 0.48);
+}
+
+.code-contrib__weeks {
+  flex: 1 1 auto;
+  display: grid;
+  grid-template-columns: repeat(53, minmax(0, 1fr));
+  gap: 3px;
+}
+
+.code-contrib__week {
+  display: grid;
+  grid-template-rows: repeat(7, 11px);
+  gap: 3px;
+}
+
+.code-contrib__cell {
+  width: 100%;
+  height: 11px;
+  border-radius: 2px;
+  display: block;
+}
+
+.code-contrib__cell.is-empty {
+  background: transparent;
+}
+
+.code-contrib__cell.is-lvl-0 {
+  background: rgba(244, 244, 242, 0.06);
+}
+
+.code-contrib__cell.is-lvl-1 {
+  background: rgba(200, 255, 0, 0.24);
+}
+
+.code-contrib__cell.is-lvl-2 {
+  background: rgba(200, 255, 0, 0.48);
+}
+
+.code-contrib__cell.is-lvl-3 {
+  background: rgba(200, 255, 0, 0.74);
+}
+
+.code-contrib__cell.is-lvl-4 {
+  background: #c8ff00;
+  box-shadow: 0 0 8px rgba(200, 255, 0, 0.35);
+}
+
+.code-contrib__foot {
+  margin-top: 0.85rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid rgba(244, 244, 242, 0.08);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.code-contrib__hover-info {
+  font-family: var(--font-mono, monospace);
+  font-size: 0.68rem;
+  color: rgba(244, 244, 242, 0.6);
+}
+
+.code-contrib__legend {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-family: var(--font-mono, monospace);
+  font-size: 0.64rem;
+  color: rgba(244, 244, 242, 0.52);
+}
+
+.code-contrib__legend .code-contrib__cell {
+  width: 11px;
+}
+
+/* --------------------------------------------------------------------------
    4. Separate Detailed Experience (Editorial, Zero Card Clutter)
    -------------------------------------------------------------------------- */
 .code-experience {

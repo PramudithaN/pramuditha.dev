@@ -222,7 +222,7 @@ export default function HeroSection({
                 className="hero-poster-btn hero-poster-btn--dark"
                 onClick={() => onNavigate?.('aesthetics')}
               >
-                <span>Aesthetics</span>
+                <span>Graphics</span>
                 <ArrowUpRight size={13} strokeWidth={2.3} />
               </button>
               <a

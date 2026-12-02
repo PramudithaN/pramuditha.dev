@@ -210,7 +210,7 @@ export default function SignatureFooterSection({
               className="profile-footer__nav-btn"
               onClick={() => onNavigate?.('aesthetics')}
             >
-              Aesthetics
+              Graphics
             </button>
             <a
               href={EXTERNAL_LINKS.GITHUB}

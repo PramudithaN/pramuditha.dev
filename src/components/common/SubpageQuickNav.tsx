@@ -27,8 +27,8 @@ const ALL_DESTINATIONS: Record<string, NavDestination> = {
   },
   aesthetics: {
     page: 'aesthetics',
-    title: 'Aesthetics & Motion',
-    tag: 'Creative & Video',
+    title: 'Graphics',
+    tag: 'Creative & Visuals',
     desc: 'High-impact graphic design, motion design, video editing reels, and typography showcases.',
     icon: 'mdi:palette-swatch-outline'
   },

@@ -9,6 +9,7 @@ import DeveloperTimelineSection from '../home/DeveloperTimelineSection';
 import ProjectsEditorialSection from '../home/ProjectsEditorialSection';
 import GraphicTimelineSection from '../home/GraphicTimelineSection';
 import AestheticsCollageSection from '../home/AestheticsCollageSection';
+import FilmstripSection from '../home/FilmstripSection';
 import SpotlightSection from '../home/SpotlightSection';
 import TestimonialsEditorialSection from '../home/TestimonialsEditorialSection';
 import BrandStatementSection from '../home/BrandStatementSection';
@@ -46,8 +47,7 @@ export default function HomeView({
   onOpenSearch,
   onNotFoundSearch
 }: HomeViewProps) {
-  const [experience, setExperience] = useState<ExperienceMode>(getInitialExperience);
-  const [isSwitching, setIsSwitching] = useState<boolean>(false);
+  const [experience] = useState<ExperienceMode>(getInitialExperience);
 
   // Smooth Lenis momentum + gentle magnetic section snapping for Editorial Experience
   useEffect(() => {
@@ -161,29 +161,6 @@ export default function HomeView({
     };
   }, [experience]);
 
-  const toggleExperience = () => {
-    if (isSwitching) return;
-    setIsSwitching(true);
-
-    const next: ExperienceMode = experience === 'classic' ? 'new' : 'classic';
-    setExperience(next);
-    try {
-      sessionStorage.setItem(EXPERIENCE_STORAGE_KEY, next);
-    } catch {
-      // ignore storage errors
-    }
-
-    const scrollContainer = document.querySelector<HTMLElement>('.scroll-container');
-    if (scrollContainer) {
-      scrollContainer.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-
-    window.setTimeout(() => {
-      setIsSwitching(false);
-    }, 520);
-  };
-
   return (
     <>
       <AnimatePresence mode="wait">
@@ -216,11 +193,12 @@ export default function HomeView({
               onNavigate={onNavigate}
               onNotFoundSearch={onNotFoundSearch}
             />
-            <StorySection theme={theme} onNavigate={onNavigate} />
             <DeveloperTimelineSection theme={theme} />
             <ProjectsEditorialSection theme={theme} onNavigate={onNavigate} />
+            <StorySection theme={theme} onNavigate={onNavigate} />
             <GraphicTimelineSection />
             <AestheticsCollageSection />
+            <FilmstripSection onNavigate={onNavigate} />
             <SpotlightSection />
             <TestimonialsEditorialSection theme={theme} />
             <BrandStatementSection />
@@ -228,23 +206,6 @@ export default function HomeView({
           </motion.main>
         )}
       </AnimatePresence>
-
-      <button
-        type="button"
-        className={`experience-switcher ${
-          experience === 'new' ? 'experience-switcher--new' : ''
-        } ${isSwitching ? 'experience-switcher--switching' : ''}`}
-        onClick={toggleExperience}
-        disabled={isSwitching}
-        aria-label={
-          experience === 'classic'
-            ? 'Switch to New Editorial Theme'
-            : 'Switch back to Classic Theme'
-        }
-      >
-        <span className="experience-switcher__dot" aria-hidden="true" />
-        <span>{experience === 'classic' ? 'New Theme' : 'Classic Theme'}</span>
-      </button>
     </>
   );
 }

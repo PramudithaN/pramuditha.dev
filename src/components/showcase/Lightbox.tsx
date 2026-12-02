@@ -1,7 +1,7 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { motion } from 'motion/react';
-import { Icon } from '@iconify/react';
+import { ChevronLeft, ChevronRight, X } from 'lucide-react';
 import { springs } from '../../constants/motion';
 
 export interface GalleryImage {
@@ -20,6 +20,7 @@ export default function Lightbox({ images, startIndex, onClose }: LightboxProps)
   const [current, setCurrent] = useState(startIndex);
   const [imgLoaded, setImgLoaded] = useState(false);
   const [currentSrc, setCurrentSrc] = useState(images[startIndex]?.src || '');
+  const touchStartRef = useRef<{ x: number; y: number } | null>(null);
 
   useEffect(() => {
     setImgLoaded(false);
@@ -98,9 +99,13 @@ export default function Lightbox({ images, startIndex, onClose }: LightboxProps)
     };
   }, []);
 
+  const activeItem = images[current];
+  const boardTitle = (activeItem?.board || 'Graphics').toUpperCase();
+  const visibleDots = Math.min(images.length, 6);
+
   return createPortal(
     <motion.div
-      className="lightbox-overlay"
+      className="gfx-lightbox-backdrop"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
@@ -108,86 +113,122 @@ export default function Lightbox({ images, startIndex, onClose }: LightboxProps)
       onClick={onClose}
       aria-modal="true"
       role="dialog"
+      aria-label="Graphic Artwork Viewer"
     >
-      {/* Close button with hover animation */}
-      <motion.button
-        type="button"
-        className="lightbox-close"
-        whileHover={{ scale: 1.12 }}
-        whileTap={{ scale: 0.92 }}
-        onClick={onClose}
-        aria-label="Close"
-      >
-        <Icon icon="mdi:close" />
-      </motion.button>
-
-      {/* Counter */}
-      <div className="lightbox-counter">
-        {current + 1} / {images.length}
-      </div>
-
-      {/* Prev */}
-      {images.length > 1 && (
-        <motion.button
-          type="button"
-          className="lightbox-nav lightbox-prev"
-          whileHover={{ scale: 1.12, x: -3 }}
-          whileTap={{ scale: 0.9 }}
-          onClick={(e) => {
-            e.stopPropagation();
-            prev();
-          }}
-          aria-label="Previous image"
-        >
-          <Icon icon="mdi:chevron-left" />
-        </motion.button>
-      )}
-
-      {/* Image with pull-to-dismiss gesture */}
       <motion.div
-        className="lightbox-img-wrap"
-        initial={{ scale: 0.92, opacity: 0, y: 16 }}
+        className="gfx-lightbox-card"
+        initial={{ scale: 0.94, opacity: 0, y: 18 }}
         animate={{ scale: 1, opacity: 1, y: 0 }}
-        exit={{ scale: 0.92, opacity: 0, y: 16 }}
+        exit={{ scale: 0.94, opacity: 0, y: 18 }}
         transition={springs.smooth}
         drag="y"
         dragConstraints={{ top: 0, bottom: 0 }}
-        dragElastic={0.65}
+        dragElastic={0.6}
         onDragEnd={(_e, info) => {
           if (Math.abs(info.offset.y) > 90 || Math.abs(info.velocity.y) > 400) {
             onClose();
           }
         }}
+        onTouchStart={(e) => {
+          const t = e.touches[0];
+          if (t) touchStartRef.current = { x: t.clientX, y: t.clientY };
+        }}
+        onTouchEnd={(e) => {
+          const start = touchStartRef.current;
+          const t = e.changedTouches[0];
+          touchStartRef.current = null;
+          if (!start || !t || images.length <= 1) return;
+          const dx = t.clientX - start.x;
+          const dy = t.clientY - start.y;
+          if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) {
+            if (dx < 0) next();
+            else prev();
+          }
+        }}
         onClick={(e) => e.stopPropagation()}
       >
-        {!imgLoaded && <div className="lightbox-img-skeleton" />}
-        <img
-          key={currentSrc}
-          src={currentSrc}
-          alt=""
-          className={`lightbox-img${imgLoaded ? ' lightbox-img-ready' : ''}`}
-          referrerPolicy="no-referrer"
-          onLoad={() => setImgLoaded(true)}
-          onError={handleImageError}
-        />
-      </motion.div>
-
-      {/* Next */}
-      {images.length > 1 && (
-        <motion.button
+        <button
           type="button"
-          className="lightbox-nav lightbox-next"
-          whileHover={{ scale: 1.12, x: 3 }}
-          whileTap={{ scale: 0.9 }}
-          onClick={(e) => {
-            e.stopPropagation();
-            next();
-          }}
-          aria-label="Next image"
+          className="gfx-lightbox-close"
+          onClick={onClose}
+          aria-label="Close artwork viewer"
         >
-          <Icon icon="mdi:chevron-right" />
-        </motion.button>
-      )}
+          <X size={16} />
+        </button>
+
+        <div className="gfx-lightbox-media">
+          {!imgLoaded && <div className="lightbox-img-skeleton" />}
+          <img
+            key={currentSrc}
+            src={currentSrc}
+            alt={`${boardTitle} graphic artwork`}
+            className={`gfx-lightbox-img ${imgLoaded ? 'is-ready' : ''}`}
+            referrerPolicy="no-referrer"
+            onLoad={() => setImgLoaded(true)}
+            onError={handleImageError}
+          />
+        </div>
+
+        {/* Bottom Glass Overlay matching Reference */}
+        <div className="gfx-lightbox-overlay">
+          {images.length > 1 && (
+            <div className="gfx-lightbox-dots" aria-hidden="true">
+              {Array.from({ length: visibleDots }, (_, idx) => {
+                const activeDot = current % visibleDots === idx;
+                return (
+                  <span
+                    key={idx}
+                    className={`gfx-lightbox-dot ${activeDot ? 'is-active' : ''}`}
+                  />
+                );
+              })}
+            </div>
+          )}
+
+          <h2 className="gfx-lightbox-title">{boardTitle} ARCHIVE</h2>
+          <p className="gfx-lightbox-meta">
+            <span>Pramuditha Studio</span>
+            <span className="gfx-lightbox-sep">|</span>
+            <span>Series: {boardTitle}</span>
+            <span className="gfx-lightbox-sep">|</span>
+            <span>
+              {current + 1} / {images.length}
+            </span>
+          </p>
+
+          <div className="gfx-lightbox-actions">
+            {images.length > 1 && (
+              <div className="gfx-lightbox-nav-pill">
+                <button
+                  type="button"
+                  onClick={prev}
+                  aria-label="Previous image"
+                >
+                  <ChevronLeft size={16} />
+                </button>
+                <span>
+                  {String(current + 1).padStart(2, '0')}
+                </span>
+                <button
+                  type="button"
+                  onClick={next}
+                  aria-label="Next image"
+                >
+                  <ChevronRight size={16} />
+                </button>
+              </div>
+            )}
+
+            <button
+              type="button"
+              className="gfx-lightbox-cta"
+              onClick={onClose}
+            >
+              Close Preview
+            </button>
+          </div>
+        </div>
+      </motion.div>
     </motion.div>,
     document.body
   );
