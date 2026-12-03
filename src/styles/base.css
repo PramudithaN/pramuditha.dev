@@ -50,16 +50,37 @@
   --font-wide: 'Space Grotesk', sans-serif;
 }
 
-* {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
   scrollbar-width: none;
   -ms-overflow-style: none;
+  -webkit-tap-highlight-color: transparent;
 }
 
 *::-webkit-scrollbar {
   display: none;
+}
+
+a,
+button,
+[role="button"],
+summary,
+.nav-link,
+.brand-logo,
+.designer-spread__node,
+.dev-ribbon__node {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+:where(a, button, [role="button"], [tabindex]):focus:not(:focus-visible) {
+  outline: none;
 }
 
 body {
