@@ -285,16 +285,37 @@
 }
 
 @media (max-width: 768px) {
+  .dev-ribbon-section {
+    padding: 2.25rem 1rem;
+  }
+
+  .dev-ribbon__top {
+    gap: 1rem;
+    margin-bottom: 1rem;
+  }
+
   .dev-ribbon__graphic-wrap {
     display: none;
   }
 
   .dev-ribbon__focus-grid {
     width: 100%;
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.4rem;
+  }
+
+  .dev-ribbon__focus-item {
+    padding: 0.38rem 0.52rem;
+    gap: 0.4rem;
+  }
+
+  .dev-ribbon__focus-metric {
+    font-size: 0.62rem;
+    padding: 0.12rem 0.34rem;
   }
 
   .dev-ribbon__focus-label {
+    font-size: 0.68rem;
     white-space: normal;
     overflow-wrap: anywhere;
   }
@@ -302,15 +323,17 @@
   .dev-ribbon__mobile-list {
     display: grid;
     grid-template-columns: 1fr;
-    gap: 0.55rem;
-    margin: 0.5rem 0 0.75rem;
+    gap: 0.5rem;
+    margin: 0.4rem 0 0.65rem;
   }
 
   .dev-ribbon__mobile-item {
     display: flex;
     align-items: center;
-    gap: 0.75rem;
-    padding: 0.75rem 0.9rem;
+    flex-wrap: wrap;
+    gap: 0.5rem 0.65rem;
+    min-height: 44px;
+    padding: 0.7rem 0.85rem;
     border-radius: 4px;
     border: 1px solid rgba(10, 10, 11, 0.12);
     background: #ffffff;
@@ -331,9 +354,10 @@
 
   .dev-ribbon__mobile-year {
     font-family: var(--font-mono, monospace);
-    font-size: 0.72rem;
+    font-size: 0.68rem;
     font-weight: 700;
     color: #2044ff;
+    flex-shrink: 0;
   }
 
   .dev-ribbon__mobile-item.is-active .dev-ribbon__mobile-year {
@@ -341,7 +365,33 @@
   }
 
   .dev-ribbon__mobile-metric {
-    font-size: 0.88rem;
+    font-size: 0.84rem;
     font-weight: 700;
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: break-word;
+  }
+
+  .dev-ribbon__detail-card {
+    padding: 0.9rem 1rem;
+    margin-top: 0.5rem;
+  }
+
+  .dev-ribbon__detail-role {
+    font-size: 0.9rem;
+  }
+
+  .dev-ribbon__detail-org {
+    font-size: 0.76rem;
+  }
+
+  .dev-ribbon__detail-desc {
+    font-size: 0.82rem;
+  }
+}
+
+@media (max-width: 359px) {
+  .dev-ribbon__focus-grid {
+    grid-template-columns: 1fr;
   }
 }

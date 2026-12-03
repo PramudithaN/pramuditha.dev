@@ -1248,7 +1248,7 @@
 /* Settings Grid */
 .admin-settings-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
   gap: 1.5rem;
 }
 
@@ -1781,15 +1781,39 @@
   .admin-workspace-hero {
     width: calc(100% - 1.25rem);
     margin: 1rem auto 0.75rem;
+    gap: 0.9rem;
+  }
+  .admin-workspace-kpis {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.5rem;
+    padding: 0.55rem 0.65rem;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(244, 244, 242, 0.08);
+  }
+  .admin-kpi-stat {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 0.18rem;
   }
   .admin-workspace-body {
     width: calc(100% - 1.25rem);
     grid-template-columns: 1fr;
     gap: 0.75rem;
   }
-  /* Hide redundant icon-only rail on mobile; full labeled tab bar below handles navigation */
+  /* Hide redundant icon-only rail on mobile; sticky horizontal tab bar handles navigation */
   .admin-icon-rail {
     display: none;
+  }
+  .admin-project-selector-panel {
+    max-height: 235px;
+    padding: 0.9rem;
+  }
+  .admin-media-editor-panel {
+    scroll-margin-top: 4.5rem;
   }
 }
 
@@ -1797,52 +1821,85 @@
   .admin-schedule-summary {
     display: none;
   }
+  .admin-workspace-back-btn {
+    width: 44px;
+    height: 44px;
+  }
   .admin-tab-bar {
+    position: sticky;
+    top: 0;
+    z-index: 40;
     display: flex;
-    flex-wrap: wrap;
-    gap: 0.42rem;
-    padding: 0.2rem 0 0.75rem;
-    overflow-x: visible;
+    flex-wrap: nowrap;
+    gap: 0.45rem;
+    margin: 0 -0.625rem;
+    padding: 0.6rem 0.625rem;
+    background: rgba(10, 10, 11, 0.92);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    -webkit-overflow-scrolling: touch;
   }
   .admin-tab-item {
-    padding: 0.42rem 0.7rem;
-    font-size: 0.74rem;
-    min-height: 36px;
+    scroll-snap-align: center;
+    padding: 0.48rem 0.85rem;
+    font-size: 0.76rem;
+    min-height: 42px;
+    flex-shrink: 0;
   }
   .admin-main-content {
-    padding: 0.75rem 0 5.5rem;
+    padding: 0.9rem 0 5.5rem;
   }
   .admin-section-header {
     flex-direction: column;
+    align-items: stretch;
+    gap: 0.75rem;
+  }
+  .admin-section-header .admin-primary-btn {
+    width: 100%;
+    justify-content: center;
+    min-height: 44px;
+  }
+  .admin-card-item {
+    padding: 1rem 1.05rem;
+    border-radius: 16px;
+    gap: 0.75rem;
+  }
+  .admin-card-header {
+    flex-wrap: wrap;
     align-items: flex-start;
     gap: 0.75rem;
   }
-  .admin-card {
-    padding: 1rem;
-    border-radius: 10px;
+  .admin-card-meta {
+    min-width: 0;
+    flex: 1 1 calc(100% - 60px);
   }
-  .admin-testimonial-text {
-    font-size: 0.86rem;
-    line-height: 1.5;
-    display: -webkit-box;
-    -webkit-line-clamp: 4;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
+  .admin-card-title {
+    font-size: 0.98rem;
   }
-  .admin-item-btn {
-    min-width: 38px;
-    min-height: 38px;
+  .admin-card-body-text {
+    font-size: 0.84rem;
+    line-height: 1.55;
   }
-  .admin-project-select-list {
-    max-height: 230px;
-    overflow-y: auto;
+  .admin-icon-action-btn {
+    min-width: 40px;
+    min-height: 40px;
+    border-radius: 8px;
   }
   .admin-form-row {
     flex-direction: column;
     gap: 0.9rem;
   }
-  .admin-card-header {
+  .admin-input-btn-group {
     flex-wrap: wrap;
+  }
+  /* Prevent iOS Safari zoom on input focus */
+  .admin-input,
+  .admin-textarea,
+  .admin-media-url-input,
+  .admin-login-pill-input {
+    font-size: 16px;
   }
   .admin-video-row {
     flex-direction: column;
@@ -1855,22 +1912,91 @@
   .admin-item-actions {
     width: 100%;
     justify-content: flex-end;
-    margin-top: 0.4rem;
+    padding-top: 0.5rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
   }
   .admin-item-actions.vertical {
     flex-direction: row;
   }
-  .admin-modal-box {
-    width: calc(100vw - 1.25rem);
-    max-height: 90vh;
-    padding: 1.1rem;
+  .admin-media-editor-panel {
+    padding: 1.05rem;
+    gap: 1.1rem;
+  }
+  .admin-media-url-row {
+    flex-direction: column;
+  }
+  .admin-media-add-url-btn {
+    width: 100%;
+    justify-content: center;
+    min-height: 44px;
+  }
+  .admin-media-cards-grid {
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 0.8rem;
+  }
+  .admin-make-hero-btn,
+  .admin-delete-media-btn {
+    min-height: 38px;
+  }
+  .admin-settings-card {
+    padding: 1.15rem;
+    min-width: 0;
+    overflow: hidden;
+  }
+  .settings-card-title {
+    flex-wrap: wrap;
+    font-size: 1rem;
   }
   .admin-toast {
     top: auto;
-    bottom: 1rem;
-    left: 1rem;
-    right: 1rem;
+    bottom: calc(1rem + env(safe-area-inset-bottom));
+    left: 0.85rem;
+    right: 0.85rem;
     justify-content: center;
+    pointer-events: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .admin-modal-backdrop {
+    align-items: flex-end;
+    padding: 0;
+  }
+  .admin-modal-box {
+    width: 100%;
+    max-width: 100%;
+    max-height: 92dvh;
+    border-radius: 20px 20px 0 0;
+    padding: 1.25rem 1.05rem calc(1.25rem + env(safe-area-inset-bottom));
+    gap: 1.15rem;
+  }
+  .admin-modal-close {
+    min-width: 40px;
+    min-height: 40px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .admin-modal-actions {
+    flex-direction: column-reverse;
+    align-items: stretch;
+    gap: 0.6rem;
+  }
+  .admin-modal-actions .admin-primary-btn,
+  .admin-modal-actions .admin-secondary-btn {
+    width: 100%;
+    justify-content: center;
+    min-height: 44px;
+  }
+}
+
+@media (max-width: 400px) {
+  .admin-schedule-dark-segment {
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+  .admin-media-cards-grid {
+    grid-template-columns: 1fr;
   }
 }
 
@@ -2104,6 +2230,11 @@
   font-size: 0.82rem;
   outline: none;
   transition: border-color 0.2s ease;
+}
+
+.admin-project-search-input {
+  padding: 0.48rem 0.75rem;
+  font-size: 0.78rem;
 }
 
 .admin-media-url-input:focus {

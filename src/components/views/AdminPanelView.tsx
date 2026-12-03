@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Icon } from '@iconify/react';
 import {
   type PortfolioContent,
@@ -75,6 +75,8 @@ export default function AdminPanel({ onNavigateHome }: AdminPanelProps) {
   const [selectedProjectMediaId, setSelectedProjectMediaId] = useState<string>('reminder-afk');
   const [newMediaUrlInput, setNewMediaUrlInput] = useState<string>('');
   const [projectMediaSearch, setProjectMediaSearch] = useState<string>('');
+  const tabBarRef = useRef<HTMLElement | null>(null);
+  const mediaEditorRef = useRef<HTMLDivElement | null>(null);
 
   // Combined list of projects (curated portfolio projects + showcase repos)
   const allAdminProjects = React.useMemo(() => {
@@ -127,6 +129,13 @@ export default function AdminPanel({ onNavigateHome }: AdminPanelProps) {
   useEffect(() => {
     isAdminAuthenticated().then((authed) => setIsAuthenticated(authed));
   }, []);
+
+  useEffect(() => {
+    const navEl = tabBarRef.current;
+    if (!navEl) return;
+    const activeTabEl = navEl.querySelector<HTMLElement>('.admin-tab-item.active');
+    activeTabEl?.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+  }, [currentTab]);
 
   const showToast = (msg: string) => {
     setToastMessage(msg);
@@ -776,7 +785,7 @@ create policy "Admin can modify portfolio content"
 
         <div className="admin-workspace-main-col">
           {/* Navigation Pill Chips */}
-          <nav className="admin-tab-bar">
+          <nav ref={tabBarRef} className="admin-tab-bar" aria-label="Admin sections">
             <button
               type="button"
               className={`admin-tab-item ${currentTab === 'logic-testimonials' ? 'active' : ''}`}
@@ -1404,8 +1413,7 @@ create policy "Admin can modify portfolio content"
                   </h3>
                   <input
                     type="search"
-                    className="admin-media-url-input"
-                    style={{ padding: '0.45rem 0.75rem', fontSize: '0.75rem' }}
+                    className="admin-media-url-input admin-project-search-input"
                     placeholder="Search repos & projects..."
                     value={projectMediaSearch}
                     onChange={(e) => setProjectMediaSearch(e.target.value)}
@@ -1435,7 +1443,17 @@ create policy "Admin can modify portfolio content"
                         key={proj.id}
                         type="button"
                         className={`admin-project-select-item ${isSelected ? 'active' : ''}`}
-                        onClick={() => setSelectedProjectMediaId(proj.id)}
+                        onClick={() => {
+                          setSelectedProjectMediaId(proj.id);
+                          if (window.innerWidth <= 900) {
+                            window.requestAnimationFrame(() => {
+                              mediaEditorRef.current?.scrollIntoView({
+                                behavior: 'smooth',
+                                block: 'start',
+                              });
+                            });
+                          }
+                        }}
                       >
                         <div className="admin-project-select-info">
                           <span className="admin-project-select-name">{proj.title}</span>
@@ -1472,7 +1490,7 @@ create policy "Admin can modify portfolio content"
                   : (hasCustomMedia ? (customList as string[]) : activeProject.defaultImages);
 
                 return (
-                  <div className="admin-media-editor-panel">
+                  <div ref={mediaEditorRef} className="admin-media-editor-panel">
                     <div className="admin-media-editor-header">
                       <div>
                         <h3 className="admin-media-project-title">{activeProject.title}</h3>

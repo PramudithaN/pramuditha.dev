@@ -19,7 +19,17 @@ export default function HeroSection({
   onNavigate,
 }: HeroSectionProps) {
   const [isVisible, setIsVisible] = useState(false);
+  const [needsGyroPermission, setNeedsGyroPermission] = useState<boolean>(() => {
+    if (typeof window === 'undefined') return false;
+    const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    if (reducedMotion) return false;
+    const DeviceOrientCtor = window.DeviceOrientationEvent as unknown as
+      | DeviceOrientationEventWithPermission
+      | undefined;
+    return typeof DeviceOrientCtor?.requestPermission === 'function';
+  });
   const sectionRef = useRef<HTMLElement>(null);
+  const requestGyroRef = useRef<(() => void) | null>(null);
 
   useEffect(() => {
     const rafId = window.requestAnimationFrame(() => {
@@ -28,10 +38,11 @@ export default function HeroSection({
     return () => window.cancelAnimationFrame(rafId);
   }, []);
 
-  // Multi-layer Hero Parallax: Desktop cursor + automatic mobile gyroscope (no click required)
+  // Multi-layer Hero Parallax: Desktop cursor + automatic mobile gyroscope (iOS 13+ permission-safe)
   useEffect(() => {
     const sectionEl = sectionRef.current;
     if (!sectionEl) return;
+    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
 
     let targetX = 0;
     let targetY = 0;
@@ -99,43 +110,66 @@ export default function HeroSection({
     };
 
     const attachGyro = () => {
+      window.removeEventListener('deviceorientation', handleOrientation, true);
+      baseBeta = null;
+      baseGamma = null;
       window.addEventListener('deviceorientation', handleOrientation, true);
     };
 
-    // Attach immediately on mount so Android & standard mobile browsers move without clicking
-    attachGyro();
-
-    // Also handle iOS 13+ permission silently on first touch if required
     const DeviceOrientCtor = window.DeviceOrientationEvent as unknown as
       | DeviceOrientationEventWithPermission
       | undefined;
-    const handleFirstTouch = () => {
-      if (typeof DeviceOrientCtor?.requestPermission === 'function') {
+    const requiresPermission = typeof DeviceOrientCtor?.requestPermission === 'function';
+
+    if (!requiresPermission) {
+      // Attach immediately on Android & standard mobile browsers
+      attachGyro();
+    }
+
+    let isRequesting = false;
+    const removeGestureListeners = () => {
+      window.removeEventListener('touchend', requestGyroPermission);
+      window.removeEventListener('click', requestGyroPermission);
+    };
+
+    const requestGyroPermission = () => {
+      if (!requiresPermission || isRequesting || !DeviceOrientCtor?.requestPermission) return;
+      isRequesting = true;
+      try {
         DeviceOrientCtor.requestPermission()
           .then((res) => {
             if (res === 'granted') {
               attachGyro();
             }
+            setNeedsGyroPermission(false);
+            removeGestureListeners();
           })
           .catch(() => {
-            // Ignore permission denial gracefully
+            // Keep listeners active if WebKit rejected a non-gesture event,
+            // so a direct tap on "Enable Motion" or next click can still succeed.
+            isRequesting = false;
           });
+      } catch {
+        isRequesting = false;
       }
     };
 
+    requestGyroRef.current = requestGyroPermission;
+
     sectionEl.addEventListener('pointermove', handlePointerMove, { passive: true });
     sectionEl.addEventListener('pointerleave', handlePointerLeave, { passive: true });
-    window.addEventListener('touchstart', handleFirstTouch, {
-      once: true,
-      passive: true,
-    });
+    if (requiresPermission) {
+      window.addEventListener('touchend', requestGyroPermission, { passive: true });
+      window.addEventListener('click', requestGyroPermission, { passive: true });
+    }
 
     return () => {
       if (rafId) window.cancelAnimationFrame(rafId);
+      requestGyroRef.current = null;
       sectionEl.removeEventListener('pointermove', handlePointerMove);
       sectionEl.removeEventListener('pointerleave', handlePointerLeave);
       window.removeEventListener('deviceorientation', handleOrientation, true);
-      window.removeEventListener('touchstart', handleFirstTouch);
+      removeGestureListeners();
     };
   }, []);
 
@@ -239,6 +273,16 @@ export default function HeroSection({
             <span className="hero-poster-footer__brand">
               <strong>PRAMUDITHA</strong>.dev
             </span>
+            {needsGyroPermission && (
+              <button
+                type="button"
+                className="hero-poster-btn hero-poster-btn--dark"
+                onClick={() => requestGyroRef.current?.()}
+                aria-label="Enable motion parallax"
+              >
+                Enable Motion
+              </button>
+            )}
             <span className="hero-poster-footer__tag">Engineering</span>
           </div>
         </div>
