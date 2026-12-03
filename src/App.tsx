@@ -15,29 +15,9 @@ import {
 } from './components/views';
 import { PageTransitionOverlay, CommandPalette } from './components/common';
 import ReactingGridLoader from './components/common/ReactingGridLoader';
-import MaintenanceView from './components/views/MaintenanceView';
 import './index.css';
 
-// Show maintenance view in deployed production builds (unless VITE_MAINTENANCE_MODE=false),
-// or locally when ?maintenance=1 is in the URL for previewing.
-const IS_MAINTENANCE_PREVIEW =
-  typeof window !== 'undefined' &&
-  new URLSearchParams(window.location.search).get('maintenance') === '1';
-
-const IS_MAINTENANCE_MODE =
-  IS_MAINTENANCE_PREVIEW ||
-  (import.meta.env.PROD && import.meta.env.VITE_MAINTENANCE_MODE !== 'false');
-
 export default function App() {
-  if (IS_MAINTENANCE_MODE) {
-    return (
-      <>
-        <MaintenanceView />
-        <Analytics />
-      </>
-    );
-  }
-
   return <PortfolioApp />;
 }
 

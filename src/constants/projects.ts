@@ -128,11 +128,11 @@ export const portfolioProjects: ProjectItem[] = [
       showcasePage: 'reminder'
     },
     media: {
-      heroImage: '/images/Screenshot 2026-09-03 003623.webp',
+      heroImage: '/images/Screenshot 2026-09-03 003623.avif',
       gallery: [
-        '/images/Screenshot 2026-09-03 003623.webp',
-        '/images/Screenshot 2026-09-03 003630.webp',
-        '/images/Screenshot 2026-09-03 003651.webp'
+        '/images/Screenshot 2026-09-03 003623.avif',
+        '/images/Screenshot 2026-09-03 003630.avif',
+        '/images/Screenshot 2026-09-03 003651.avif'
       ],
       interactiveType: '3d'
     },

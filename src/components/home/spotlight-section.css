@@ -24,8 +24,41 @@
   pointer-events: none;
 }
 
+/* Light starts turned OFF until scrolled into view */
 .spotlight-section__beam {
-  animation: spotlightBreathe 4.2s ease-in-out infinite alternate;
+  opacity: 0;
+  clip-path: inset(0 0 100% 0);
+  transition:
+    clip-path 0.78s cubic-bezier(0.22, 1, 0.36, 1) 0.14s,
+    opacity 0.25s ease 0.12s;
+}
+
+.spotlight-section.is-lit .spotlight-section__beam {
+  opacity: 1;
+  clip-path: inset(0 0 0% 0);
+  animation: spotlightBreathe 4.2s ease-in-out 1s infinite alternate;
+}
+
+.spotlight-section__pool {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: scale(0.25);
+  transition:
+    opacity 0.35s ease 0.52s,
+    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.5s;
+}
+
+.spotlight-section.is-lit .spotlight-section__pool {
+  opacity: 0.65;
+  transform: scale(1);
+}
+
+.spotlight-section__bulb-active,
+.spotlight-section__active-fig circle,
+.spotlight-section__active-fig path,
+.spotlight-section__active-shadow {
+  transition: fill 0.4s ease 0.35s;
 }
 
 .spotlight-section__copy {
@@ -43,7 +76,7 @@
   display: flex;
   flex-direction: column;
   align-items: flex-end;
-  font-size: clamp(1.25rem, 2.5vw, 2.05rem);
+  font-size: clamp(1.2rem, 2.35vw, 1.95rem);
   font-weight: 500;
   line-height: 1.24;
   letter-spacing: -0.03em;
@@ -54,10 +87,15 @@
   display: inline-block;
   margin: 0.14em 0;
   padding: 0.06em 0.34em;
-  background-color: #c8ff00;
+  background-color: rgba(10, 10, 11, 0.08);
   color: #0a0a0b;
   font-weight: 800;
   border-radius: 4px;
+  transition: background-color 0.45s ease 0.35s;
+}
+
+.spotlight-section.is-lit .spotlight-section__highlight {
+  background-color: #c8ff00;
 }
 
 .spotlight-section__text em {
@@ -82,17 +120,20 @@
   }
 
   .spotlight-section__copy {
-    top: 42%;
+    top: 40%;
     transform: translate(-54%, -50%);
   }
 
   .spotlight-section__text {
-    font-size: clamp(0.95rem, 3.6vw, 1.3rem);
+    font-size: clamp(0.9rem, 3.4vw, 1.22rem);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .spotlight-section__beam {
+  .spotlight-section__beam,
+  .spotlight-section__pool,
+  .spotlight-section__highlight {
+    transition: none;
     animation: none;
   }
 }

@@ -20,13 +20,26 @@ interface LightboxProps {
 export default function Lightbox({ images, startIndex, onClose }: LightboxProps) {
   const [current, setCurrent] = useState(startIndex);
   const [imgLoaded, setImgLoaded] = useState(false);
-  const [currentSrc, setCurrentSrc] = useState(images[startIndex]?.src || '');
+  const initialSrc = images[startIndex]?.src || '';
+  const [currentSrc, setCurrentSrc] = useState(initialSrc);
+  const prevSrcRef = useRef<string>(initialSrc);
+  const imgRef = useRef<HTMLImageElement>(null);
   const touchStartRef = useRef<{ x: number; y: number } | null>(null);
 
   useEffect(() => {
-    setImgLoaded(false);
-    setCurrentSrc(images[current]?.src || '');
+    const nextSrc = images[current]?.src || '';
+    if (nextSrc !== prevSrcRef.current) {
+      prevSrcRef.current = nextSrc;
+      setImgLoaded(false);
+      setCurrentSrc(nextSrc);
+    }
   }, [current, images]);
+
+  useEffect(() => {
+    if (imgRef.current?.complete && imgRef.current.naturalWidth > 0) {
+      setImgLoaded(true);
+    }
+  }, [currentSrc]);
 
   const prev = useCallback(() => {
     setImgLoaded(false);
@@ -172,6 +185,7 @@ export default function Lightbox({ images, startIndex, onClose }: LightboxProps)
             </div>
           )}
           <img
+            ref={imgRef}
             key={currentSrc}
             src={currentSrc}
             alt={`${boardTitle} graphic artwork`}

@@ -30,12 +30,12 @@ export default function BrandStatementSection() {
 
         <h2 className="brand-statement__headline">
           <span className="brand-statement__line">
-            <span className="brand-statement__italic">People</span> judge
+            <span className="brand-statement__italic">Logic</span> in the code,
           </span>
-          <span className="brand-statement__line">your brand</span>
+          <span className="brand-statement__line">craft in every pixel</span>
           <span className="brand-statement__highlight">
             <span className="brand-statement__pin brand-statement__pin--tl" aria-hidden="true" />
-            before reading a word.
+            built to stand out.
             <span className="brand-statement__pin brand-statement__pin--br" aria-hidden="true" />
           </span>
         </h2>
@@ -53,7 +53,7 @@ export default function BrandStatementSection() {
             href={EXTERNAL_LINKS.EMAIL}
             className="brand-statement__email"
           >
-            pramudithanadun9@gmail.com
+            pramudithanadun@gmail.com
           </a>
         </div>
       </div>

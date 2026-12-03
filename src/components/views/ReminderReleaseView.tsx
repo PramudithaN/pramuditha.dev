@@ -289,7 +289,7 @@ interface ScreenshotItem {
 const APP_SCREENSHOTS: ScreenshotItem[] = [
   {
     id: 'desktop-alert',
-    src: '/images/Screenshot 2026-09-03 003651.webp',
+    src: '/images/Screenshot 2026-09-03 003651.avif',
     title: '3D Companion Break Interrupt',
     category: '3D Character Trigger',
     subtitle: 'Full-Screen Transparent Overlay & 20-20-20 Alert',
@@ -300,7 +300,7 @@ const APP_SCREENSHOTS: ScreenshotItem[] = [
   },
   {
     id: 'desktop-config',
-    src: '/images/Screenshot 2026-09-03 003630.webp',
+    src: '/images/Screenshot 2026-09-03 003630.avif',
     title: 'Desktop Configuration Modal',
     category: 'System Dialog',
     subtitle: 'Custom Intervals & Companion Preferences',
@@ -311,7 +311,7 @@ const APP_SCREENSHOTS: ScreenshotItem[] = [
   },
   {
     id: 'desktop-tray',
-    src: '/images/Screenshot 2026-09-03 003623.webp',
+    src: '/images/Screenshot 2026-09-03 003623.avif',
     title: 'System Tray & Menu Bar Daemon',
     category: 'Background Service',
     subtitle: 'Silent Background Taskbar & Menu Bar Operation',

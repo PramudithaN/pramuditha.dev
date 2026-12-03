@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight, ChevronLeft, ChevronRight, Expand, Mouse, X } from 'lucide-react';
 import type { GalleryImage } from '../showcase/Lightbox';
 import Lightbox from '../showcase/Lightbox';
@@ -237,6 +237,7 @@ export default function InsideGalleryModal({
   const [visualPos, setVisualPos] = useState(0);
   const [accentColor, setAccentColor] = useState('#1e3a5f');
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+  const [failedSrcs, setFailedSrcs] = useState<Set<string>>(() => new Set());
   const targetPosRef = useRef(0);
   const visualPosRef = useRef(0);
   const snapTimerRef = useRef<number | undefined>(undefined);
@@ -247,7 +248,12 @@ export default function InsideGalleryModal({
     categories.findIndex((c) => c.board === activeBoard)
   );
   const currentCat = categories[currentCatIdx] || categories[0];
-  const images = currentCat?.images ?? [];
+  const rawImages = currentCat?.images;
+  const images = useMemo(() => {
+    const list = rawImages ?? [];
+    const valid = list.filter((img) => !failedSrcs.has(img.src));
+    return valid.length > 0 ? valid : list;
+  }, [rawImages, failedSrcs]);
   const total = images.length;
   const safeIndex = total > 0 ? ((activeIndex % total) + total) % total : 0;
   const currentImage = images[safeIndex];
@@ -492,29 +498,31 @@ export default function InsideGalleryModal({
           <p className="fan-gallery__desc">{details.description}</p>
         </div>
 
-        {/* Curved 3D Fan Deck (7 cards fading outward) */}
+        {/* Curved 3D Fan Deck (single centered card when total <= 1) */}
         <div className="fan-gallery__deck-wrap">
-          <button
-            type="button"
-            className="fan-gallery__deck-arrow fan-gallery__deck-arrow--left"
-            onClick={() => stepImage(-1)}
-            aria-label="Previous image"
-          >
-            <ChevronLeft size={22} />
-          </button>
+          {total > 1 && (
+            <button
+              type="button"
+              className="fan-gallery__deck-arrow fan-gallery__deck-arrow--left"
+              onClick={() => stepImage(-1)}
+              aria-label="Previous image"
+            >
+              <ChevronLeft size={22} />
+            </button>
+          )}
 
           <div className="fan-gallery__deck">
             {fanOffsets.map((slotOffset) => {
               const idx = ((baseIndex + slotOffset) % total + total) % total;
               const img = images[idx];
-              const contOffset = slotOffset - frac;
+              const contOffset = total <= 1 ? 0 : slotOffset - frac;
               const absOffset = Math.abs(contOffset);
               const isCenter = absOffset < 0.35;
 
               const x = contOffset * 174;
               const y = Math.pow(absOffset, 1.55) * 18;
               const rot = contOffset * 8.5;
-              const scale = Math.max(0.5, 1.14 - absOffset * 0.24);
+              const scale = total <= 1 ? 1.08 : Math.max(0.5, 1.14 - absOffset * 0.24);
               const opacity = Math.max(0.16, 1 - Math.pow(absOffset, 1.5) * 0.22);
               const blurPx =
                 absOffset < 0.2 ? 0 : Math.pow(absOffset - 0.2, 1.45) * 3.1;
@@ -548,6 +556,14 @@ export default function InsideGalleryModal({
                     src={img.src}
                     alt={`${details.category} ${idx + 1}`}
                     loading="lazy"
+                    onError={() => {
+                      setFailedSrcs((prev) => {
+                        if (prev.has(img.src)) return prev;
+                        const next = new Set(prev);
+                        next.add(img.src);
+                        return next;
+                      });
+                    }}
                   />
                   {isCenter && (
                     <span className="fan-gallery__card-expand" aria-hidden="true">
@@ -559,14 +575,16 @@ export default function InsideGalleryModal({
             })}
           </div>
 
-          <button
-            type="button"
-            className="fan-gallery__deck-arrow fan-gallery__deck-arrow--right"
-            onClick={() => stepImage(1)}
-            aria-label="Next image"
-          >
-            <ChevronRight size={22} />
-          </button>
+          {total > 1 && (
+            <button
+              type="button"
+              className="fan-gallery__deck-arrow fan-gallery__deck-arrow--right"
+              onClick={() => stepImage(1)}
+              aria-label="Next image"
+            >
+              <ChevronRight size={22} />
+            </button>
+          )}
         </div>
 
         {/* Bottom Details Capsule (locked position across image changes) */}
@@ -581,7 +599,11 @@ export default function InsideGalleryModal({
         {/* Clear Scroll / Explore UX Cue */}
         <div className="fan-gallery__scroll-ux" aria-hidden="true">
           <Mouse size={13} className="fan-gallery__mouse-icon" />
-          <span>Scroll wheel or click side cards to explore {total} visuals</span>
+          <span>
+            {total <= 1
+              ? 'Click card to inspect fullscreen'
+              : `Scroll wheel or click side cards to explore ${total} visuals`}
+          </span>
           <span className="fan-gallery__progress-mini">
             <span style={{ width: `${progressPct}%` }} />
           </span>

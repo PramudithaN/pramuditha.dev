@@ -354,13 +354,29 @@
 .designer-spread__node-year {
   font-family: var(--font-mono, monospace);
   font-size: 0.68rem;
+  font-weight: 700;
+  color: #52525b;
+  white-space: nowrap;
+}
+
+.designer-spread__node-role {
+  font-family: var(--font-sans, sans-serif);
+  font-size: 0.65rem;
   font-weight: 600;
   color: #71717a;
+  white-space: nowrap;
+  max-width: 112px;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .designer-spread__node.is-active .designer-spread__node-year {
   color: #2044ff;
-  font-weight: 700;
+  font-weight: 800;
+}
+
+.designer-spread__node.is-active .designer-spread__node-role {
+  color: #0a0a0b;
 }
 
 @keyframes spreadFadeIn {
@@ -375,6 +391,10 @@
 }
 
 @media (max-width: 768px) {
+  .designer-spread {
+    overflow-x: hidden;
+  }
+
   .designer-spread__pages {
     grid-template-columns: 1fr;
     gap: 2rem;
@@ -385,13 +405,36 @@
     height: 40px;
   }
 
-  .designer-spread__scrubber {
-    gap: 0.25rem;
-    padding: 6px 6px 2px;
+  .designer-spread__axis {
+    display: none;
   }
 
-  .designer-spread__axis {
-    top: 28px;
+  .designer-spread__scrubber {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    overflow-x: hidden;
+    gap: 0.85rem 0.65rem;
+    padding: 6px 2px 4px;
+  }
+
+  .designer-spread__node {
+    flex: 0 1 calc(33.333% - 0.65rem);
+    min-width: 82px;
+    max-width: 110px;
+  }
+
+  .designer-spread__node-year {
+    font-size: 0.62rem;
+    white-space: normal;
+    text-align: center;
+    line-height: 1.15;
+  }
+
+  .designer-spread__node-role {
+    font-size: 0.6rem;
+    max-width: 100%;
+    text-align: center;
   }
 }
 

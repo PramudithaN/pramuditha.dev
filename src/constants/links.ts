@@ -6,5 +6,5 @@ export const EXTERNAL_LINKS = {
   FACEBOOK: 'https://web.facebook.com/pramuditha.nadun',
   BEHANCE: 'https://www.behance.net/pramudithanadun1',
   PINTEREST: 'https://pin.it/Lb92N4TnM',
-  EMAIL: 'mailto:pramudithanadun9@gmail.com',
+  EMAIL: 'mailto:pramudithanadun@gmail.com',
 } as const;

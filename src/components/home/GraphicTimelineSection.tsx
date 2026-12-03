@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
-import { FALLBACK_PIN_IMAGES } from '../../constants/pinterestFallback';
 import './graphic-timeline.css';
 
 interface CreativeMilestone {
@@ -14,131 +13,85 @@ interface CreativeMilestone {
   collage: readonly string[];
 }
 
-const getBoardImages = (board: string, fallback: string): string[] => {
-  const matches = FALLBACK_PIN_IMAGES.filter((p) => p.board === board).map(
-    (p) => p.src
-  );
-  return matches.length > 0 ? matches : [fallback];
-};
-
-const flyers = getBoardImages('flyers', '/images/about/AboutSection.webp');
-const logos = getBoardImages('logos', '/images/about/UOW.webp');
-const manipulations = getBoardImages(
-  'manipulations',
-  '/images/about/pramuditha-suit.avif'
-);
-
 const CREATIVE_MILESTONES: readonly CreativeMilestone[] = [
   {
     id: '2016',
     displayYear: '2016',
-    spanLabel: '2016 - 2022',
+    spanLabel: '2016 - 2019',
     title: 'Web Team MCG',
-    role: 'Editor · School Club',
+    role: 'Crew Member · School Club',
     description:
-      'Created extensive Photoshop edits and visual assets for school events, managed Big Match live broadcasts, and mentored junior creators.',
-    thumb: flyers[0] ?? '/images/about/AboutSection.webp',
+      'Crew member creating Photoshop edits and visual assets for school events, supporting live cricket match broadcasts, and operating camera rigs.',
+    thumb: '/images/timeline/web-team-mcg.avif',
     collage: [
-      flyers[0] ?? '/images/about/AboutSection.webp',
-      flyers[1] ?? '/images/about/UOW.webp',
-      manipulations[0] ?? '/images/about/AboutSection.webp',
-      '/images/about/AboutSection.webp',
+      '/images/timeline/web-team-mcg.avif',
+      '/images/timeline/webteam-cricket-1.avif',
+      '/images/timeline/webteam-cricket-2.avif',
+      '/images/timeline/webteam-cricket-3.avif',
     ],
   },
   {
     id: '2020',
     displayYear: '2020',
-    spanLabel: '2020 - 2024',
-    title: 'Fiverr Level 2',
-    role: 'Graphic Designer · 4.9★',
+    spanLabel: '2020 - 2023',
+    title: 'Fiverr',
+    role: 'Level 2 Seller · Graphic Designer',
     description:
-      'Delivered high-impact brand identities, digital assets, and print media designs for diverse global clients.',
-    thumb: logos[0] ?? '/images/about/UOW.webp',
+      'Level 2 Seller delivering high-impact brand identities, photo manipulations, and print media designs for diverse global clients.',
+    thumb: '/images/timeline/fiverr.avif',
     collage: [
-      logos[0] ?? '/images/about/UOW.webp',
-      logos[1] ?? flyers[0] ?? '/images/about/AboutSection.webp',
-      logos[2] ?? flyers[2] ?? '/images/about/UOW.webp',
-      flyers[1] ?? '/images/about/AboutSection.webp',
-    ],
-  },
-  {
-    id: '2022',
-    displayYear: '2022',
-    spanLabel: '2022 - 2023',
-    title: 'UI/UX & Figma',
-    role: 'LOLC Fusion Team',
-    description:
-      'Designed interactive Figma prototypes and enterprise UI layouts, bridging visual craft with frontend implementation.',
-    thumb: flyers[1] ?? '/images/about/AboutSection.webp',
-    collage: [
-      flyers[1] ?? '/images/about/AboutSection.webp',
-      logos[1] ?? '/images/about/UOW.webp',
-      '/images/about/AboutSection.webp',
-      '/images/about/UOW.webp',
+      '/images/timeline/fiverr.avif',
+      '/images/timeline/fiverr-level2.avif',
+      '/images/timeline/fiverr-process.avif',
+      '/images/timeline/fiverr-global.avif',
     ],
   },
   {
     id: '2023',
     displayYear: '2023',
-    spanLabel: '2023 - 2024',
+    spanLabel: '2023',
     title: 'Rotaract IIT',
-    role: 'Graphic Designer',
+    role: 'PR Team · Graphic Designer',
     description:
-      'Crafted visual campaigns and promotional materials aligned with Rotaract branding to boost student engagement.',
-    thumb: flyers[2] ?? '/images/about/UOW.webp',
+      'Served on the Rotaract PR team at IIT as a Graphic Designer, crafting event flyers, social campaigns, and visual branding.',
+    thumb: '/images/timeline/rotaract-iit.avif',
     collage: [
-      flyers[2] ?? '/images/about/UOW.webp',
-      flyers[0] ?? '/images/about/AboutSection.webp',
-      logos[2] ?? '/images/about/UOW.webp',
-      manipulations[1] ?? '/images/about/AboutSection.webp',
-    ],
-  },
-  {
-    id: '2024',
-    displayYear: '2024',
-    spanLabel: '2023 - 2025',
-    title: 'Sentered Media',
-    role: 'Video Editor',
-    description:
-      'Edited fast-paced, high-retention ad campaigns with marketing teams, focusing on creative pacing and brand consistency.',
-    thumb: manipulations[0] ?? '/images/about/AboutSection.webp',
-    collage: [
-      manipulations[0] ?? '/images/about/AboutSection.webp',
-      manipulations[1] ?? '/images/about/pramuditha-suit.avif',
-      flyers[2] ?? '/images/about/UOW.webp',
-      logos[0] ?? '/images/about/AboutSection.webp',
+      '/images/timeline/rotaract-iit.avif',
+      '/images/timeline/rotaract-services.avif',
+      '/images/timeline/rotaract-pin.avif',
+      '/images/timeline/rotaract-suite.avif',
     ],
   },
   {
     id: '2025',
     displayYear: '2025',
-    spanLabel: '2024 - 2025',
-    title: 'VFX & Motion',
-    role: 'Creative Direction',
+    spanLabel: '2025 - 2026',
+    title: 'Sentered Media',
+    role: 'Video Editor · Social Media Ads',
     description:
-      'Explored CGI compositing, color grading, and motion graphics alongside interactive 3D web experiences.',
-    thumb: manipulations[1] ?? '/images/about/AboutSection.webp',
+      'Edited fast-paced, high-retention social media ad campaigns for Sentered Media using Premiere Pro and After Effects.',
+    thumb: '/images/timeline/sentered-media.avif',
     collage: [
-      manipulations[1] ?? '/images/about/AboutSection.webp',
-      manipulations[2] ?? '/images/about/pramuditha-suit.avif',
-      manipulations[0] ?? '/images/about/AboutSection.webp',
-      '/images/hero-silhouette.avif',
+      '/images/timeline/sentered-media.avif',
+      '/images/timeline/sentered-timeline.avif',
+      '/images/timeline/sentered-double.avif',
+      '/images/timeline/sentered-desk.avif',
     ],
   },
   {
-    id: '2026',
-    displayYear: '2026',
-    spanLabel: '2026',
-    title: 'Editorial Craft',
-    role: 'pramuditha.dev',
+    id: 'freelance',
+    displayYear: '2020+',
+    spanLabel: '2020 - Present',
+    title: 'Freelance Designer',
+    role: 'Independent · Brand & Visual Design',
     description:
-      'Unified graphic design sensibilities, typography, and motion systems into an editorial software engineering flagship.',
-    thumb: '/images/hero-silhouette.avif',
+      'Independent visual designer from 2020 to present — crafting brand identities, social campaigns, posters, and custom digital artwork.',
+    thumb: '/images/timeline/freelance-designer.avif',
     collage: [
-      '/images/hero-silhouette.avif',
-      manipulations[2] ?? '/images/about/pramuditha-suit.avif',
-      logos[0] ?? '/images/about/UOW.webp',
-      '/images/about/AboutSection.webp',
+      '/images/timeline/freelance-designer.avif',
+      '/images/timeline/fiverr-process.avif',
+      '/images/timeline/rotaract-services.avif',
+      '/images/timeline/sentered-double.avif',
     ],
   },
 ];
@@ -264,7 +217,10 @@ export default function GraphicTimelineSection() {
                     <img src={item.thumb} alt="" loading="lazy" />
                   </span>
                   <span className="designer-spread__node-year">
-                    {item.displayYear}
+                    {item.spanLabel}
+                  </span>
+                  <span className="designer-spread__node-role">
+                    {item.title}
                   </span>
                 </button>
               );

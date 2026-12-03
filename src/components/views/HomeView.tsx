@@ -1,8 +1,7 @@
-import { useEffect, useState, type RefObject } from 'react';
-import { AnimatePresence, motion } from 'motion/react';
+import { useEffect, type RefObject } from 'react';
+import { motion } from 'motion/react';
 import Lenis from 'lenis';
 import type { PageType, ThemeMode } from '../../types';
-import HomeMorphStage from '../home/HomeMorphStage';
 import HeroSection from '../home/HeroSection';
 import HeroCubeTransition from '../home/HeroCubeTransition';
 import HomeSectionNav from '../home/HomeSectionNav';
@@ -16,26 +15,10 @@ import SpotlightSection from '../home/SpotlightSection';
 import TestimonialsEditorialSection from '../home/TestimonialsEditorialSection';
 import BrandStatementSection from '../home/BrandStatementSection';
 import SignatureFooterSection from '../home/SignatureFooterSection';
-import '../home/theme-switcher.css';
-
-type ExperienceMode = 'classic' | 'new';
-
-const EXPERIENCE_STORAGE_KEY = 'portfolio_experience_mode';
-
-function getInitialExperience(): ExperienceMode {
-  if (typeof window === 'undefined') return 'new';
-  try {
-    const saved = sessionStorage.getItem(EXPERIENCE_STORAGE_KEY);
-    if (saved === 'new' || saved === 'classic') return saved;
-  } catch {
-    // ignore storage errors
-  }
-  return 'new';
-}
 
 interface HomeViewProps {
   theme: ThemeMode;
-  onToggleTheme: (event?: React.MouseEvent<HTMLElement> | MouseEvent | { clientX?: number; clientY?: number }) => void;
+  onToggleTheme?: (event?: React.MouseEvent<HTMLElement> | MouseEvent | { clientX?: number; clientY?: number }) => void;
   onNavigate: (page: PageType) => void;
   section2Ref?: RefObject<HTMLElement | null>;
   onOpenSearch?: () => void;
@@ -44,17 +27,10 @@ interface HomeViewProps {
 
 export default function HomeView({
   theme,
-  onToggleTheme,
   onNavigate,
-  onOpenSearch,
-  onNotFoundSearch
+  onNotFoundSearch,
 }: HomeViewProps) {
-  const [experience] = useState<ExperienceMode>(getInitialExperience);
-
-  // Smooth Lenis momentum + gentle magnetic section snapping for Editorial Experience
   useEffect(() => {
-    if (experience !== 'new') return;
-
     const prefersReduced =
       typeof window !== 'undefined' &&
       window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -83,14 +59,7 @@ export default function HomeView({
     const getSnapTargets = (): number[] => {
       const containerTop = scrollContainer.getBoundingClientRect().top;
       const currentScroll = scrollContainer.scrollTop;
-      const viewportH = scrollContainer.clientHeight || window.innerHeight || 1;
       const targets: number[] = [0];
-
-      const revealStage = contentEl.querySelector<HTMLElement>('.hero-reveal-stage');
-      if (revealStage) {
-        const manifestoSettled = Math.max(0, revealStage.offsetHeight - viewportH);
-        targets.push(manifestoSettled);
-      }
 
       const sections = contentEl.querySelectorAll<HTMLElement>(
         ':scope > section, :scope > footer'
@@ -129,7 +98,6 @@ export default function HomeView({
           }
         }
 
-        // Magnetically pull into the nearest section boundary when within 26% of viewport
         if (minDist > 8 && minDist < viewportH * 0.26) {
           isAutoSnapping = true;
           lenis.scrollTo(nearest, {
@@ -161,59 +129,38 @@ export default function HomeView({
       scrollContainer.classList.remove('home-morph-active');
       lenis.destroy();
     };
-  }, [experience]);
+  }, []);
 
   return (
     <>
-      <AnimatePresence mode="wait">
-        {experience === 'classic' ? (
-          <motion.div
-            key="experience-classic"
-            initial={{ opacity: 0, scale: 0.992 }}
-            animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0, scale: 1.008 }}
-            transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
-          >
-            <HomeMorphStage
+      <motion.main
+        className="portfolio-revamp"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+      >
+        <HeroCubeTransition
+          frontFace={
+            <HeroSection
               theme={theme}
-              onToggleTheme={onToggleTheme}
               onNavigate={onNavigate}
-              onOpenSearch={onOpenSearch}
+              onNotFoundSearch={onNotFoundSearch}
             />
-          </motion.div>
-        ) : (
-          <motion.main
-            key="experience-new"
-            className="portfolio-revamp"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-          >
-            <HeroCubeTransition
-              frontFace={
-                <HeroSection
-                  theme={theme}
-                  onNavigate={onNavigate}
-                  onNotFoundSearch={onNotFoundSearch}
-                />
-              }
-              bottomFace={<DeveloperTimelineSection theme={theme} />}
-            />
-            <ProjectsEditorialSection theme={theme} onNavigate={onNavigate} />
-            <StorySection theme={theme} onNavigate={onNavigate} />
-            <GraphicTimelineSection />
-            <AestheticsCollageSection />
-            <FilmstripSection onNavigate={onNavigate} />
-            <SpotlightSection />
-            <TestimonialsEditorialSection theme={theme} />
-            <BrandStatementSection />
-            <SignatureFooterSection theme={theme} onNavigate={onNavigate} />
-          </motion.main>
-        )}
-      </AnimatePresence>
+          }
+          bottomFace={<DeveloperTimelineSection theme={theme} />}
+        />
+        <ProjectsEditorialSection theme={theme} onNavigate={onNavigate} />
+        <StorySection theme={theme} onNavigate={onNavigate} />
+        <GraphicTimelineSection />
+        <AestheticsCollageSection />
+        <FilmstripSection onNavigate={onNavigate} />
+        <SpotlightSection />
+        <TestimonialsEditorialSection theme={theme} />
+        <BrandStatementSection />
+        <SignatureFooterSection theme={theme} onNavigate={onNavigate} />
+      </motion.main>
 
-      {experience === 'new' && <HomeSectionNav />}
+      <HomeSectionNav />
     </>
   );
 }

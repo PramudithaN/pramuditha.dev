@@ -5,37 +5,37 @@
 @font-face {
   font-family: 'Might';
   src: local('Might'), local('Might Regular'),
-       url('/fonts/Might.ttf') format('truetype');
+       url('../assets/fonts/Might.ttf') format('truetype');
   font-weight: normal;
   font-style: normal;
-  font-display: block;
+  font-display: swap;
 }
 
 @font-face {
   font-family: 'Hookride';
   src: local('Hookride'), local('Hookride Regular'),
-       url('/fonts/HOOKRIDE.ttf') format('truetype');
+       url('../assets/fonts/HOOKRIDE.ttf') format('truetype');
   font-weight: normal;
   font-style: normal;
-  font-display: block;
+  font-display: swap;
 }
 
 @font-face {
   font-family: 'Harmera';
   src: local('Harmera'), local('Harmera Regular'),
-       url('/fonts/Harmera.ttf') format('truetype');
+       url('../assets/fonts/Harmera.ttf') format('truetype');
   font-weight: normal;
   font-style: normal;
-  font-display: block;
+  font-display: swap;
 }
 
 @font-face {
   font-family: 'Gondens DEMO';
   src: local('Gondens DEMO'), local('GondensDEMO'),
-       url('/fonts/Gondens DEMO.otf') format('opentype');
+       url('../assets/fonts/Gondens DEMO.otf') format('opentype');
   font-weight: normal;
   font-style: normal;
-  font-display: block;
+  font-display: swap;
 }
 
 :root {
@@ -104,6 +104,12 @@ body {
   scroll-behavior: auto !important;
   touch-action: pan-y !important;
   -webkit-overflow-scrolling: touch !important;
+}
+
+.portfolio-revamp {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
 }
 
 /* Individual Fullscreen snap section */

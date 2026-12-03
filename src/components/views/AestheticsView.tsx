@@ -312,14 +312,28 @@ export default function AestheticsView({
               <section className="gfx-cinema" aria-label="Motion & Video Showcase">
                 <div className="gfx-cinema__stage">
                   <div className="gfx-cinema__backdrop">
-                    {isPlaying && embedUrl ? (
-                      <iframe
-                        src={embedUrl}
-                        title={activeVideo.title}
-                        className="gfx-cinema__iframe"
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                        allowFullScreen
-                      />
+                    {isPlaying ? (
+                      embedUrl ? (
+                        <iframe
+                          key={activeVideo.id}
+                          src={embedUrl}
+                          title={activeVideo.title}
+                          className="gfx-cinema__iframe"
+                          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                          allowFullScreen
+                          referrerPolicy="strict-origin-when-cross-origin"
+                        />
+                      ) : (
+                        <video
+                          key={activeVideo.id}
+                          src={activeVideo.videoUrl}
+                          className="gfx-cinema__iframe"
+                          controls
+                          autoPlay
+                          playsInline
+                          onEnded={() => setIsPlaying(false)}
+                        />
+                      )
                     ) : (
                       <>
                         <img
@@ -371,7 +385,7 @@ export default function AestheticsView({
                           className={`gfx-cinema__reel-card ${isCurrent ? 'is-active' : ''}`}
                           onClick={() => {
                             setActiveVideoIdx(idx);
-                            setIsPlaying(false);
+                            setIsPlaying(true);
                           }}
                         >
                           <div className="gfx-cinema__reel-img">

@@ -79,15 +79,15 @@ export const defaultLogicExperience: ExperienceItem[] = [
 
 export const defaultAestheticsExperience: AestheticsExperienceItem[] = [
   {
-    id: "aes-exp-1",
-    company: "Fiverr",
-    role: "Level 2 Seller (Rating: 4.9)",
-    title: "Graphic Designer",
-    duration: "2020 - 2024",
+    id: "aes-exp-5",
+    company: "Independent / Freelance",
+    role: "Brand & Visual Design",
+    title: "Freelance Designer",
+    duration: "2020 - Present",
     accomplishments: [
-      "Worked as a freelance Graphic Designer handling diverse client requirements globally.",
-      "Achieved Level 2 Seller status maintaining a 4.9 average rating.",
-      "Delivered high-quality brand identity, digital assets, and print media designs."
+      "Delivering end-to-end visual identity, poster design, and digital creative direction for global and local clients.",
+      "Combining graphic design, photo manipulation, and motion editing into cohesive brand storytelling.",
+      "Continuously evolving visual craft alongside software engineering."
     ]
   },
   {
@@ -95,9 +95,9 @@ export const defaultAestheticsExperience: AestheticsExperienceItem[] = [
     company: "Sentered Media",
     role: "Video Production",
     title: "Video Editor",
-    duration: "2023 - 2025",
+    duration: "2025 - 2026",
     accomplishments: [
-      "Ad video editing tailored specifically for high-impact marketing campaigns.",
+      "Edited ad videos displayed across social media for high-impact marketing campaigns.",
       "Collaborated closely with marketing teams to deliver fast-paced, engaging content.",
       "Ensured brand consistency and maximized viewer retention through creative pacing."
     ]
@@ -105,9 +105,9 @@ export const defaultAestheticsExperience: AestheticsExperienceItem[] = [
   {
     id: "aes-exp-3",
     company: "Rotaract Club of IIT",
-    role: "University Club",
+    role: "PR Team",
     title: "Graphic Designer",
-    duration: "2023 - 2024",
+    duration: "2023",
     accomplishments: [
       "Created engaging visual content and promotional materials for various club events and initiatives.",
       "Collaborated with the PR team to design social media campaigns that boosted student engagement.",
@@ -115,15 +115,27 @@ export const defaultAestheticsExperience: AestheticsExperienceItem[] = [
     ]
   },
   {
+    id: "aes-exp-1",
+    company: "Fiverr",
+    role: "Level 2 Seller",
+    title: "Graphic Designer",
+    duration: "2020 - 2023",
+    accomplishments: [
+      "Worked as a freelance Graphic Designer handling diverse client requirements globally.",
+      "Achieved Level 2 Seller status delivering consistent visual quality.",
+      "Delivered high-quality brand identity, digital assets, and print media designs."
+    ]
+  },
+  {
     id: "aes-exp-4",
     company: "Web Team MCG",
     role: "School Club",
-    title: "Editor",
-    duration: "2016 - 2022",
+    title: "Crew Member",
+    duration: "2016 - 2019",
     accomplishments: [
-      "Created extensive Photoshop edits and visual assets for school events and promotions.",
-      "Supported and managed the live broadcast of the school Big Match.",
-      "Led digital content creation and mentored junior members of the web team."
+      "Created Photoshop edits and visual assets for school events and promotions.",
+      "Supported live broadcasts and digital coverage for school events.",
+      "Collaborated with the web team on digital content creation."
     ]
   }
 ];

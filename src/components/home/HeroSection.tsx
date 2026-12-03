@@ -237,7 +237,7 @@ export default function HeroSection({
           {/* Bottom Editorial Corner Marks */}
           <div className="hero-poster-footer">
             <span className="hero-poster-footer__brand">
-              <strong>PRAMUDITHA</strong>.Studio
+              <strong>PRAMUDITHA</strong>.dev
             </span>
             <span className="hero-poster-footer__tag">Engineering</span>
           </div>
