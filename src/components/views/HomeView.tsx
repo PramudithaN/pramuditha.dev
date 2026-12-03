@@ -4,6 +4,8 @@ import Lenis from 'lenis';
 import type { PageType, ThemeMode } from '../../types';
 import HomeMorphStage from '../home/HomeMorphStage';
 import HeroSection from '../home/HeroSection';
+import HeroCubeTransition from '../home/HeroCubeTransition';
+import HomeSectionNav from '../home/HomeSectionNav';
 import StorySection from '../home/StorySection';
 import DeveloperTimelineSection from '../home/DeveloperTimelineSection';
 import ProjectsEditorialSection from '../home/ProjectsEditorialSection';
@@ -183,17 +185,21 @@ export default function HomeView({
           <motion.main
             key="experience-new"
             className="portfolio-revamp"
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -10 }}
-            transition={{ duration: 0.48, ease: [0.22, 1, 0.36, 1] }}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
           >
-            <HeroSection
-              theme={theme}
-              onNavigate={onNavigate}
-              onNotFoundSearch={onNotFoundSearch}
+            <HeroCubeTransition
+              frontFace={
+                <HeroSection
+                  theme={theme}
+                  onNavigate={onNavigate}
+                  onNotFoundSearch={onNotFoundSearch}
+                />
+              }
+              bottomFace={<DeveloperTimelineSection theme={theme} />}
             />
-            <DeveloperTimelineSection theme={theme} />
             <ProjectsEditorialSection theme={theme} onNavigate={onNavigate} />
             <StorySection theme={theme} onNavigate={onNavigate} />
             <GraphicTimelineSection />
@@ -206,6 +212,8 @@ export default function HomeView({
           </motion.main>
         )}
       </AnimatePresence>
+
+      {experience === 'new' && <HomeSectionNav />}
     </>
   );
 }

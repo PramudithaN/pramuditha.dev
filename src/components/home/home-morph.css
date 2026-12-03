@@ -788,13 +788,13 @@
 #bmc-wbtn {
   background-color: #c8ff00 !important;
   border: 1.5px solid #0a0a0b !important;
-  box-shadow: 0 10px 26px rgba(10, 10, 11, 0.28) !important;
+  box-shadow: 0 4px 12px rgba(10, 10, 11, 0.14) !important;
   transition: transform 0.22s ease, box-shadow 0.22s ease !important;
 }
 
 #bmc-wbtn:hover {
   transform: translateY(-2px) !important;
-  box-shadow: 0 14px 32px rgba(200, 255, 0, 0.28), 0 8px 20px rgba(10, 10, 11, 0.35) !important;
+  box-shadow: 0 8px 18px rgba(10, 10, 11, 0.2) !important;
 }
 
 #bmc-wbtn img {
@@ -806,6 +806,7 @@
   #bmc-wbtn {
     bottom: 14px !important;
     right: 14px !important;
+    box-shadow: 0 2px 8px rgba(10, 10, 11, 0.12) !important;
     transform: scale(0.88) !important;
     transform-origin: bottom right !important;
   }

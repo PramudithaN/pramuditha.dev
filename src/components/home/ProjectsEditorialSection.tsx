@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { ArrowRight, ArrowUpRight, Star } from 'lucide-react';
+import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { useGitHubRepos } from '../../hooks/useGitHubRepos';
 import type { GitHubRepo, PageType, ThemeMode } from '../../types';
 import AllProjectsModal, { type AllProjectsRepoEntry } from './AllProjectsModal';
@@ -40,113 +40,110 @@ export default function ProjectsEditorialSection({
 }: ProjectsEditorialSectionProps) {
   const { featuredRepos, otherRepos, contributedRepos } = useGitHubRepos();
   const [isAllProjectsOpen, setIsAllProjectsOpen] = useState(false);
+  const [selectedIndex, setSelectedIndex] = useState(0);
 
   const allRepos = useMemo(
     () => getAllUniqueRepos(featuredRepos, contributedRepos, otherRepos),
     [featuredRepos, contributedRepos, otherRepos]
   );
 
-  const openFolder = () => setIsAllProjectsOpen(true);
+  const topRepos = useMemo(() => allRepos.slice(0, 3), [allRepos]);
 
-  const topRepos = useMemo(() => allRepos.slice(0, 6), [allRepos]);
+  const openAt = (idx: number) => {
+    setSelectedIndex(idx);
+    setIsAllProjectsOpen(true);
+  };
 
   return (
     <section
       id="projects"
       className="proj-folder-section"
       data-theme={theme}
-      aria-label="Projects Archive"
+      aria-label="Featured Projects"
     >
-      <div className="proj-showcase__wrap">
-        {/* Top Header with Full Original Frosted Folder Icon */}
-        <header className="proj-showcase__top">
-          <div className="proj-showcase__intro">
+      <div className="proj-dark__wrap">
+        {/* Top Meta Bar */}
+        <div className="proj-dark__meta">
+          <span className="proj-dark__dot" aria-hidden="true" />
+          <span className="proj-dark__count">
+            {String(allRepos.length).padStart(2, '0')}
+          </span>
+        </div>
+
+        {/* 2-Column Editorial Header */}
+        <header className="proj-dark__header">
+          <h2 className="proj-dark__title">
+            Featured
+            <br />
+            Projects
+          </h2>
+
+          <div className="proj-dark__aside">
+            <p className="proj-dark__desc">
+              Selected enterprise FinTech platforms, AI/ML forecasting engines,
+              and developer tools synced live from GitHub.
+            </p>
             <button
               type="button"
-              className="proj-folder proj-folder--button"
-              onClick={openFolder}
-              aria-label="Open Projects folder"
-              title="Open All Projects"
+              className="proj-dark__all-btn"
+              onClick={() => openAt(0)}
             >
-              <div className="proj-folder__back" aria-hidden="true" />
-              <div className="proj-folder__sheets" aria-hidden="true">
-                <div className="proj-folder__sheet proj-folder__sheet--1">
-                  <span className="proj-folder__line proj-folder__line--lg" />
-                  <span className="proj-folder__line proj-folder__line--md" />
-                  <span className="proj-folder__line proj-folder__line--lg" />
-                </div>
-                <div className="proj-folder__sheet proj-folder__sheet--2">
-                  <span className="proj-folder__line proj-folder__line--md" />
-                  <span className="proj-folder__line proj-folder__line--sm" />
-                </div>
-                <div className="proj-folder__sheet proj-folder__sheet--3">
-                  <span className="proj-folder__line proj-folder__line--sm" />
-                  <span className="proj-folder__line proj-folder__line--md" />
-                </div>
-              </div>
-              <div className="proj-folder__front" aria-hidden="true">
-                <span className="proj-folder__tab" />
-              </div>
+              <span>View All ({allRepos.length})</span>
+              <ArrowRight size={13} />
             </button>
-
-            <div>
-              <span className="proj-showcase__kicker">SELECTED WORKS</span>
-              <h2 className="proj-showcase__heading">Featured Projects</h2>
-              <p className="proj-showcase__sub">
-                Enterprise banking systems, AI/ML forecasting engines, and
-                open-source developer tools.
-              </p>
-            </div>
           </div>
-
-          <button
-            type="button"
-            className="proj-showcase__all-btn"
-            onClick={openFolder}
-          >
-            <span>View All ({allRepos.length})</span>
-            <ArrowRight size={14} />
-          </button>
         </header>
 
-        {/* Detailed 3-Column Featured Projects Grid */}
-        <div className="proj-details-grid">
-          {topRepos.map((repo) => (
-            <article key={repo.name} className="proj-detail-card">
-              <div className="proj-detail-card__top">
-                <span className="proj-detail-card__lang">
-                  {repo.language || 'TypeScript'}
-                </span>
-                {repo.stargazers_count > 0 && (
-                  <span className="proj-detail-card__stars">
-                    <Star size={11} /> {repo.stargazers_count}
+        {/* 3-Column Dark Folder Cards */}
+        <div className="proj-dark__grid">
+          {topRepos.map((repo, idx) => (
+            <div
+              key={repo.name}
+              className={`proj-card-folder proj-card-folder--${idx + 1}`}
+            >
+              {/* Back Glow Pocket + Peeking Document Sheet */}
+              <div className="proj-card-folder__back" aria-hidden="true">
+                <div className="proj-card-folder__sheet" />
+              </div>
+
+              {/* Front Notched Folder Body */}
+              <div
+                role="button"
+                tabIndex={0}
+                className="proj-card-folder__front"
+                onClick={() => openAt(idx)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    openAt(idx);
+                  }
+                }}
+                aria-label={`Inspect project ${repo.name}`}
+              >
+                <div className="proj-card-folder__top">
+                  <span className="proj-card-folder__lang">
+                    {repo.language || 'TypeScript'}
                   </span>
-                )}
-              </div>
-
-              <h3 className="proj-detail-card__title">{repo.name}</h3>
-              <p className="proj-detail-card__desc">
-                {repo.description ||
-                  'Production engineering project and modular system architecture.'}
-              </p>
-
-              <div className="proj-detail-card__foot">
-                <div className="proj-detail-card__topics">
-                  {(repo.topics ?? []).slice(0, 3).map((topic) => (
-                    <span key={topic}>{topic}</span>
-                  ))}
+                  <a
+                    href={repo.html_url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="proj-card-folder__ext"
+                    onClick={(e) => e.stopPropagation()}
+                    aria-label={`Open ${repo.name} on GitHub`}
+                    title="Open on GitHub"
+                  >
+                    <ArrowUpRight size={14} />
+                  </a>
                 </div>
-                <a
-                  href={repo.html_url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="proj-detail-card__link"
-                  aria-label={`Open ${repo.name} on GitHub`}
-                >
-                  Repo <ArrowUpRight size={13} />
-                </a>
+
+                <h3 className="proj-card-folder__title">{repo.name}</h3>
+                <p className="proj-card-folder__desc">
+                  {repo.description ||
+                    'Production engineering project and modular system architecture.'}
+                </p>
               </div>
-            </article>
+            </div>
           ))}
         </div>
       </div>
@@ -154,7 +151,7 @@ export default function ProjectsEditorialSection({
       <AllProjectsModal
         isOpen={isAllProjectsOpen}
         repos={allRepos}
-        initialIndex={0}
+        initialIndex={selectedIndex}
         onClose={() => setIsAllProjectsOpen(false)}
       />
     </section>

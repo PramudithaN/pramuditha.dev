@@ -14,6 +14,7 @@ import {
   NotFoundView
 } from './components/views';
 import { PageTransitionOverlay, CommandPalette } from './components/common';
+import ReactingGridLoader from './components/common/ReactingGridLoader';
 import MaintenanceView from './components/views/MaintenanceView';
 import './index.css';
 
@@ -130,8 +131,16 @@ function PortfolioApp() {
     };
   }, []);
 
+  const [isBooting, setIsBooting] = useState(true);
+
+  useEffect(() => {
+    const timer = window.setTimeout(() => setIsBooting(false), 900);
+    return () => window.clearTimeout(timer);
+  }, []);
+
   return (
     <>
+      {isBooting && <ReactingGridLoader size="lg" fullscreen />}
       {/* 3 Staggered Rectangles Page Transition Overlay */}
       <PageTransitionOverlay
         isTransitioning={isTransitioning}

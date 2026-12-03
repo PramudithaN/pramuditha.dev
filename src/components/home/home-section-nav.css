@@ -1,0 +1,115 @@
+/* ==========================================================================
+   Vertical Side Dot Navigation Rail (Home Page, Post-Hero Scroll)
+   ========================================================================== */
+
+.home-side-nav {
+  position: fixed;
+  right: clamp(0.45rem, 1.4vw, 1.1rem);
+  top: 50%;
+  transform: translateY(-50%) translateX(12px);
+  z-index: 950;
+  opacity: 0;
+  pointer-events: none;
+  padding: 0.25rem;
+  background: transparent;
+  border: 0;
+  transition: opacity 0.28s ease, transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.home-side-nav.is-visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(-50%) translateX(0);
+}
+
+.home-side-nav__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+}
+
+.home-side-nav__item {
+  position: relative;
+  line-height: 0;
+}
+
+.home-side-nav__btn {
+  position: relative;
+  width: 18px;
+  height: 16px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.home-side-nav__dot {
+  display: block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(244, 244, 242, 0.65);
+  box-shadow: 0 0 0 1px rgba(10, 10, 11, 0.45), 0 1px 4px rgba(0, 0, 0, 0.35);
+  transition:
+    width 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    height 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.22s ease,
+    opacity 0.22s ease,
+    background-color 0.22s ease,
+    box-shadow 0.22s ease;
+}
+
+/* Tapered sizing: middle/active dot is largest, outer edge dots progressively smaller */
+.home-side-nav__btn[data-dist='1'] .home-side-nav__dot {
+  width: 5px;
+  height: 5px;
+  opacity: 0.78;
+}
+
+.home-side-nav__btn[data-dist='2'] .home-side-nav__dot {
+  width: 4px;
+  height: 4px;
+  opacity: 0.56;
+}
+
+.home-side-nav__btn[data-dist='3'] .home-side-nav__dot {
+  width: 3px;
+  height: 3px;
+  opacity: 0.4;
+}
+
+.home-side-nav__btn[data-dist='4'] .home-side-nav__dot {
+  width: 2.5px;
+  height: 2.5px;
+  opacity: 0.28;
+}
+
+.home-side-nav__btn:hover .home-side-nav__dot,
+.home-side-nav__btn:focus-visible .home-side-nav__dot {
+  transform: scale(1.35);
+  opacity: 1;
+  background: #f4f4f2;
+}
+
+.home-side-nav__btn.is-active .home-side-nav__dot {
+  width: 7px;
+  height: 7px;
+  opacity: 1;
+  background: #c8ff00;
+  box-shadow:
+    0 0 0 1px rgba(10, 10, 11, 0.55),
+    0 0 0 3px rgba(200, 255, 0, 0.28);
+}
+
+@media (max-width: 768px) {
+  .home-side-nav {
+    display: none;
+  }
+}

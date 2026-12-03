@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom';
 import { motion } from 'motion/react';
 import { ChevronLeft, ChevronRight, X } from 'lucide-react';
 import { springs } from '../../constants/motion';
+import ReactingGridLoader from '../common/ReactingGridLoader';
 
 export interface GalleryImage {
   src: string;
@@ -157,7 +158,19 @@ export default function Lightbox({ images, startIndex, onClose }: LightboxProps)
         </button>
 
         <div className="gfx-lightbox-media">
-          {!imgLoaded && <div className="lightbox-img-skeleton" />}
+          {!imgLoaded && (
+            <div
+              style={{
+                position: 'absolute',
+                inset: 0,
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+              }}
+            >
+              <ReactingGridLoader size="md" />
+            </div>
+          )}
           <img
             key={currentSrc}
             src={currentSrc}

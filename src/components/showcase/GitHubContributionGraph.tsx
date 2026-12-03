@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import ReactingGridLoader from '../common/ReactingGridLoader';
 
 interface ContributionDay {
   date: string;
@@ -138,59 +139,65 @@ export default function GitHubContributionGraph() {
       </div>
 
       <div className="code-contrib__card">
-        <div className="code-contrib__scroll">
-          <div className="code-contrib__matrix-wrap">
-            {/* Month Labels */}
-            <div className="code-contrib__months" aria-hidden="true">
-              {monthLabels.map((m) => (
-                <span
-                  key={`${m.col}-${m.label}`}
-                  style={{ gridColumnStart: m.col + 1 }}
-                >
-                  {m.label}
-                </span>
-              ))}
-            </div>
-
-            <div className="code-contrib__grid-row">
-              {/* Weekday Labels */}
-              <div className="code-contrib__weekdays" aria-hidden="true">
-                <span />
-                <span>Mon</span>
-                <span />
-                <span>Wed</span>
-                <span />
-                <span>Fri</span>
-                <span />
+        {isLoading ? (
+          <div style={{ display: 'flex', justifyContent: 'center', padding: '2rem 0' }}>
+            <ReactingGridLoader size="md" label="Syncing GitHub contributions" />
+          </div>
+        ) : (
+          <div className="code-contrib__scroll">
+            <div className="code-contrib__matrix-wrap">
+              {/* Month Labels */}
+              <div className="code-contrib__months" aria-hidden="true">
+                {monthLabels.map((m) => (
+                  <span
+                    key={`${m.col}-${m.label}`}
+                    style={{ gridColumnStart: m.col + 1 }}
+                  >
+                    {m.label}
+                  </span>
+                ))}
               </div>
 
-              {/* 53-Week × 7-Day Grid */}
-              <div className="code-contrib__weeks">
-                {weeks.map((week, wIdx) => (
-                  <div key={wIdx} className="code-contrib__week">
-                    {week.map((day, dIdx) =>
-                      day ? (
-                        <span
-                          key={day.date}
-                          className={`code-contrib__cell is-lvl-${day.level}`}
-                          title={`${day.count} contributions on ${day.date}`}
-                          onMouseEnter={() => setHoveredDay(day)}
-                          onMouseLeave={() => setHoveredDay(null)}
-                        />
-                      ) : (
-                        <span
-                          key={`empty-${wIdx}-${dIdx}`}
-                          className="code-contrib__cell is-empty"
-                          aria-hidden="true"
-                        />
-                      )
-                    )}
-                  </div>
-                ))}
+              <div className="code-contrib__grid-row">
+                {/* Weekday Labels */}
+                <div className="code-contrib__weekdays" aria-hidden="true">
+                  <span />
+                  <span>Mon</span>
+                  <span />
+                  <span>Wed</span>
+                  <span />
+                  <span>Fri</span>
+                  <span />
+                </div>
+
+                {/* 53-Week × 7-Day Grid */}
+                <div className="code-contrib__weeks">
+                  {weeks.map((week, wIdx) => (
+                    <div key={wIdx} className="code-contrib__week">
+                      {week.map((day, dIdx) =>
+                        day ? (
+                          <span
+                            key={day.date}
+                            className={`code-contrib__cell is-lvl-${day.level}`}
+                            title={`${day.count} contributions on ${day.date}`}
+                            onMouseEnter={() => setHoveredDay(day)}
+                            onMouseLeave={() => setHoveredDay(null)}
+                          />
+                        ) : (
+                          <span
+                            key={`empty-${wIdx}-${dIdx}`}
+                            className="code-contrib__cell is-empty"
+                            aria-hidden="true"
+                          />
+                        )
+                      )}
+                    </div>
+                  ))}
+                </div>
               </div>
             </div>
           </div>
-        </div>
+        )}
 
         <footer className="code-contrib__foot">
           <span className="code-contrib__hover-info">

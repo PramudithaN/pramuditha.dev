@@ -52,7 +52,7 @@ class SoundEngine {
         musicFilter.connect(this.masterGain);
 
         this.musicGain = this.ctx.createGain();
-        this.musicGain.gain.setValueAtTime(0.25, this.ctx.currentTime);
+        this.musicGain.gain.setValueAtTime(0.55, this.ctx.currentTime);
         this.musicGain.connect(musicFilter);
 
         // SFX bus
@@ -121,7 +121,7 @@ class SoundEngine {
 
       // Attack - Sustain - Release Envelope
       noteGain.gain.setValueAtTime(0.0001, startTime);
-      noteGain.gain.exponentialRampToValueAtTime(0.08 / (i + 1), startTime + 1.2);
+      noteGain.gain.exponentialRampToValueAtTime(0.18 / Math.sqrt(i + 1), startTime + 1.2);
       noteGain.gain.exponentialRampToValueAtTime(0.0001, startTime + chordDuration);
 
       osc.connect(noteGain);
@@ -148,6 +148,18 @@ class SoundEngine {
     const ctx = this.initContext();
     if (!ctx) return;
 
+    if (this.isMuted) {
+      this.isMuted = false;
+      try {
+        localStorage.setItem('pramuditha_audio_muted', 'false');
+      } catch {
+        // Ignore storage errors
+      }
+      if (this.masterGain) {
+        this.masterGain.gain.setValueAtTime(0.75, ctx.currentTime);
+      }
+    }
+
     if (this.musicIntervalId) {
       clearInterval(this.musicIntervalId);
     }
@@ -155,8 +167,19 @@ class SoundEngine {
     this.isMusicPlaying = true;
     this.notify();
 
-    // Play first chord immediately
-    this.playAmbientChord();
+    // Ensure AudioContext is resumed before playing first chord
+    if (ctx.state === 'suspended') {
+      ctx
+        .resume()
+        .then(() => {
+          if (this.isMusicPlaying && !this.isMuted) {
+            this.playAmbientChord();
+          }
+        })
+        .catch(() => {});
+    } else {
+      this.playAmbientChord();
+    }
 
     // Loop next chords at intervals
     this.musicIntervalId = setInterval(() => {

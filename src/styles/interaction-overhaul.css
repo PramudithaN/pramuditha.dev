@@ -39,13 +39,14 @@
 
 /* Floating Music Button Active Pulse */
 .floating-music-btn.playing {
-  border-color: rgba(229, 29, 29, 0.65) !important;
-  color: var(--accent-red) !important;
+  border-color: #c8ff00 !important;
+  color: #c8ff00 !important;
 }
 
 .header-music-btn.playing {
-  border-color: rgba(229, 29, 29, 0.65) !important;
-  color: var(--accent-red) !important;
+  border-color: #c8ff00 !important;
+  background: rgba(200, 255, 0, 0.14) !important;
+  color: #c8ff00 !important;
 }
 
 /* Music Waveform Visualizer */
@@ -59,8 +60,8 @@
 
 .music-bar {
   width: 2.5px;
-  background: var(--accent-red);
-  border-radius: 999px;
+  background: currentColor;
+  border-radius: 1px;
   animation: musicWave 1.1s infinite ease-in-out;
 }
 
@@ -98,7 +99,7 @@
 .header-music-btn:hover,
 .header-search-btn:hover {
   transform: translateY(-1px);
-  border-color: rgba(229, 29, 29, 0.45);
+  border-color: #c8ff00 !important;
 }
 
 /* --------------------------------------------------------------------------

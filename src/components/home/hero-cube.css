@@ -1,0 +1,115 @@
+/* ==========================================================================
+   3D Cube-Roll Scroll Transition (Hero -> Developer Journey)
+   ========================================================================== */
+
+.hero-cube-runway {
+  position: relative;
+  width: 100%;
+  min-height: 200dvh;
+  background: #0a0a0b;
+}
+
+.hero-cube-sticky {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  background: #0a0a0b;
+}
+
+.hero-cube-viewport {
+  width: 100%;
+  height: 100%;
+  perspective: 1500px;
+  perspective-origin: 50% 50%;
+}
+
+.hero-cube-box {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.hero-cube-face {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.hero-cube-face.is-interactive {
+  pointer-events: auto;
+}
+
+.hero-cube-face--front {
+  transform: rotateX(0deg) translateZ(50dvh);
+  background: #0a0a0b;
+}
+
+.hero-cube-face--bottom {
+  transform: rotateX(-90deg) translateZ(50dvh);
+  background: #f4f4f2;
+  display: flex;
+  align-items: center;
+  overflow-y: auto;
+}
+
+.hero-cube-face--bottom .dev-ribbon-section {
+  min-height: 100%;
+  display: flex;
+  align-items: center;
+  padding-top: clamp(2rem, 4vw, 3.25rem);
+  padding-bottom: clamp(2rem, 4vw, 3.25rem);
+}
+
+.hero-cube-face--bottom .dev-ribbon__stage {
+  width: 100%;
+}
+
+@media (max-width: 768px) {
+  .hero-cube-face--bottom {
+    align-items: flex-start;
+  }
+
+  .hero-cube-face--bottom .dev-ribbon-section {
+    padding-top: 2.5rem;
+    padding-bottom: 2.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-cube-runway {
+    min-height: auto;
+  }
+
+  .hero-cube-sticky {
+    position: relative;
+    height: auto;
+    overflow: visible;
+  }
+
+  .hero-cube-viewport {
+    perspective: none;
+  }
+
+  .hero-cube-box {
+    transform: none !important;
+    transform-style: flat;
+  }
+
+  .hero-cube-face {
+    position: relative;
+    inset: auto;
+    height: auto;
+    transform: none !important;
+    opacity: 1 !important;
+    pointer-events: auto;
+  }
+}
