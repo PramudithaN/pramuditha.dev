@@ -270,15 +270,20 @@ export default function InsideGalleryModal({
     setLightboxIndex(null);
   }, [activeBoard, isOpen]);
 
-  // Support browser/Android hardware back button to close gallery modal cleanly
+  // Support browser/Android hardware back button & lock background Home scroll while gallery is open
   useEffect(() => {
     if (!isOpen) return;
+    const scrollContainer = document.querySelector<HTMLElement>('.scroll-container');
+    const prevOverflow = scrollContainer?.style.overflowY ?? '';
+    if (scrollContainer) scrollContainer.style.overflowY = 'hidden';
+
     window.history.pushState({ ...(window.history.state || {}), modal: 'inside-gallery' }, '');
     const handlePop = () => {
       onClose();
     };
     window.addEventListener('popstate', handlePop);
     return () => {
+      if (scrollContainer) scrollContainer.style.overflowY = prevOverflow;
       window.removeEventListener('popstate', handlePop);
       if (window.history.state?.modal === 'inside-gallery') {
         window.history.back();

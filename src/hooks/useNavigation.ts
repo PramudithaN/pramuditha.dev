@@ -58,11 +58,16 @@ export function useNavigation() {
   const subpageRef = useRef<HTMLDivElement>(null);
   const transitionTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const historyStackRef = useRef<PageType[]>([page]);
+  const homeScrollTopRef = useRef<number>(0);
+  const shouldRestoreHomeScrollRef = useRef<boolean>(false);
 
   const navigateTo = useCallback(
-    (newPage: PageType, options?: { skipPush?: boolean }) => {
-      // If clicking same page, just scroll to top smoothly
+    (newPage: PageType, options?: { skipPush?: boolean; restoreHomeScroll?: boolean }) => {
+      // If staying on same page: ignore popstate (e.g. closing a modal), otherwise smooth-scroll to top
       if (newPage === page) {
+        if (options?.skipPush) {
+          return;
+        }
         if (newPage === 'home') {
           const scrollContainer = document.querySelector('.scroll-container');
           if (scrollContainer) scrollContainer.scrollTo({ top: 0, behavior: 'smooth' });
@@ -72,6 +77,18 @@ export function useNavigation() {
         }
         return;
       }
+
+      // Preserve Home scroll position before leaving Home
+      if (page === 'home') {
+        const scrollContainer = document.querySelector<HTMLElement>('.scroll-container');
+        if (scrollContainer) {
+          homeScrollTopRef.current = scrollContainer.scrollTop;
+        }
+      }
+
+      shouldRestoreHomeScrollRef.current = Boolean(
+        newPage === 'home' && options?.restoreHomeScroll
+      );
 
       if (transitionTimeoutRef.current) {
         clearTimeout(transitionTimeoutRef.current);
@@ -100,14 +117,16 @@ export function useNavigation() {
           window.history.pushState({ page: newPage }, '', path);
         }
 
-        // Reset scroll position immediately while screen is covered
-        window.scrollTo(0, 0);
-        document.documentElement.scrollTo(0, 0);
-        document.body.scrollTo(0, 0);
-        const scrollContainer = document.querySelector('.scroll-container');
-        if (scrollContainer) scrollContainer.scrollTo(0, 0);
-        const subContainer = document.querySelector('.subpage-container');
-        if (subContainer) subContainer.scrollTo(0, 0);
+        // Reset scroll position only when not restoring Home's saved scroll
+        if (!shouldRestoreHomeScrollRef.current) {
+          window.scrollTo(0, 0);
+          document.documentElement.scrollTo(0, 0);
+          document.body.scrollTo(0, 0);
+          const scrollContainer = document.querySelector('.scroll-container');
+          if (scrollContainer) scrollContainer.scrollTo(0, 0);
+          const subContainer = document.querySelector('.subpage-container');
+          if (subContainer) subContainer.scrollTo(0, 0);
+        }
 
         // Step 3: Start Exit Animation (speedy and crisp exit)
         setTransitionPhase('exit');
@@ -132,7 +151,7 @@ export function useNavigation() {
         statePage ||
         resolvePageFromLocation(window.location.pathname, window.location.hash);
 
-      navigateTo(targetPage, { skipPush: true });
+      navigateTo(targetPage, { skipPush: true, restoreHomeScroll: true });
     };
 
     window.addEventListener('popstate', handlePopState);
@@ -147,8 +166,26 @@ export function useNavigation() {
     };
   }, [navigateTo]);
 
-  // Scroll to top instantly when entering a subpage
+  // Restore Home scroll position on Back navigation, or scroll to top when entering a subpage
   useEffect(() => {
+    if (page === 'home') {
+      if (shouldRestoreHomeScrollRef.current) {
+        shouldRestoreHomeScrollRef.current = false;
+        const targetTop = homeScrollTopRef.current;
+        window.requestAnimationFrame(() => {
+          const scrollContainer = document.querySelector<HTMLElement>('.scroll-container');
+          if (scrollContainer) {
+            const prevBehavior = scrollContainer.style.scrollBehavior;
+            scrollContainer.style.scrollBehavior = 'auto';
+            scrollContainer.scrollTop = targetTop;
+            scrollContainer.dispatchEvent(new Event('scroll'));
+            scrollContainer.style.scrollBehavior = prevBehavior;
+          }
+        });
+      }
+      return;
+    }
+
     if (
       page === 'logic' ||
       page === 'aesthetics' ||
@@ -176,7 +213,7 @@ export function useNavigation() {
     if (historyStackRef.current.length > 1) {
       window.history.back();
     } else if (page !== 'home') {
-      navigateTo('home');
+      navigateTo('home', { restoreHomeScroll: true });
     }
   }, [navigateTo, page]);
 

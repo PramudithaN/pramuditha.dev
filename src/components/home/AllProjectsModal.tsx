@@ -242,15 +242,20 @@ export default function AllProjectsModal({
     }
   }, [isOpen, initialIndex]);
 
-  // Support browser/Android hardware back button to close modal cleanly
+  // Support browser/Android hardware back button & lock background Home scroll while modal is open
   useEffect(() => {
     if (!isOpen) return;
+    const scrollContainer = document.querySelector<HTMLElement>('.scroll-container');
+    const prevOverflow = scrollContainer?.style.overflowY ?? '';
+    if (scrollContainer) scrollContainer.style.overflowY = 'hidden';
+
     window.history.pushState({ ...(window.history.state || {}), modal: 'all-projects' }, '');
     const handlePop = () => {
       onClose();
     };
     window.addEventListener('popstate', handlePop);
     return () => {
+      if (scrollContainer) scrollContainer.style.overflowY = prevOverflow;
       window.removeEventListener('popstate', handlePop);
       if (window.history.state?.modal === 'all-projects') {
         window.history.back();
