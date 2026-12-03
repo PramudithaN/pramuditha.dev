@@ -7,7 +7,7 @@
     </linearGradient>
     <linearGradient id="waveGrad" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="#8b5cf6" />
-      <stop offset="50%" stop-color="#e51d1d" />
+      <stop offset="50%" stop-color="#c8ff00" />
       <stop offset="100%" stop-color="#f59e0b" />
     </linearGradient>
     <filter id="waveGlow" x="-20%" y="-20%" width="140%" height="140%">
@@ -64,10 +64,10 @@
       <rect x="50" y="-62" width="4" height="124" rx="2" fill="url(#waveGrad)" filter="url(#waveGlow)" />
       <rect x="60" y="-30" width="4" height="60" rx="2" fill="#c4b5fd" />
       <rect x="70" y="-50" width="4" height="100" rx="2" fill="url(#waveGrad)" />
-      <rect x="80" y="-20" width="4" height="40" rx="2" fill="#e51d1d" />
+      <rect x="80" y="-20" width="4" height="40" rx="2" fill="#c8ff00" />
       <rect x="90" y="-68" width="4" height="136" rx="2" fill="url(#waveGrad)" filter="url(#waveGlow)" />
-      <rect x="100" y="-40" width="4" height="80" rx="2" fill="#ff5252" />
-      <rect x="110" y="-25" width="4" height="50" rx="2" fill="#ff5252" />
+      <rect x="100" y="-40" width="4" height="80" rx="2" fill="#c8ff00" />
+      <rect x="110" y="-25" width="4" height="50" rx="2" fill="#c8ff00" />
       <rect x="120" y="-55" width="4" height="110" rx="2" fill="url(#waveGrad)" />
       <rect x="130" y="-32" width="4" height="64" rx="2" fill="#f59e0b" />
       <rect x="140" y="-15" width="4" height="30" rx="2" fill="#f59e0b" />
@@ -77,17 +77,17 @@
       <rect x="180" y="-18" width="4" height="36" rx="2" fill="#8b5cf6" />
       <rect x="190" y="-48" width="4" height="96" rx="2" fill="#a78bfa" />
       <rect x="200" y="-65" width="4" height="130" rx="2" fill="url(#waveGrad)" filter="url(#waveGlow)" />
-      <rect x="210" y="-28" width="4" height="56" rx="2" fill="#e51d1d" />
+      <rect x="210" y="-28" width="4" height="56" rx="2" fill="#c8ff00" />
       <rect x="220" y="-52" width="4" height="104" rx="2" fill="url(#waveGrad)" />
-      <rect x="230" y="-38" width="4" height="76" rx="2" fill="#ff6b6b" />
+      <rect x="230" y="-38" width="4" height="76" rx="2" fill="#d8ff4d" />
       <rect x="240" y="-14" width="4" height="28" rx="2" fill="#f59e0b" />
       <rect x="250" y="-44" width="4" height="88" rx="2" fill="#f59e0b" />
       <rect x="260" y="-58" width="4" height="116" rx="2" fill="url(#waveGrad)" filter="url(#waveGlow)" />
       <rect x="270" y="-22" width="4" height="44" rx="2" fill="#8b5cf6" />
       <rect x="280" y="-46" width="4" height="92" rx="2" fill="#a78bfa" />
       <rect x="290" y="-66" width="4" height="132" rx="2" fill="url(#waveGrad)" filter="url(#waveGlow)" />
-      <rect x="300" y="-30" width="4" height="60" rx="2" fill="#ff5252" />
-      <rect x="310" y="-16" width="4" height="32" rx="2" fill="#ff5252" />
+      <rect x="300" y="-30" width="4" height="60" rx="2" fill="#c8ff00" />
+      <rect x="310" y="-16" width="4" height="32" rx="2" fill="#c8ff00" />
       <rect x="320" y="-54" width="4" height="108" rx="2" fill="url(#waveGrad)" />
       <rect x="330" y="-36" width="4" height="72" rx="2" fill="#f59e0b" />
       <rect x="340" y="-20" width="4" height="40" rx="2" fill="#f59e0b" />
@@ -96,8 +96,8 @@
       <rect x="370" y="-26" width="4" height="52" rx="2" fill="#8b5cf6" />
       <rect x="380" y="-42" width="4" height="84" rx="2" fill="#a78bfa" />
       <rect x="390" y="-60" width="4" height="120" rx="2" fill="url(#waveGrad)" filter="url(#waveGlow)" />
-      <rect x="400" y="-32" width="4" height="64" rx="2" fill="#e51d1d" />
-      <rect x="410" y="-15" width="4" height="30" rx="2" fill="#ff6b6b" />
+      <rect x="400" y="-32" width="4" height="64" rx="2" fill="#c8ff00" />
+      <rect x="410" y="-15" width="4" height="30" rx="2" fill="#d8ff4d" />
       <rect x="420" y="-50" width="4" height="100" rx="2" fill="url(#waveGrad)" />
       <rect x="430" y="-34" width="4" height="68" rx="2" fill="#f59e0b" />
       <rect x="440" y="-18" width="4" height="36" rx="2" fill="#f59e0b" />
@@ -105,9 +105,9 @@
       <rect x="460" y="-62" width="4" height="124" rx="2" fill="url(#waveGrad)" filter="url(#waveGlow)" />
       <rect x="470" y="-24" width="4" height="48" rx="2" fill="#a78bfa" />
       <rect x="480" y="-40" width="4" height="80" rx="2" fill="url(#waveGrad)" />
-      <rect x="490" y="-58" width="4" height="116" rx="2" fill="#ff5252" />
-      <rect x="500" y="-28" width="4" height="56" rx="2" fill="#e51d1d" />
-      <rect x="510" y="-14" width="4" height="28" rx="2" fill="#ff6b6b" />
+      <rect x="490" y="-58" width="4" height="116" rx="2" fill="#c8ff00" />
+      <rect x="500" y="-28" width="4" height="56" rx="2" fill="#c8ff00" />
+      <rect x="510" y="-14" width="4" height="28" rx="2" fill="#d8ff4d" />
       <rect x="520" y="-48" width="4" height="96" rx="2" fill="url(#waveGrad)" />
       <rect x="530" y="-32" width="4" height="64" rx="2" fill="#f59e0b" />
       <rect x="540" y="-18" width="4" height="36" rx="2" fill="#f59e0b" />
@@ -115,9 +115,9 @@
       <rect x="560" y="-60" width="4" height="120" rx="2" fill="url(#waveGrad)" filter="url(#waveGlow)" />
       <rect x="570" y="-26" width="4" height="52" rx="2" fill="#a78bfa" />
       <rect x="580" y="-42" width="4" height="84" rx="2" fill="url(#waveGrad)" />
-      <rect x="590" y="-65" width="4" height="130" rx="2" fill="#ff5252" />
-      <rect x="600" y="-30" width="4" height="60" rx="2" fill="#e51d1d" />
-      <rect x="610" y="-16" width="4" height="32" rx="2" fill="#ff6b6b" />
+      <rect x="590" y="-65" width="4" height="130" rx="2" fill="#c8ff00" />
+      <rect x="600" y="-30" width="4" height="60" rx="2" fill="#c8ff00" />
+      <rect x="610" y="-16" width="4" height="32" rx="2" fill="#d8ff4d" />
       <rect x="620" y="-52" width="4" height="104" rx="2" fill="url(#waveGrad)" />
       <rect x="630" y="-35" width="4" height="70" rx="2" fill="#f59e0b" />
       <rect x="640" y="-20" width="4" height="40" rx="2" fill="#f59e0b" />
@@ -160,9 +160,9 @@
       <text x="14" y="34" fill="#4ade80" font-family="sans-serif" font-size="9">Synthesized</text>
     </g>
     <g transform="translate(610, 0)">
-      <rect width="118" height="42" rx="6" fill="#151322" stroke="#e51d1d" stroke-opacity="0.3" />
-      <text x="14" y="20" fill="#ff6b6b" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="700">+ 12 More</text>
-      <text x="14" y="34" fill="#ff8080" font-family="sans-serif" font-size="9">Batch Queued</text>
+      <rect width="118" height="42" rx="6" fill="#151322" stroke="#c8ff00" stroke-opacity="0.3" />
+      <text x="14" y="20" fill="#d8ff4d" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="700">+ 12 More</text>
+      <text x="14" y="34" fill="#e4ff7a" font-family="sans-serif" font-size="9">Batch Queued</text>
     </g>
   </g>
 
@@ -173,7 +173,7 @@
     <text x="24" y="48" fill="#8d85a8" font-family="sans-serif" font-size="10">Translates transcripts → Injects vocal pacing markers → ElevenLabs API calls → Normalizes audio gain with FFmpeg</text>
     
     <g transform="translate(560, 22)">
-      <rect width="145" height="26" rx="4" fill="#e51d1d" />
+      <rect width="145" height="26" rx="4" fill="#c8ff00" />
       <text x="18" y="17" fill="#ffffff" font-family="sans-serif" font-size="10" font-weight="700">Python + ElevenLabs</text>
     </g>
   </g>

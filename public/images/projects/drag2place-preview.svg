@@ -7,7 +7,7 @@
     </linearGradient>
     <linearGradient id="cardGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#ff7b54" />
-      <stop offset="100%" stop-color="#ff4747" />
+      <stop offset="100%" stop-color="#c8ff00" />
     </linearGradient>
     <linearGradient id="cardGrad2" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#3b82f6" />
@@ -74,7 +74,7 @@
       <!-- Color swatch dots -->
       <g transform="translate(0, 44)">
         <circle cx="10" cy="10" r="8" fill="#ff7b54" />
-        <circle cx="32" cy="10" r="8" fill="#e51d1d" />
+        <circle cx="32" cy="10" r="8" fill="#c8ff00" />
         <circle cx="54" cy="10" r="8" fill="#6366f1" />
         <circle cx="76" cy="10" r="8" fill="#10b981" />
       </g>
@@ -116,7 +116,7 @@
       <!-- Item 3 -->
       <g transform="translate(0, 88)">
         <rect x="0" y="0" width="152" height="36" rx="5" fill="#14141f" stroke="#6366f1" stroke-opacity="0.3" />
-        <circle cx="12" cy="18" r="5" fill="#e51d1d" />
+        <circle cx="12" cy="18" r="5" fill="#c8ff00" />
         <text x="26" y="21" fill="#ffffff" font-family="sans-serif" font-size="9.5" font-weight="600">Multiplayer cursors</text>
       </g>
 

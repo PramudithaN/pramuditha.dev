@@ -40,7 +40,7 @@
     <g transform="translate(565, 14)">
       <rect width="140" height="26" rx="13" fill="#ef4444" fill-opacity="0.16" stroke="#ef4444" stroke-opacity="0.35" />
       <circle cx="14" cy="13" r="3.5" fill="#ef4444" />
-      <text x="26" y="17" fill="#fca5a5" font-family="'JetBrains Mono', monospace" font-size="9" font-weight="700">ALERT: ANOMALY 98.4</text>
+      <text x="26" y="17" fill="#d8ff4d" font-family="'JetBrains Mono', monospace" font-size="9" font-weight="700">ALERT: ANOMALY 98.4</text>
     </g>
   </g>
 
@@ -76,14 +76,14 @@
     <!-- Flagged Fraud Node -->
     <circle cx="340" cy="130" r="24" fill="#450a0a" stroke="#ef4444" stroke-width="2.5" filter="url(#fGlow)" />
     <text x="340" y="134" fill="#ffffff" font-family="'JetBrains Mono', monospace" font-size="9.5" font-weight="800" text-anchor="middle">FLAGGED</text>
-    <text x="340" y="146" fill="#fca5a5" font-family="sans-serif" font-size="7" text-anchor="middle">Risk: 98%</text>
+    <text x="340" y="146" fill="#d8ff4d" font-family="sans-serif" font-size="7" text-anchor="middle">Risk: 98%</text>
 
     <!-- Child Shell Entities -->
     <circle cx="410" cy="80" r="12" fill="#3b0707" stroke="#ef4444" stroke-width="1.5" />
-    <text x="410" y="83" fill="#fca5a5" font-family="'JetBrains Mono', monospace" font-size="7.5" text-anchor="middle">OFFSHORE</text>
+    <text x="410" y="83" fill="#d8ff4d" font-family="'JetBrains Mono', monospace" font-size="7.5" text-anchor="middle">OFFSHORE</text>
 
     <circle cx="410" cy="190" r="12" fill="#3b0707" stroke="#ef4444" stroke-width="1.5" />
-    <text x="410" y="193" fill="#fca5a5" font-family="'JetBrains Mono', monospace" font-size="7.5" text-anchor="middle">ATM-SPOOF</text>
+    <text x="410" y="193" fill="#d8ff4d" font-family="'JetBrains Mono', monospace" font-size="7.5" text-anchor="middle">ATM-SPOOF</text>
 
     <!-- Legend bar at bottom -->
     <g transform="translate(20, 310)">
@@ -94,7 +94,7 @@
       <text x="130" y="10" fill="#94a3b8" font-family="sans-serif" font-size="9">Intermediary</text>
 
       <circle cx="220" cy="6" r="4" fill="#ef4444" />
-      <text x="230" y="10" fill="#f87171" font-family="sans-serif" font-size="9">High-Risk Sybil Clusters</text>
+      <text x="230" y="10" fill="#c8ff00" font-family="sans-serif" font-size="9">High-Risk Sybil Clusters</text>
     </g>
   </g>
 
@@ -108,7 +108,7 @@
       <!-- Alert Card 1 -->
       <g transform="translate(0, 26)">
         <rect width="222" height="66" rx="6" fill="#1c1926" stroke="#ef4444" stroke-opacity="0.4" />
-        <text x="12" y="18" fill="#f87171" font-family="'JetBrains Mono', monospace" font-size="9" font-weight="700">TX-98402 // VELOCITY BURST</text>
+        <text x="12" y="18" fill="#c8ff00" font-family="'JetBrains Mono', monospace" font-size="9" font-weight="700">TX-98402 // VELOCITY BURST</text>
         <text x="12" y="34" fill="#ffffff" font-family="sans-serif" font-size="10.5" font-weight="600">$48,200.00 transferred in 3s</text>
         <text x="12" y="52" fill="#78716c" font-family="'JetBrains Mono', monospace" font-size="8.5">Source: Dublin / IP Spoof</text>
       </g>

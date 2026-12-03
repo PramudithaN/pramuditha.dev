@@ -20,7 +20,7 @@
 
   <!-- Ambient Golden Circles -->
   <circle cx="200" cy="120" r="140" fill="#d4af37" opacity="0.04" />
-  <circle cx="650" cy="360" r="180" fill="#e51d1d" opacity="0.03" />
+  <circle cx="650" cy="360" r="180" fill="#c8ff00" opacity="0.03" />
 
   <!-- Mobile Mockup Frame in Center-Left -->
   <g transform="translate(60, 30)">

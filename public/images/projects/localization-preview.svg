@@ -6,11 +6,11 @@
       <stop offset="100%" stop-color="#0a0b0e" />
     </linearGradient>
     <linearGradient id="locRed" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#e51d1d" />
-      <stop offset="100%" stop-color="#ff4747" />
+      <stop offset="0%" stop-color="#c8ff00" />
+      <stop offset="100%" stop-color="#c8ff00" />
     </linearGradient>
     <linearGradient id="accentGlow" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#e51d1d" stop-opacity="0.18" />
+      <stop offset="0%" stop-color="#c8ff00" stop-opacity="0.18" />
       <stop offset="100%" stop-color="#000000" stop-opacity="0" />
     </linearGradient>
     <filter id="locGlow" x="-20%" y="-20%" width="140%" height="140%">
@@ -56,14 +56,14 @@
 
     <!-- File Tab -->
     <rect x="75" y="6" width="160" height="30" rx="4" fill="#141720" />
-    <text x="95" y="25" fill="#ff4d4d" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="700">● Welcome.tsx</text>
+    <text x="95" y="25" fill="#d6ff33" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="700">● Welcome.tsx</text>
     <text x="215" y="24" fill="#666" font-family="sans-serif" font-size="12">×</text>
 
     <!-- AST Diagnostic Pill -->
     <g transform="translate(540, 8)">
-      <rect width="160" height="20" rx="10" fill="#e51d1d" fill-opacity="0.15" stroke="#e51d1d" stroke-opacity="0.4" />
+      <rect width="160" height="20" rx="10" fill="#c8ff00" fill-opacity="0.15" stroke="#c8ff00" stroke-opacity="0.4" />
       <circle cx="12" cy="10" r="3.5" fill="#ff3333" />
-      <text x="24" y="14" fill="#ff6b6b" font-family="'JetBrains Mono', monospace" font-size="9" font-weight="700">AST LINTER: ACTIVE</text>
+      <text x="24" y="14" fill="#d8ff4d" font-family="'JetBrains Mono', monospace" font-size="9" font-weight="700">AST LINTER: ACTIVE</text>
     </g>
 
     <!-- Left Code Pane -->
@@ -101,7 +101,7 @@
       <text x="0" y="140" fill="#5c6370">06</text>
       <text x="76" y="140" fill="#e06c75">&lt;button&gt;</text>
       <!-- Target hardcoded string -->
-      <rect x="146" y="126" width="130" height="20" fill="#e51d1d" fill-opacity="0.18" stroke="#ff4747" stroke-width="1" rx="3" stroke-dasharray="3 2" />
+      <rect x="146" y="126" width="130" height="20" fill="#c8ff00" fill-opacity="0.18" stroke="#c8ff00" stroke-width="1" rx="3" stroke-dasharray="3 2" />
       <text x="154" y="140" fill="#ff7070" font-weight="700">Submit Application</text>
       <text x="282" y="140" fill="#e06c75">&lt;/button&gt;</text>
 
@@ -116,14 +116,14 @@
 
     <!-- QuickFix Overlay Flyout -->
     <g transform="translate(140, 200)">
-      <rect width="400" height="120" rx="6" fill="#1e2230" stroke="#e51d1d" stroke-width="1.5" filter="url(#locGlow)" />
-      <rect width="400" height="26" rx="6" fill="#e51d1d" fill-opacity="0.1" />
-      <text x="14" y="18" fill="#ff8080" font-family="'JetBrains Mono', monospace" font-size="10" font-weight="700">⚡ COPILOT QUICK FIX AVAILABLE</text>
+      <rect width="400" height="120" rx="6" fill="#1e2230" stroke="#c8ff00" stroke-width="1.5" filter="url(#locGlow)" />
+      <rect width="400" height="26" rx="6" fill="#c8ff00" fill-opacity="0.1" />
+      <text x="14" y="18" fill="#e4ff7a" font-family="'JetBrains Mono', monospace" font-size="10" font-weight="700">⚡ COPILOT QUICK FIX AVAILABLE</text>
       <text x="14" y="48" fill="#ffffff" font-family="sans-serif" font-size="12" font-weight="600">Extract hardcoded string to translation resource</text>
       <text x="14" y="70" fill="#8892b0" font-family="'JetBrains Mono', monospace" font-size="11">Replace with: <tspan fill="#61afef">{t('actions.submitApplication')}</tspan></text>
 
       <!-- Action buttons in flyout -->
-      <rect x="14" y="85" width="125" height="24" rx="4" fill="#e51d1d" />
+      <rect x="14" y="85" width="125" height="24" rx="4" fill="#c8ff00" />
       <text x="26" y="101" fill="#ffffff" font-family="sans-serif" font-size="10.5" font-weight="700">Apply Auto-Fix ↵</text>
 
       <rect x="150" y="85" width="115" height="24" rx="4" fill="#2d3245" />
@@ -134,6 +134,6 @@
     <rect x="0" y="380" width="720" height="28" rx="0 0 8 8" fill="#0f1118" />
     <circle cx="16" cy="394" r="4" fill="#27c93f" />
     <text x="28" y="398" fill="#8892b0" font-family="'JetBrains Mono', monospace" font-size="10">Git Diff: 1 hardcoded string detected in 1 file</text>
-    <text x="560" y="398" fill="#ff4747" font-family="'JetBrains Mono', monospace" font-size="10" font-weight="700">VS CODE EXTENSION</text>
+    <text x="560" y="398" fill="#c8ff00" font-family="'JetBrains Mono', monospace" font-size="10" font-weight="700">VS CODE EXTENSION</text>
   </g>
 </svg>

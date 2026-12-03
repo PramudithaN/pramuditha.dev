@@ -60,7 +60,7 @@
 
       <!-- Highlighted Tumor Segmentation Mask (Red & Yellow Glow) -->
       <g transform="translate(45, -35)">
-        <ellipse cx="0" cy="0" rx="28" ry="22" fill="#e51d1d" fill-opacity="0.45" stroke="#ff4747" stroke-width="2" filter="url(#scanGlow)" />
+        <ellipse cx="0" cy="0" rx="28" ry="22" fill="#c8ff00" fill-opacity="0.45" stroke="#c8ff00" stroke-width="2" filter="url(#scanGlow)" />
         <ellipse cx="-4" cy="-3" rx="15" ry="11" fill="#f59e0b" fill-opacity="0.6" />
         <circle cx="0" cy="0" r="3" fill="#ffffff" />
       </g>
@@ -71,8 +71,8 @@
     <rect x="20" y="75" width="360" height="60" fill="url(#scanGrad)" />
 
     <!-- Bounding Box Indicator -->
-    <rect x="220" y="110" width="60" height="52" fill="none" stroke="#e51d1d" stroke-width="1.5" stroke-dasharray="4 2" />
-    <text x="225" y="105" fill="#fca5a5" font-family="'JetBrains Mono', monospace" font-size="9" font-weight="700">TUMOR ROI: 98.7%</text>
+    <rect x="220" y="110" width="60" height="52" fill="none" stroke="#c8ff00" stroke-width="1.5" stroke-dasharray="4 2" />
+    <text x="225" y="105" fill="#d8ff4d" font-family="'JetBrains Mono', monospace" font-size="9" font-weight="700">TUMOR ROI: 98.7%</text>
 
     <!-- Slice telemetry -->
     <text x="16" y="325" fill="#64748b" font-family="'JetBrains Mono', monospace" font-size="9">AXIAL SLICE 42/64 · T1-WEIGHTED POST-CONTRAST</text>
@@ -87,8 +87,8 @@
       
       <!-- Primary Classification Card -->
       <g transform="translate(0, 24)">
-        <rect width="272" height="74" rx="6" fill="#1e131d" stroke="#e51d1d" stroke-opacity="0.4" />
-        <text x="14" y="20" fill="#f87171" font-family="'JetBrains Mono', monospace" font-size="9" font-weight="700">DETECTED PATHOLOGY</text>
+        <rect width="272" height="74" rx="6" fill="#1e131d" stroke="#c8ff00" stroke-opacity="0.4" />
+        <text x="14" y="20" fill="#c8ff00" font-family="'JetBrains Mono', monospace" font-size="9" font-weight="700">DETECTED PATHOLOGY</text>
         <text x="14" y="44" fill="#ffffff" font-family="sans-serif" font-size="16" font-weight="700">Meningioma Tumor</text>
         <text x="14" y="62" fill="#4ade80" font-family="'JetBrains Mono', monospace" font-size="10" font-weight="700">CONFIDENCE: 98.7%</text>
       </g>
@@ -100,9 +100,9 @@
         <!-- Meningioma -->
         <g transform="translate(0, 24)">
           <text x="0" y="10" fill="#ffffff" font-family="sans-serif" font-size="9.5">Meningioma</text>
-          <text x="240" y="10" fill="#f87171" font-family="'JetBrains Mono', monospace" font-size="9.5" font-weight="700">98.7%</text>
+          <text x="240" y="10" fill="#c8ff00" font-family="'JetBrains Mono', monospace" font-size="9.5" font-weight="700">98.7%</text>
           <rect x="0" y="16" width="272" height="6" rx="3" fill="#1b283d" />
-          <rect x="0" y="16" width="268" height="6" rx="3" fill="#e51d1d" />
+          <rect x="0" y="16" width="268" height="6" rx="3" fill="#c8ff00" />
         </g>
 
         <!-- Glioma -->
