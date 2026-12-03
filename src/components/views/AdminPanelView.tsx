@@ -41,6 +41,7 @@ export default function AdminPanel({ onNavigateHome }: AdminPanelProps) {
   const [isAuthenticated, setIsAuthenticated] = useState<boolean>(false);
   const [email, setEmail] = useState<string>('');
   const [password, setPassword] = useState<string>('');
+  const [showPassword, setShowPassword] = useState<boolean>(false);
   const [authError, setAuthError] = useState<string>('');
   const [isLoggingIn, setIsLoggingIn] = useState<boolean>(false);
 
@@ -548,52 +549,125 @@ create policy "Admin can modify portfolio content"
   if (!isAuthenticated) {
     return (
       <div className="admin-login-wrapper">
-        <div className="admin-login-box">
-          <div className="admin-lock-icon-wrap">
-            <Icon icon="mdi:cloud-lock-outline" className="admin-lock-icon" />
+        <div className="admin-login-backdrop" aria-hidden="true" />
+
+        <div className="admin-login-shell">
+          {/* Left Pane: Clean Pill-Style Sign-In Form */}
+          <div className="admin-login-form-pane">
+            <div className="admin-login-brand">
+              <span className="admin-login-brand-name">pramuditha.dev</span>
+              <span className="admin-login-brand-tag">ADMIN</span>
+            </div>
+
+            <h2 className="admin-login-title">
+              Enter your
+              <br />
+              studio panel
+            </h2>
+
+            <p className="admin-login-desc">
+              Sign in with your Supabase Admin Account to manage projects, journeys, and media.
+            </p>
+
+            <form onSubmit={handleLogin} className="admin-login-form">
+              <div className="admin-login-field">
+                <label className="sr-only" htmlFor="admin-email-input">
+                  Admin Email
+                </label>
+                <input
+                  id="admin-email-input"
+                  type="email"
+                  className="admin-login-pill-input"
+                  placeholder="Admin email"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  autoFocus
+                  required
+                />
+              </div>
+
+              <div className="admin-login-field admin-login-field--password">
+                <label className="sr-only" htmlFor="admin-password-input">
+                  Admin Password
+                </label>
+                <input
+                  id="admin-password-input"
+                  type={showPassword ? 'text' : 'password'}
+                  className="admin-login-pill-input"
+                  placeholder="Password"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  required
+                />
+                <button
+                  type="button"
+                  className="admin-password-toggle"
+                  onClick={() => setShowPassword((prev) => !prev)}
+                  aria-label={showPassword ? 'Hide password' : 'Show password'}
+                >
+                  <Icon icon={showPassword ? 'mdi:eye-off-outline' : 'mdi:eye-outline'} />
+                </button>
+              </div>
+
+              {authError && <div className="admin-error-text">{authError}</div>}
+
+              <button type="submit" disabled={isLoggingIn} className="admin-login-submit-btn">
+                <span>{isLoggingIn ? 'Verifying...' : 'Sign In'}</span>
+                <Icon icon="mdi:arrow-right" />
+              </button>
+            </form>
+
+            <div className="admin-login-footer">
+              <span>Want to return to site?</span>
+              <button type="button" onClick={onNavigateHome} className="admin-link-btn">
+                Back to Portfolio
+              </button>
+            </div>
           </div>
-          <h2 className="admin-login-title">Admin Dashboard</h2>
-          <p className="admin-login-desc">
-            Log in with your <strong>Supabase Admin Account</strong> to manage testimonials, journeys &amp; video showcase.
-          </p>
 
-          <form onSubmit={handleLogin} className="admin-login-form">
-            <div className="admin-form-group">
-              <label className="admin-input-label">Admin Email</label>
-              <input
-                type="email"
-                className="admin-input"
-                placeholder="e.g. admin@pramuditha.dev"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                autoFocus
-                required
+          {/* Right Pane: Character Banner Visual + Floating Callout Pins */}
+          <div className="admin-login-visual-pane" aria-hidden="true">
+            <div className="admin-login-visual-surface">
+              <img
+                src="/images/admin-login-banner.jpg"
+                alt=""
+                className="admin-login-visual-img"
               />
+              <div className="admin-login-visual-overlay" />
+
+              {/* Floating Glass Pin 1: Top-left */}
+              <div className="admin-vis-pin admin-vis-pin--top">
+                <span className="admin-vis-pin-stem" />
+                <div className="admin-vis-pill-card">
+                  <span className="admin-vis-pill-icon">
+                    <Icon icon="mdi:shield-lock-outline" />
+                  </span>
+                  <div>
+                    <small>Supabase Auth</small>
+                    <strong>RLS Protected</strong>
+                  </div>
+                </div>
+              </div>
+
+              {/* Floating Glass Pin 2: Mid-right */}
+              <div className="admin-vis-pin admin-vis-pin--mid">
+                <div className="admin-vis-glass-card">
+                  <span className="admin-vis-glass-title">
+                    {isCloudActive ? 'Live Sync' : 'Local Mode'}
+                  </span>
+                  <span className="admin-vis-glass-sub">
+                    Manage projects, journeys &amp; showcase reels
+                  </span>
+                </div>
+                <span className="admin-vis-pin-stem admin-vis-pin-stem--down" />
+              </div>
+
+              {/* Floating Pill 3: Bottom-center */}
+              <div className="admin-vis-pin admin-vis-pin--bottom">
+                <span className="admin-vis-route-badge">pramuditha.studio</span>
+                <span className="admin-vis-route-dot" />
+              </div>
             </div>
-            <div className="admin-form-group">
-              <label className="admin-input-label">Admin Password</label>
-              <input
-                type="password"
-                className="admin-input"
-                placeholder="Enter password"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                required
-              />
-            </div>
-
-            {authError && <div className="admin-error-text">{authError}</div>}
-
-            <button type="submit" disabled={isLoggingIn} className="admin-primary-btn login-btn">
-              <span>{isLoggingIn ? 'Verifying...' : 'Sign In with Supabase'}</span>
-              <Icon icon="mdi:arrow-right" />
-            </button>
-          </form>
-
-          <div className="admin-login-footer">
-            <button type="button" onClick={onNavigateHome} className="admin-link-btn">
-              ‹ Back to Portfolio
-            </button>
           </div>
         </div>
       </div>
@@ -601,6 +675,23 @@ create policy "Admin can modify portfolio content"
   }
 
   // --- RENDER: AUTHENTICATED DASHBOARD ---
+  const totalReviews =
+    content.logicTestimonials.length + content.aestheticsTestimonials.length;
+  const totalMilestones =
+    content.logicExperience.length + content.aestheticsExperience.length;
+  const totalMediaItems =
+    Object.keys(content.projectCustomImages || {}).length + (content.videoReels || []).length;
+
+  const railTabs: Array<{ id: AdminTab; label: string; icon: string }> = [
+    { id: 'logic-testimonials', label: 'Logic Testimonials', icon: 'mdi:code-tags' },
+    { id: 'logic-journey', label: 'Logic Journey', icon: 'mdi:timeline-text-outline' },
+    { id: 'project-media', label: 'Repo Card Media', icon: 'mdi:folder-multiple-image' },
+    { id: 'aesthetics-videos', label: 'Video Reels', icon: 'mdi:video-vintage' },
+    { id: 'aesthetics-testimonials', label: 'Aesthetics Feedback', icon: 'mdi:palette-outline' },
+    { id: 'aesthetics-journey', label: 'Creative Journey', icon: 'mdi:movie-open-outline' },
+    { id: 'settings', label: 'Settings & Supabase', icon: 'mdi:cog-outline' },
+  ];
+
   return (
     <div className="admin-dashboard-container">
       {/* Toast Notification */}
@@ -611,117 +702,180 @@ create policy "Admin can modify portfolio content"
         </div>
       )}
 
-      {/* Top Header */}
-      <header className="admin-top-header">
-        <div className="admin-header-brand">
-          <div className={`admin-badge-dot ${isCloudActive ? 'cloud' : ''}`}></div>
-          <div>
-            <div className="admin-title-row">
-              <h1 className="admin-header-title">Portfolio Manager</h1>
-              {isCloudActive ? (
-                <span className="admin-cloud-badge active">
-                  <Icon icon="mdi:cloud-check" />
-                  <span>Supabase Live Sync</span>
-                </span>
-              ) : (
-                <span className="admin-cloud-badge offline">
-                  <Icon icon="mdi:database-outline" />
-                  <span>Supabase Disconnected</span>
-                </span>
-              )}
-            </div>
-            <span className="admin-header-sub">Logic &amp; Aesthetics Control Panel</span>
+      {/* Top Pill Schedule / Status Bar */}
+      <header className="admin-schedule-bar">
+        <div className="admin-schedule-dark-segment">
+          <div className="admin-header-brand">
+            <div className={`admin-badge-dot ${isCloudActive ? 'cloud' : ''}`} />
+            <span className="admin-schedule-brand-name">pramuditha.studio</span>
+          </div>
+
+          <div className="admin-schedule-status-pill">
+            <Icon icon={isCloudActive ? 'mdi:cloud-check' : 'mdi:database-outline'} />
+            <span>{isCloudActive ? 'Supabase Live Sync' : 'Local Mode'}</span>
           </div>
         </div>
 
-        <div className="admin-header-actions">
-          <button type="button" onClick={onNavigateHome} className="admin-header-btn">
-            <Icon icon="mdi:home-outline" />
-            <span>View Site</span>
-          </button>
-          <button type="button" onClick={handleLogout} className="admin-header-btn logout">
-            <Icon icon="mdi:logout" />
-            <span>Logout</span>
-          </button>
+        <div className="admin-schedule-lime-segment">
+          <span className="admin-schedule-summary">
+            {totalReviews + totalMilestones + totalMediaItems} active entries
+          </span>
+
+          <div className="admin-header-actions">
+            <button type="button" onClick={onNavigateHome} className="admin-schedule-action-btn">
+              <span>View Site</span>
+              <Icon icon="mdi:arrow-top-right" />
+            </button>
+            <button
+              type="button"
+              onClick={handleLogout}
+              className="admin-schedule-action-btn is-logout"
+            >
+              <Icon icon="mdi:logout" />
+              <span>Logout</span>
+            </button>
+          </div>
         </div>
       </header>
 
-      {/* Navigation Tabs */}
-      <nav className="admin-tab-bar">
-        <button
-          type="button"
-          className={`admin-tab-item ${currentTab === 'logic-testimonials' ? 'active' : ''}`}
-          onClick={() => setCurrentTab('logic-testimonials')}
-        >
-          <Icon icon="mdi:code-tags" />
-          <span>Logic Testimonials</span>
-          <span className="admin-tab-count">{content.logicTestimonials.length}</span>
-        </button>
+      {/* Workspace Hero Title + KPI Counters */}
+      <section className="admin-workspace-hero" aria-label="Workspace overview">
+        <div className="admin-workspace-title-group">
+          <button
+            type="button"
+            className="admin-workspace-back-btn"
+            onClick={onNavigateHome}
+            title="Back to Portfolio"
+            aria-label="Back to Portfolio"
+          >
+            <Icon icon="mdi:arrow-left" />
+          </button>
 
-        <button
-          type="button"
-          className={`admin-tab-item ${currentTab === 'logic-journey' ? 'active' : ''}`}
-          onClick={() => setCurrentTab('logic-journey')}
-        >
-          <Icon icon="mdi:timeline-text-outline" />
-          <span>Logic Journey</span>
-          <span className="admin-tab-count">{content.logicExperience.length}</span>
-        </button>
+          <h1 className="admin-workspace-heading">
+            W<span className="admin-workspace-o">O</span>RKSPACE
+          </h1>
 
-<button
-          type="button"
-          className={`admin-tab-item ${currentTab === 'project-media' ? 'active' : ''}`}
-          onClick={() => setCurrentTab('project-media')}
-        >
-          <Icon icon="mdi:folder-multiple-image" />
-          <span>Repo Card Media</span>
-          <span className="admin-tab-count">
-            {Object.keys(content.projectCustomImages || {}).length}
-          </span>
-        </button>
+          <button
+            type="button"
+            className="admin-workspace-quick-pill"
+            onClick={() => setCurrentTab('project-media')}
+          >
+            <Icon icon="mdi:plus" />
+            <span>Media Studio</span>
+          </button>
+        </div>
 
-        <button
-          type="button"
-          className={`admin-tab-item ${currentTab === 'aesthetics-videos' ? 'active' : ''}`}
-          onClick={() => setCurrentTab('aesthetics-videos')}
-        >
-          <Icon icon="mdi:video-vintage" />
-          <span>Video Reels</span>
-          <span className="admin-tab-count">{(content.videoReels || []).length}</span>
-        </button>
+        <div className="admin-workspace-kpis">
+          <div className="admin-kpi-stat">
+            <strong>{totalReviews}</strong>
+            <span>Reviews</span>
+          </div>
+          <div className="admin-kpi-stat">
+            <strong>{totalMilestones}</strong>
+            <span>Milestones</span>
+          </div>
+          <div className="admin-kpi-stat">
+            <strong>{totalMediaItems}</strong>
+            <span>Media</span>
+          </div>
+        </div>
+      </section>
 
-        <button
-          type="button"
-          className={`admin-tab-item ${currentTab === 'aesthetics-testimonials' ? 'active' : ''}`}
-          onClick={() => setCurrentTab('aesthetics-testimonials')}
-        >
-          <Icon icon="mdi:palette-outline" />
-          <span>Aesthetics Feedback</span>
-          <span className="admin-tab-count">{content.aestheticsTestimonials.length}</span>
-        </button>
+      {/* Workspace Body: Left Circular Icon Rail + Filter Pills + Content */}
+      <div className="admin-workspace-body">
+        <aside className="admin-icon-rail" aria-label="Workspace sections">
+          {railTabs.map((tab) => (
+            <button
+              key={tab.id}
+              type="button"
+              className={`admin-rail-btn ${currentTab === tab.id ? 'active' : ''}`}
+              onClick={() => setCurrentTab(tab.id)}
+              title={tab.label}
+              aria-label={tab.label}
+              aria-current={currentTab === tab.id ? 'page' : undefined}
+            >
+              <Icon icon={tab.icon} />
+            </button>
+          ))}
+        </aside>
 
-        <button
-          type="button"
-          className={`admin-tab-item ${currentTab === 'aesthetics-journey' ? 'active' : ''}`}
-          onClick={() => setCurrentTab('aesthetics-journey')}
-        >
-          <Icon icon="mdi:movie-open-outline" />
-          <span>Creative Journey</span>
-          <span className="admin-tab-count">{content.aestheticsExperience.length}</span>
-        </button>
+        <div className="admin-workspace-main-col">
+          {/* Navigation Pill Chips */}
+          <nav className="admin-tab-bar">
+            <button
+              type="button"
+              className={`admin-tab-item ${currentTab === 'logic-testimonials' ? 'active' : ''}`}
+              onClick={() => setCurrentTab('logic-testimonials')}
+            >
+              <Icon icon="mdi:code-tags" />
+              <span>Logic Testimonials</span>
+              <span className="admin-tab-count">{content.logicTestimonials.length}</span>
+            </button>
 
-        <button
-          type="button"
-          className={`admin-tab-item ${currentTab === 'settings' ? 'active' : ''}`}
-          onClick={() => setCurrentTab('settings')}
-        >
-          <Icon icon="mdi:cog-outline" />
-          <span>Settings &amp; Supabase</span>
-        </button>
-      </nav>
+            <button
+              type="button"
+              className={`admin-tab-item ${currentTab === 'logic-journey' ? 'active' : ''}`}
+              onClick={() => setCurrentTab('logic-journey')}
+            >
+              <Icon icon="mdi:timeline-text-outline" />
+              <span>Logic Journey</span>
+              <span className="admin-tab-count">{content.logicExperience.length}</span>
+            </button>
 
-      {/* Main Content Area */}
-      <main className="admin-main-content">
+            <button
+              type="button"
+              className={`admin-tab-item ${currentTab === 'project-media' ? 'active' : ''}`}
+              onClick={() => setCurrentTab('project-media')}
+            >
+              <Icon icon="mdi:folder-multiple-image" />
+              <span>Repo Card Media</span>
+              <span className="admin-tab-count">
+                {Object.keys(content.projectCustomImages || {}).length}
+              </span>
+            </button>
+
+            <button
+              type="button"
+              className={`admin-tab-item ${currentTab === 'aesthetics-videos' ? 'active' : ''}`}
+              onClick={() => setCurrentTab('aesthetics-videos')}
+            >
+              <Icon icon="mdi:video-vintage" />
+              <span>Video Reels</span>
+              <span className="admin-tab-count">{(content.videoReels || []).length}</span>
+            </button>
+
+            <button
+              type="button"
+              className={`admin-tab-item ${currentTab === 'aesthetics-testimonials' ? 'active' : ''}`}
+              onClick={() => setCurrentTab('aesthetics-testimonials')}
+            >
+              <Icon icon="mdi:palette-outline" />
+              <span>Aesthetics Feedback</span>
+              <span className="admin-tab-count">{content.aestheticsTestimonials.length}</span>
+            </button>
+
+            <button
+              type="button"
+              className={`admin-tab-item ${currentTab === 'aesthetics-journey' ? 'active' : ''}`}
+              onClick={() => setCurrentTab('aesthetics-journey')}
+            >
+              <Icon icon="mdi:movie-open-outline" />
+              <span>Creative Journey</span>
+              <span className="admin-tab-count">{content.aestheticsExperience.length}</span>
+            </button>
+
+            <button
+              type="button"
+              className={`admin-tab-item ${currentTab === 'settings' ? 'active' : ''}`}
+              onClick={() => setCurrentTab('settings')}
+            >
+              <Icon icon="mdi:cog-outline" />
+              <span>Settings &amp; Supabase</span>
+            </button>
+          </nav>
+
+          {/* Main Content Area */}
+          <main className="admin-main-content">
         {/* TAB 1: LOGIC TESTIMONIALS */}
         {currentTab === 'logic-testimonials' && (
           <div className="admin-section">
@@ -1637,6 +1791,8 @@ VITE_SUPABASE_ANON_KEY=your-supabase-anon-key`}
           </div>
         )}
       </main>
+        </div>
+      </div>
 
       {/* --- EDIT TESTIMONIAL MODAL --- */}
       {editingTestimonial && editingTestimonial.item && (
