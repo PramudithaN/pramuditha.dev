@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowDown, ArrowLeft, ArrowRight, ChevronRight } from 'lucide-react';
 import { FALLBACK_PIN_IMAGES } from '../../constants/pinterestFallback';
 import type { GalleryImage } from '../showcase/Lightbox';
@@ -171,6 +171,10 @@ export default function AestheticsCollageSection() {
     setActiveBoardModal(board);
   };
 
+  const handleCloseModal = useCallback(() => {
+    setActiveBoardModal(null);
+  }, []);
+
   const handlePrevCat = () => {
     setActiveCatIndex(
       (prev) => (prev - 1 + GALLERY_CATEGORIES.length) % GALLERY_CATEGORIES.length
@@ -299,7 +303,7 @@ export default function AestheticsCollageSection() {
         categories={insideCategories}
         activeBoard={activeBoardModal || 'manipulations'}
         onSelectBoard={setActiveBoardModal}
-        onClose={() => setActiveBoardModal(null)}
+        onClose={handleCloseModal}
       />
     </section>
   );

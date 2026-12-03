@@ -46,14 +46,20 @@
 }
 
 .fan-gallery__tabs {
+  position: relative;
+  z-index: 2;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
   gap: 0.35rem;
+  pointer-events: auto;
 }
 
 .fan-gallery__tab {
+  position: relative;
+  z-index: 1;
+  pointer-events: auto;
   appearance: none;
   border: 1px solid transparent;
   background: transparent;
@@ -107,6 +113,7 @@
 /* Main Stage (Fixed vertical grid tracks so details bar never shifts) */
 .fan-gallery__stage {
   position: relative;
+  z-index: 1;
   flex: 1;
   display: grid;
   grid-template-rows: 156px minmax(0, 1fr) 54px auto;

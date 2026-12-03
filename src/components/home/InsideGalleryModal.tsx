@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { ArrowLeft, ArrowRight, ChevronLeft, ChevronRight, Expand, Mouse, X } from 'lucide-react';
 import type { GalleryImage } from '../showcase/Lightbox';
 import Lightbox from '../showcase/Lightbox';
@@ -242,6 +243,8 @@ export default function InsideGalleryModal({
   const visualPosRef = useRef(0);
   const snapTimerRef = useRef<number | undefined>(undefined);
   const touchStartRef = useRef<{ x: number; y: number } | null>(null);
+  const onCloseRef = useRef(onClose);
+  onCloseRef.current = onClose;
 
   const currentCatIdx = Math.max(
     0,
@@ -275,21 +278,27 @@ export default function InsideGalleryModal({
     if (!isOpen) return;
     const scrollContainer = document.querySelector<HTMLElement>('.scroll-container');
     const prevOverflow = scrollContainer?.style.overflowY ?? '';
+    const savedScrollTop = scrollContainer?.scrollTop ?? 0;
     if (scrollContainer) scrollContainer.style.overflowY = 'hidden';
 
     window.history.pushState({ ...(window.history.state || {}), modal: 'inside-gallery' }, '');
     const handlePop = () => {
-      onClose();
+      onCloseRef.current();
     };
     window.addEventListener('popstate', handlePop);
     return () => {
-      if (scrollContainer) scrollContainer.style.overflowY = prevOverflow;
+      if (scrollContainer) {
+        scrollContainer.style.overflowY = prevOverflow;
+        if (scrollContainer.scrollTop !== savedScrollTop) {
+          scrollContainer.scrollTop = savedScrollTop;
+        }
+      }
       window.removeEventListener('popstate', handlePop);
       if (window.history.state?.modal === 'inside-gallery') {
         window.history.back();
       }
     };
-  }, [isOpen, onClose]);
+  }, [isOpen]);
 
   // Continuous 60fps spring-lerp loop for buttery-smooth fan scrolling
   useEffect(() => {
@@ -381,12 +390,14 @@ export default function InsideGalleryModal({
   if (!isOpen || !currentCat) return null;
 
   if (total === 0 || !currentImage) {
-    return (
+    return createPortal(
       <div
         className="fan-gallery-overlay"
+        data-lenis-prevent="true"
         role="dialog"
         aria-modal="true"
         aria-label={`${currentCat.title} Showcase`}
+        onWheel={(e) => e.stopPropagation()}
       >
         <header className="fan-gallery__header">
           <span className="fan-gallery__eyebrow">SHAPE YOUR VALUES</span>
@@ -419,11 +430,13 @@ export default function InsideGalleryModal({
         <main className="fan-gallery__stage">
           <p className="fan-gallery__desc">No images available in this category yet.</p>
         </main>
-      </div>
+      </div>,
+      document.body
     );
   }
 
   const handleWheel = (e: React.WheelEvent<HTMLDivElement>) => {
+    e.stopPropagation();
     if (lightboxIndex !== null || total <= 1) return;
     targetPosRef.current += e.deltaY / 260;
     scheduleSnap();
@@ -468,9 +481,10 @@ export default function InsideGalleryModal({
   );
   const progressPct = total > 1 ? ((safeIndex + 1) / total) * 100 : 100;
 
-  return (
+  return createPortal(
     <div
       className="fan-gallery-overlay"
+      data-lenis-prevent="true"
       style={{ '--fan-accent': accentColor } as React.CSSProperties}
       role="dialog"
       aria-modal="true"
@@ -673,6 +687,7 @@ export default function InsideGalleryModal({
           onClose={() => setLightboxIndex(null)}
         />
       )}
-    </div>
+    </div>,
+    document.body
   );
 }
