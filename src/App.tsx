@@ -27,6 +27,7 @@ function PortfolioApp() {
     page,
     prevPage,
     navigateTo,
+    goBack,
     isTransitioning,
     transitionPhase,
     section2Ref,
@@ -142,7 +143,7 @@ function PortfolioApp() {
 
       {/* Admin View */}
       {page === 'admin' && (
-        <AdminPanelView onNavigateHome={() => navigateTo('home')} />
+        <AdminPanelView onNavigateHome={goBack} />
       )}
 
       {/* About Me Subpage */}
@@ -151,6 +152,7 @@ function PortfolioApp() {
           theme={theme}
           onToggleTheme={toggleTheme}
           onNavigate={navigateTo}
+          onBack={goBack}
           prevPage={prevPage}
           portfolioContent={portfolioContent}
           subpageRef={subpageRef}
@@ -163,6 +165,7 @@ function PortfolioApp() {
           theme={theme}
           onToggleTheme={toggleTheme}
           onNavigate={navigateTo}
+          onBack={goBack}
           portfolioContent={portfolioContent}
           subpageRef={subpageRef}
         />
@@ -174,6 +177,7 @@ function PortfolioApp() {
           theme={theme}
           onToggleTheme={toggleTheme}
           onNavigate={navigateTo}
+          onBack={goBack}
           portfolioContent={portfolioContent}
           subpageRef={subpageRef}
         />
@@ -185,6 +189,7 @@ function PortfolioApp() {
           theme={theme}
           onToggleTheme={toggleTheme}
           onNavigate={navigateTo}
+          onBack={goBack}
           subpageRef={subpageRef}
         />
       )}
@@ -195,6 +200,7 @@ function PortfolioApp() {
           theme={theme}
           onToggleTheme={toggleTheme}
           onNavigate={navigateTo}
+          onBack={goBack}
           subpageRef={subpageRef}
         />
       )}
@@ -205,6 +211,7 @@ function PortfolioApp() {
           theme={theme}
           onToggleTheme={toggleTheme}
           onNavigate={navigateTo}
+          onBack={goBack}
           searchQuery={notFoundSearchQuery}
           subpageRef={subpageRef}
         />
@@ -223,6 +230,7 @@ function PortfolioApp() {
             onToggleTheme={toggleTheme}
             onNavigate={navigateTo}
             section2Ref={section2Ref}
+            portfolioContent={portfolioContent}
             onOpenSearch={() => setIsCommandPaletteOpen(true)}
             onNotFoundSearch={(query) => {
               setNotFoundSearchQuery(query);

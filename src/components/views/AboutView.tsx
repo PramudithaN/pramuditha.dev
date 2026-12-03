@@ -10,6 +10,7 @@ interface AboutViewProps {
   theme: ThemeMode;
   onToggleTheme: (event?: React.MouseEvent<HTMLElement> | MouseEvent | { clientX?: number; clientY?: number }) => void;
   onNavigate: (page: PageType) => void;
+  onBack?: () => void;
   prevPage: PageType;
   portfolioContent?: PortfolioContent;
   subpageRef: RefObject<HTMLDivElement | null>;
@@ -20,6 +21,7 @@ export default function AboutView({
   theme,
   onToggleTheme,
   onNavigate,
+  onBack,
   prevPage,
   subpageRef,
   onOpenSearch
@@ -38,7 +40,7 @@ export default function AboutView({
             theme={theme}
             onToggleTheme={onToggleTheme}
             onNavigateHome={() => onNavigate('home')}
-            onBack={() => onNavigate(prevPage)}
+            onBack={onBack ?? (() => onNavigate(prevPage))}
             currentPage="about"
             onNavigate={onNavigate}
             onOpenSearch={onOpenSearch}

@@ -1041,30 +1041,32 @@
   display: inline-flex;
   align-items: center;
   gap: 0.55rem;
-  padding: 0.46rem 1.15rem;
-  min-height: 36px;
+  padding: 0.42rem 0.95rem;
+  min-height: 34px;
   box-sizing: border-box;
-  background: rgba(255, 255, 255, 0.45);
-  border: 1px solid rgba(0, 0, 0, 0.08);
-  border-radius: 9999px;
-  font-family: var(--font-sans);
-  font-size: 0.78rem;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  color: #374151;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(244, 244, 242, 0.16);
+  border-radius: 2px;
+  font-family: var(--font-mono, 'JetBrains Mono', monospace);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #f4f4f2;
   backdrop-filter: blur(8px);
 }
 
 .dark-theme .header-center-info-pill {
   background: rgba(255, 255, 255, 0.06);
-  border-color: rgba(255, 255, 255, 0.12);
-  color: rgba(255, 255, 255, 0.85);
+  border-color: rgba(244, 244, 242, 0.16);
+  color: #f4f4f2;
 }
 
 .info-pulse-dot {
   width: 6px;
   height: 6px;
-  background: var(--site-secondary);
+  background: var(--site-primary);
+  box-shadow: 0 0 8px var(--site-primary);
   border-radius: 50%;
 }
 

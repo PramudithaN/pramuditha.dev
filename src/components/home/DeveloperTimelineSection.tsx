@@ -1,9 +1,10 @@
-import { useState } from 'react';
-import type { ThemeMode } from '../../types';
+import { useMemo, useState } from 'react';
+import type { ExperienceItem, ThemeMode } from '../../types';
 import './developer-timeline.css';
 
 export interface DeveloperTimelineSectionProps {
   theme: ThemeMode;
+  experiences?: ExperienceItem[];
 }
 
 interface RibbonMilestone {
@@ -86,12 +87,75 @@ const FOCUS_PILLS = [
   { metric: 'Freelance', label: 'Web · AI · Design', accent: false },
 ];
 
+const RIBBON_ANCHORS: ReadonlyArray<{
+  x: number;
+  y: number;
+  labelPos: 'top' | 'bottom';
+}> = [
+  { x: 345, y: 334, labelPos: 'bottom' },
+  { x: 615, y: 232, labelPos: 'top' },
+  { x: 770, y: 184, labelPos: 'bottom' },
+  { x: 970, y: 92, labelPos: 'top' },
+];
+
+function getAnchorForIndex(idx: number, total: number) {
+  if (total <= 1) return RIBBON_ANCHORS[RIBBON_ANCHORS.length - 1];
+  const t = idx / (total - 1);
+  const pos = t * (RIBBON_ANCHORS.length - 1);
+  const low = Math.floor(pos);
+  const high = Math.min(RIBBON_ANCHORS.length - 1, low + 1);
+  const frac = pos - low;
+  const a = RIBBON_ANCHORS[low];
+  const b = RIBBON_ANCHORS[high];
+  return {
+    x: Math.round(a.x + (b.x - a.x) * frac),
+    y: Math.round(a.y + (b.y - a.y) * frac),
+    labelPos: (idx === total - 1 ? 'top' : idx % 2 === 0 ? 'bottom' : 'top') as 'top' | 'bottom',
+  };
+}
+
+function mapExperiencesToMilestones(
+  experiences?: ExperienceItem[]
+): readonly RibbonMilestone[] {
+  const visible = (experiences ?? []).filter((e) => !e.hidden);
+  if (visible.length === 0) return RIBBON_MILESTONES;
+
+  // Order oldest -> newest so the rising ribbon flows chronologically left-to-right
+  const chronological = [...visible].reverse();
+  return chronological.map((exp, idx) => {
+    const anchor = getAnchorForIndex(idx, chronological.length);
+    return {
+      id: exp.id,
+      year: exp.duration,
+      shortTitle: exp.title,
+      role: exp.title,
+      org: `${exp.company} · ${exp.role}`,
+      description:
+        exp.accomplishments[0] ||
+        `${exp.title} at ${exp.company} (${exp.role}).`,
+      stack: exp.tech.slice(0, 5),
+      isPresent: /present/i.test(exp.duration),
+      x: anchor.x,
+      y: anchor.y,
+      labelPos: anchor.labelPos,
+    };
+  });
+}
+
 export default function DeveloperTimelineSection({
   theme,
+  experiences,
 }: DeveloperTimelineSectionProps) {
-  const [activeId, setActiveId] = useState<string>('se-2025');
+  const milestones = useMemo(
+    () => mapExperiencesToMilestones(experiences),
+    [experiences]
+  );
+  const [activeId, setActiveId] = useState<string>(
+    () => milestones[milestones.length - 1]?.id ?? 'se-2025'
+  );
   const activeMilestone =
-    RIBBON_MILESTONES.find((m) => m.id === activeId) ?? RIBBON_MILESTONES[3];
+    milestones.find((m) => m.id === activeId) ??
+    milestones[milestones.length - 1];
 
   return (
     <section
@@ -129,7 +193,7 @@ export default function DeveloperTimelineSection({
         <div className="dev-ribbon__graphic-wrap">
           <svg
             className="dev-ribbon__svg"
-            viewBox="0 0 1120 455"
+            viewBox="0 0 1120 475"
             preserveAspectRatio="xMidYMid meet"
             role="img"
             aria-label="Rising 3D curved ribbon timeline from 2022 to Present"
@@ -198,18 +262,16 @@ export default function DeveloperTimelineSection({
             </text>
 
             {/* Interactive Milestone Nodes */}
-            {RIBBON_MILESTONES.map((m) => {
-              const isActive = m.id === activeId;
+            {milestones.map((m) => {
+              const isActive = m.id === activeMilestone.id;
               const isBottom = m.labelPos === 'bottom';
               const nodeY = m.y;
-              const isShared2023 = m.x === 615;
-              const stemTop = isBottom ? nodeY + 46 : nodeY - 6;
-              const stemBottom = 418;
-              const labelY = isBottom
-                ? nodeY + (isShared2023 ? 92 : 76)
-                : nodeY - (isShared2023 ? 42 : 28);
-              const showBaselineYear = m.id !== 'freelance-2023';
-              const baselineYearText = isShared2023 ? '2023' : m.year;
+              const isShared2023 = false;
+              const stemTop = isBottom ? nodeY + 26 : nodeY - 6;
+              const stemBottom = 434;
+              const labelY = isBottom ? nodeY + 56 : nodeY - 36;
+              const showBaselineYear = true;
+              const baselineYearText = m.year;
 
               return (
                 <g
@@ -321,7 +383,7 @@ export default function DeveloperTimelineSection({
                   {showBaselineYear && (
                     <text
                       x={m.x}
-                      y="438"
+                      y="454"
                       textAnchor="middle"
                       className={`dev-ribbon__year ${
                         m.isPresent || isShared2023 ? 'is-present' : ''
@@ -338,8 +400,8 @@ export default function DeveloperTimelineSection({
 
         {/* Mobile Vertical Fallback */}
         <div className="dev-ribbon__mobile-list">
-          {RIBBON_MILESTONES.map((m) => {
-            const isActive = m.id === activeId;
+          {milestones.map((m) => {
+            const isActive = m.id === activeMilestone.id;
             return (
               <button
                 key={m.id}

@@ -1,6 +1,11 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
+import type { AestheticsExperienceItem } from '../../types';
 import './graphic-timeline.css';
+
+export interface GraphicTimelineSectionProps {
+  experiences?: AestheticsExperienceItem[];
+}
 
 interface CreativeMilestone {
   id: string;
@@ -96,13 +101,73 @@ const CREATIVE_MILESTONES: readonly CreativeMilestone[] = [
   },
 ];
 
-export default function GraphicTimelineSection() {
+function resolveCreativeMedia(exp: AestheticsExperienceItem): {
+  thumb: string;
+  collage: readonly string[];
+} {
+  const hay = `${exp.company} ${exp.title} ${exp.role}`.toLowerCase();
+  const matched = CREATIVE_MILESTONES.find((m) => {
+    const key = m.title.toLowerCase();
+    return (
+      hay.includes(key) ||
+      (key.includes('web team') && hay.includes('mahinda')) ||
+      (key.includes('rotaract') && hay.includes('rotaract')) ||
+      (key.includes('sentered') && hay.includes('sentered')) ||
+      (key.includes('fiverr') && hay.includes('fiverr')) ||
+      (key.includes('freelance') && hay.includes('freelance'))
+    );
+  });
+  const fallback = CREATIVE_MILESTONES[CREATIVE_MILESTONES.length - 1];
+  const src = matched ?? fallback;
+  return { thumb: src.thumb, collage: src.collage };
+}
+
+function mapAestheticsToMilestones(
+  experiences?: AestheticsExperienceItem[]
+): readonly CreativeMilestone[] {
+  const visible = (experiences ?? []).filter((e) => !e.hidden);
+  if (visible.length === 0) return CREATIVE_MILESTONES;
+
+  const chronological = [...visible].reverse();
+  return chronological.map((exp) => {
+    const yearMatch = exp.duration.match(/\d{4}/);
+    const displayYear = /present/i.test(exp.duration) && yearMatch
+      ? `${yearMatch[0]}+`
+      : yearMatch?.[0] ?? exp.duration;
+    const media = resolveCreativeMedia(exp);
+
+    return {
+      id: exp.id,
+      displayYear,
+      spanLabel: exp.duration,
+      title: exp.company === 'Independent / Freelance' ? exp.title : exp.company,
+      role: `${exp.role} · ${exp.title}`,
+      description:
+        exp.accomplishments.slice(0, 2).join(' ') ||
+        `${exp.title} at ${exp.company}.`,
+      thumb: media.thumb,
+      collage: media.collage,
+    };
+  });
+}
+
+export default function GraphicTimelineSection({
+  experiences,
+}: GraphicTimelineSectionProps) {
+  const milestones = useMemo(
+    () => mapAestheticsToMilestones(experiences),
+    [experiences]
+  );
   const [activeIndex, setActiveIndex] = useState<number>(
-    CREATIVE_MILESTONES.length - 1
+    () => milestones.length - 1
   );
   const [focusedShot, setFocusedShot] = useState<number | null>(null);
 
-  const current = CREATIVE_MILESTONES[activeIndex];
+  const safeIndex =
+    activeIndex >= 0 && activeIndex < milestones.length
+      ? activeIndex
+      : milestones.length - 1;
+  const current = milestones[safeIndex];
 
   const selectMilestone = (idx: number) => {
     setActiveIndex(idx);
@@ -110,13 +175,11 @@ export default function GraphicTimelineSection() {
   };
 
   const goPrev = () => {
-    selectMilestone(
-      (activeIndex - 1 + CREATIVE_MILESTONES.length) % CREATIVE_MILESTONES.length
-    );
+    selectMilestone((safeIndex - 1 + milestones.length) % milestones.length);
   };
 
   const goNext = () => {
-    selectMilestone((activeIndex + 1) % CREATIVE_MILESTONES.length);
+    selectMilestone((safeIndex + 1) % milestones.length);
   };
 
   return (
@@ -153,8 +216,8 @@ export default function GraphicTimelineSection() {
                 <ChevronLeft size={16} />
               </button>
               <span className="designer-spread__counter">
-                {String(activeIndex + 1).padStart(2, '0')} /{' '}
-                {String(CREATIVE_MILESTONES.length).padStart(2, '0')}
+                {String(safeIndex + 1).padStart(2, '0')} /{' '}
+                {String(milestones.length).padStart(2, '0')}
               </span>
               <button
                 type="button"
@@ -201,8 +264,8 @@ export default function GraphicTimelineSection() {
             role="tablist"
             aria-label="Designer timeline years"
           >
-            {CREATIVE_MILESTONES.map((item, idx) => {
-              const isActive = idx === activeIndex;
+            {milestones.map((item, idx) => {
+              const isActive = idx === safeIndex;
               return (
                 <button
                   key={item.id}

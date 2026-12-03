@@ -1,0 +1,787 @@
+/* ==========================================================================
+   Swiss-Editorial Bento Dashboard System (Localization & Reminder Subpages)
+   Strictly aligned with theme-tokens.css (#0a0a0b, #f4f4f2, #c8ff00, #2044ff)
+   ========================================================================== */
+
+.bento-shell {
+  width: 100%;
+  margin: 0 0 1.75rem 0;
+  border: 1px solid var(--site-border-strong);
+  background: var(--site-bg);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+/* Top Telemetry Ticker Bar */
+.bento-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.65rem 1rem;
+  border-bottom: 1px solid var(--site-border);
+  background: var(--site-surface);
+  font-family: var(--font-mono, 'JetBrains Mono', monospace);
+  font-size: 0.66rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  overflow-x: auto;
+}
+
+.bento-topbar__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  color: var(--site-ink);
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.bento-topbar__grid-icon {
+  display: grid;
+  grid-template-columns: repeat(3, 3px);
+  gap: 2px;
+}
+
+.bento-topbar__grid-icon span {
+  width: 3px;
+  height: 3px;
+  background: var(--site-primary);
+}
+
+.bento-topbar__metrics {
+  display: flex;
+  align-items: center;
+  gap: 1.35rem;
+  flex-wrap: nowrap;
+}
+
+.bento-topbar__item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  white-space: nowrap;
+}
+
+.bento-topbar__k {
+  font-size: 0.56rem;
+  color: var(--site-ink-muted);
+}
+
+.bento-topbar__v {
+  color: var(--site-ink);
+  font-weight: 700;
+}
+
+.bento-topbar__v--lime {
+  color: var(--site-secondary);
+}
+
+.dark-theme .bento-topbar__v--lime {
+  color: var(--site-primary);
+}
+
+.bento-topbar__status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.25rem 0.6rem;
+  border: 1px solid var(--site-border);
+  background: var(--site-surface-alt);
+  color: var(--site-ink);
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.bento-topbar__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--site-primary);
+  box-shadow: 0 0 8px var(--site-primary);
+}
+
+/* 4-Column Swiss Bento Grid */
+.bento-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+  padding: 6px;
+  background: var(--site-bg);
+}
+
+.bento-tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 152px;
+  padding: 1.05rem 1.1rem;
+  background: var(--site-surface);
+  border: 1px solid var(--site-border);
+  border-radius: 2px;
+  color: var(--site-ink);
+  transition: border-color 0.2s ease, transform 0.2s ease;
+  overflow: hidden;
+}
+
+.bento-tile:hover {
+  border-color: var(--site-secondary);
+}
+
+.dark-theme .bento-tile:hover {
+  border-color: var(--site-primary);
+}
+
+.bento-tile--span-2 {
+  grid-column: span 2;
+}
+
+.bento-tile--tall {
+  grid-row: span 2;
+  min-height: 310px;
+}
+
+/* Color-Blocked Editorial Tiles */
+.bento-tile--cobalt {
+  background: var(--site-secondary);
+  border-color: var(--site-secondary);
+  color: #ffffff;
+}
+
+.bento-tile--cobalt .bento-tile__label,
+.bento-tile--cobalt .bento-tile__denom,
+.bento-tile--cobalt .bento-tile__copy {
+  color: rgba(255, 255, 255, 0.84);
+}
+
+.bento-tile--lime {
+  background: var(--site-primary);
+  border-color: var(--site-primary);
+  color: #0a0a0b;
+}
+
+.bento-tile--lime .bento-tile__label,
+.bento-tile--lime .bento-tile__denom,
+.bento-tile--lime .bento-tile__copy {
+  color: rgba(10, 10, 11, 0.78);
+}
+
+.bento-tile--stone {
+  background: var(--site-surface-alt);
+  border-color: var(--site-border-strong);
+}
+
+.bento-tile__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.bento-tile__label {
+  font-family: var(--font-mono, 'JetBrains Mono', monospace);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--site-ink-muted);
+}
+
+.bento-tile__arrow-btn {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 1px solid var(--site-border-strong);
+  background: var(--site-ink);
+  color: var(--site-bg);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+  text-decoration: none;
+  flex-shrink: 0;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.bento-tile__arrow-btn:hover {
+  transform: translate(1px, -1px);
+  background: var(--site-primary);
+  color: #0a0a0b;
+  border-color: var(--site-primary);
+}
+
+.bento-tile__metric-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 1.15rem;
+}
+
+.bento-tile__value {
+  font-family: var(--font-wide, 'Space Grotesk', sans-serif);
+  font-size: clamp(2rem, 3.2vw, 2.75rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+.bento-tile__denom {
+  font-family: var(--font-mono, 'JetBrains Mono', monospace);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--site-ink-muted);
+}
+
+.bento-tile__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 0.9rem;
+  padding-top: 0.65rem;
+  border-top: 1px solid var(--site-border);
+  font-family: var(--font-mono, 'JetBrains Mono', monospace);
+  font-size: 0.66rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--site-ink-muted);
+}
+
+/* Mini Editorial Bar Chart */
+.bento-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  height: 78px;
+}
+
+.bento-bar-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.bento-bar {
+  width: 22px;
+  border-radius: 1px;
+  background: var(--site-surface-alt);
+  border: 1px solid var(--site-border);
+  transition: height 0.25s ease;
+}
+
+.bento-bar--active {
+  background: var(--site-secondary);
+  border-color: var(--site-secondary);
+}
+
+.dark-theme .bento-bar--active {
+  background: var(--site-primary);
+  border-color: var(--site-primary);
+}
+
+.bento-bar-tag {
+  font-family: var(--font-mono, 'JetBrains Mono', monospace);
+  font-size: 0.56rem;
+  color: var(--site-ink-muted);
+}
+
+/* Geometric Wireframe Accent inside Tall Cobalt Card */
+.bento-wireframe-svg {
+  position: absolute;
+  top: -12px;
+  right: -12px;
+  width: 140px;
+  height: 140px;
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+.bento-tile__editorial-title {
+  font-family: var(--font-wide, 'Space Grotesk', sans-serif);
+  font-size: clamp(1.2rem, 1.8vw, 1.48rem);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  margin: 0 0 0.65rem 0;
+}
+
+.bento-tile__copy {
+  font-family: var(--font-mono, 'JetBrains Mono', monospace);
+  font-size: 0.68rem;
+  line-height: 1.5;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+.bento-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 1rem;
+}
+
+.bento-dots span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+}
+
+.bento-dots span.is-on {
+  background: var(--site-primary);
+  border-color: var(--site-primary);
+}
+
+/* Circular Ring Gauge */
+.bento-ring-wrap {
+  position: relative;
+  width: 112px;
+  height: 112px;
+  margin: 0.35rem auto 0;
+  display: grid;
+  place-items: center;
+}
+
+.bento-ring-svg {
+  width: 112px;
+  height: 112px;
+  transform: rotate(-90deg);
+}
+
+.bento-ring-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.bento-ring-num {
+  font-family: var(--font-wide, 'Space Grotesk', sans-serif);
+  font-size: 1.55rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.bento-ring-sub {
+  font-family: var(--font-mono, 'JetBrains Mono', monospace);
+  font-size: 0.52rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--site-ink-muted);
+  margin-top: 3px;
+}
+
+/* ==========================================================================
+   Unified Full-Page Swiss-Editorial Bento System (Top-to-Bottom Coverage)
+   ========================================================================== */
+
+.subpage-container.localization-subpage,
+.subpage-container.reminder-subpage {
+  background-color: var(--site-bg);
+  background-image:
+    linear-gradient(to right, var(--site-grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--site-grid-line) 1px, transparent 1px);
+  background-size: 80px 80px;
+  color: var(--site-ink);
+}
+
+.localization-content-wrapper,
+.reminder-content-wrapper {
+  max-width: 1080px !important;
+  gap: 0.75rem;
+}
+
+.localization-subpage .section-divider,
+.reminder-subpage .section-divider {
+  height: 1px;
+  background: var(--site-border);
+  margin: 1.5rem 0 1.15rem !important;
+}
+
+.localization-subpage .showcase-section-header,
+.reminder-subpage .showcase-section-header,
+.reminder-subpage .install-section-header {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left !important;
+  gap: 0.45rem;
+  margin-bottom: 0.9rem;
+}
+
+.localization-subpage .showcase-badge-pill,
+.reminder-subpage .showcase-badge-pill {
+  border-radius: 2px !important;
+  background: var(--site-surface) !important;
+  border: 1px solid var(--site-border-strong) !important;
+  color: var(--site-secondary) !important;
+  font-family: var(--font-mono, 'JetBrains Mono', monospace);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.dark-theme .localization-subpage .showcase-badge-pill,
+.dark-theme .reminder-subpage .showcase-badge-pill,
+.localization-subpage.dark-theme .showcase-badge-pill,
+.reminder-subpage.dark-theme .showcase-badge-pill {
+  color: var(--site-primary) !important;
+}
+
+.localization-subpage .section-title,
+.reminder-subpage .section-title {
+  font-family: var(--font-wide, 'Space Grotesk', sans-serif);
+  letter-spacing: -0.025em;
+  color: var(--site-ink);
+}
+
+.localization-subpage .skills-subtitle,
+.reminder-subpage .skills-subtitle {
+  color: var(--site-ink-muted);
+  font-size: 0.88rem;
+}
+
+/* All Bento Cards Across Full Page */
+.localization-subpage .localization-hero-card,
+.localization-subpage .lc-info-card,
+.localization-subpage .lc-command-card,
+.localization-subpage .lc-commands-table-card,
+.localization-subpage .lc-feature-card,
+.localization-subpage .lc-step-card,
+.localization-subpage .lc-reference-grid > div,
+.reminder-subpage .reminder-hero-card,
+.reminder-subpage .reminder-stage-card,
+.reminder-subpage .reminder-canvas-wrapper,
+.reminder-subpage .reminder-step-card,
+.reminder-subpage .install-step-card,
+.reminder-subpage .reminder-spec-card,
+.reminder-subpage .spec-card,
+.reminder-subpage .feature-card,
+.reminder-subpage .platform-card,
+.reminder-subpage .download-matrix-card,
+.reminder-subpage .companion-card,
+.reminder-subpage .release-notes-card,
+.reminder-subpage .audio-preview-card,
+.reminder-subpage .reminder-bottom-cta {
+  background: var(--site-surface) !important;
+  border: 1px solid var(--site-border) !important;
+  border-radius: 2px !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  color: var(--site-ink);
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.localization-subpage .lc-feature-card:hover,
+.localization-subpage .lc-step-card:hover,
+.localization-subpage .lc-info-card:hover,
+.reminder-subpage .install-step-card:hover,
+.reminder-subpage .feature-card:hover,
+.reminder-subpage .platform-card:hover,
+.reminder-subpage .companion-card:hover,
+.reminder-subpage .spec-card:hover {
+  border-color: var(--site-secondary) !important;
+}
+
+.localization-subpage.dark-theme .lc-feature-card:hover,
+.localization-subpage.dark-theme .lc-step-card:hover,
+.localization-subpage.dark-theme .lc-info-card:hover,
+.reminder-subpage.dark-theme .install-step-card:hover,
+.reminder-subpage.dark-theme .feature-card:hover,
+.reminder-subpage.dark-theme .platform-card:hover,
+.reminder-subpage.dark-theme .companion-card:hover,
+.reminder-subpage.dark-theme .spec-card:hover {
+  border-color: var(--site-primary) !important;
+}
+
+/* Grids use crisp 6px bento gutters */
+.localization-subpage .lc-features-grid,
+.localization-subpage .lc-steps-grid,
+.localization-subpage .lc-reference-grid,
+.reminder-subpage .platform-hub-grid,
+.reminder-subpage .install-steps-grid,
+.reminder-subpage .features-grid,
+.reminder-subpage .specs-grid,
+.reminder-subpage .companion-switcher-grid {
+  gap: 8px !important;
+}
+
+/* Playground / Terminal / Code Blocks */
+.localization-subpage .lc-playground-card {
+  border-radius: 2px !important;
+  border: 1px solid var(--site-border-strong) !important;
+  background: #0a0a0b !important;
+  box-shadow: none !important;
+}
+
+.localization-subpage .lc-playground-header {
+  background: #121215 !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
+}
+
+.localization-subpage .lc-editor-tab.active {
+  background: #0a0a0b !important;
+  border-top: 2px solid var(--site-primary) !important;
+  color: var(--site-primary) !important;
+}
+
+.localization-subpage .lc-config-pre,
+.localization-subpage .lc-copy-snippet {
+  border-radius: 2px !important;
+  border: 1px solid var(--site-border) !important;
+  background: var(--site-surface-alt) !important;
+  color: var(--site-ink) !important;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.localization-subpage .lc-config-pre code {
+  color: var(--site-ink) !important;
+}
+
+.bento-tile__foot {
+  flex-wrap: wrap;
+  word-break: break-word;
+}
+
+/* Badges, Chips, Shortcuts & Buttons */
+.localization-subpage .lc-brand-logo {
+  border-radius: 2px !important;
+  border: 1px solid var(--site-border-strong) !important;
+  box-shadow: none !important;
+}
+
+.localization-subpage .lc-tag,
+.localization-subpage .lc-tech-tag,
+.localization-subpage .lc-feature-chip,
+.localization-subpage .lc-shortcut-badge,
+.localization-subpage .lc-ai-pill-tag,
+.reminder-subpage .release-platform-tag,
+.reminder-subpage .release-license-tag,
+.reminder-subpage .reminder-tech-tag,
+.reminder-subpage .os-tab-btn,
+.reminder-subpage .reminder-clone-pill-btn {
+  border-radius: 2px !important;
+  background: var(--site-surface-alt) !important;
+  border: 1px solid var(--site-border) !important;
+  color: var(--site-ink-secondary) !important;
+  font-family: var(--font-mono, 'JetBrains Mono', monospace);
+}
+
+.reminder-subpage .os-tab-btn.active {
+  background: var(--site-primary) !important;
+  border-color: var(--site-primary) !important;
+  color: #0a0a0b !important;
+}
+
+.localization-subpage .lc-badge-pill,
+.reminder-subpage .release-badge-pill {
+  border-radius: 2px !important;
+  font-family: var(--font-mono, 'JetBrains Mono', monospace);
+}
+
+.localization-subpage .lc-primary-btn,
+.localization-subpage .lc-secondary-btn,
+.localization-subpage .lc-clone-pill-btn,
+.reminder-subpage .reminder-primary-btn,
+.reminder-subpage .reminder-secondary-btn,
+.reminder-subpage .logic-cv-pill-btn,
+.localization-subpage .logic-cv-pill-btn {
+  border-radius: 2px !important;
+}
+
+.localization-subpage .lc-feature-icon-wrap,
+.reminder-subpage .feature-card-icon-wrap {
+  border-radius: 2px !important;
+  background: var(--site-surface-alt) !important;
+  border: 1px solid var(--site-border) !important;
+}
+
+.reminder-subpage .companion-card.active,
+.reminder-subpage .platform-card.recommended {
+  border-color: var(--site-secondary) !important;
+}
+
+.reminder-subpage.dark-theme .companion-card.active,
+.reminder-subpage.dark-theme .platform-card.recommended {
+  border-color: var(--site-primary) !important;
+}
+
+.bento-tile--span-3 {
+  grid-column: span 3;
+}
+
+.bento-tile--span-4 {
+  grid-column: 1 / -1;
+}
+
+.bento-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.bento-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.55rem 0.9rem;
+  border-radius: 2px;
+  border: 1px solid var(--site-border-strong);
+  background: var(--site-surface-alt);
+  color: var(--site-ink);
+  font-family: var(--font-mono, 'JetBrains Mono', monospace);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+}
+
+.bento-btn:hover {
+  border-color: var(--site-secondary);
+  color: var(--site-secondary);
+}
+
+.dark-theme .bento-btn:hover {
+  border-color: var(--site-primary);
+  color: var(--site-primary);
+}
+
+.bento-btn--primary {
+  background: var(--site-primary);
+  border-color: var(--site-primary);
+  color: #0a0a0b;
+}
+
+.bento-btn--primary:hover {
+  background: var(--site-primary-light);
+  border-color: var(--site-primary-light);
+  color: #0a0a0b;
+}
+
+.bento-btn--cobalt {
+  background: var(--site-secondary);
+  border-color: var(--site-secondary);
+  color: #ffffff;
+}
+
+.bento-btn--cobalt:hover {
+  background: #1530c7;
+  border-color: #1530c7;
+  color: #ffffff;
+}
+
+.bento-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.bento-tab {
+  padding: 0.34rem 0.65rem;
+  border-radius: 2px;
+  border: 1px solid var(--site-border);
+  background: var(--site-surface-alt);
+  color: var(--site-ink-muted);
+  font-family: var(--font-mono, 'JetBrains Mono', monospace);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.bento-tab.is-active {
+  background: var(--site-primary);
+  border-color: var(--site-primary);
+  color: #0a0a0b;
+}
+
+.bento-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  margin-top: 0.85rem;
+}
+
+.bento-list-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.55rem 0.65rem;
+  border: 1px solid var(--site-border);
+  background: var(--site-surface-alt);
+  border-radius: 2px;
+  font-size: 0.78rem;
+}
+
+.bento-list-row code {
+  font-family: var(--font-mono, 'JetBrains Mono', monospace);
+  font-size: 0.72rem;
+  color: var(--site-secondary);
+}
+
+.dark-theme .bento-list-row code {
+  color: var(--site-primary);
+}
+
+.bento-img-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 1px solid var(--site-border);
+  border-radius: 2px;
+  overflow: hidden;
+  background: #0a0a0b;
+  cursor: zoom-in;
+  margin-top: 0.75rem;
+}
+
+.bento-img-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+@media (max-width: 900px) {
+  .bento-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .bento-tile--span-3 {
+    grid-column: span 2;
+  }
+}
+
+@media (max-width: 560px) {
+  .bento-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .bento-tile--span-2,
+  .bento-tile--span-3,
+  .bento-tile--span-4,
+  .bento-tile--tall {
+    grid-column: span 1;
+    grid-row: span 1;
+    min-height: 148px;
+  }
+}

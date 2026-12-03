@@ -241,7 +241,7 @@ export default function InsideGalleryModal({
   const targetPosRef = useRef(0);
   const visualPosRef = useRef(0);
   const snapTimerRef = useRef<number | undefined>(undefined);
-  const touchStartYRef = useRef<number | null>(null);
+  const touchStartRef = useRef<{ x: number; y: number } | null>(null);
 
   const currentCatIdx = Math.max(
     0,
@@ -269,6 +269,22 @@ export default function InsideGalleryModal({
     setVisualPos(0);
     setLightboxIndex(null);
   }, [activeBoard, isOpen]);
+
+  // Support browser/Android hardware back button to close gallery modal cleanly
+  useEffect(() => {
+    if (!isOpen) return;
+    window.history.pushState({ ...(window.history.state || {}), modal: 'inside-gallery' }, '');
+    const handlePop = () => {
+      onClose();
+    };
+    window.addEventListener('popstate', handlePop);
+    return () => {
+      window.removeEventListener('popstate', handlePop);
+      if (window.history.state?.modal === 'inside-gallery') {
+        window.history.back();
+      }
+    };
+  }, [isOpen, onClose]);
 
   // Continuous 60fps spring-lerp loop for buttery-smooth fan scrolling
   useEffect(() => {
@@ -409,15 +425,23 @@ export default function InsideGalleryModal({
   };
 
   const handleTouchStart = (e: React.TouchEvent<HTMLDivElement>) => {
-    touchStartYRef.current = e.touches[0]?.clientY ?? null;
+    const touch = e.touches[0];
+    if (!touch) return;
+    touchStartRef.current = { x: touch.clientX, y: touch.clientY };
   };
 
   const handleTouchEnd = (e: React.TouchEvent<HTMLDivElement>) => {
-    if (touchStartYRef.current === null) return;
-    const endY = e.changedTouches[0]?.clientY ?? touchStartYRef.current;
-    const deltaY = touchStartYRef.current - endY;
-    touchStartYRef.current = null;
-    if (Math.abs(deltaY) > 36) {
+    if (!touchStartRef.current) return;
+    const touch = e.changedTouches[0];
+    const endX = touch?.clientX ?? touchStartRef.current.x;
+    const endY = touch?.clientY ?? touchStartRef.current.y;
+    const deltaX = touchStartRef.current.x - endX;
+    const deltaY = touchStartRef.current.y - endY;
+    touchStartRef.current = null;
+
+    if (Math.abs(deltaX) >= Math.abs(deltaY) && Math.abs(deltaX) > 32) {
+      stepImage(deltaX > 0 ? 1 : -1);
+    } else if (Math.abs(deltaY) > 36) {
       stepImage(deltaY > 0 ? 1 : -1);
     }
   };

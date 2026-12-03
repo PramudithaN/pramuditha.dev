@@ -19,6 +19,7 @@ interface LogicViewProps {
       | { clientX?: number; clientY?: number }
   ) => void;
   onNavigate: (page: PageType) => void;
+  onBack?: () => void;
   portfolioContent: PortfolioContent;
   subpageRef: RefObject<HTMLDivElement | null>;
 }
@@ -88,6 +89,7 @@ export default function LogicView({
   theme,
   onToggleTheme,
   onNavigate,
+  onBack,
   portfolioContent,
   subpageRef,
 }: LogicViewProps) {
@@ -110,7 +112,7 @@ export default function LogicView({
           theme={theme}
           onToggleTheme={onToggleTheme}
           onNavigateHome={() => onNavigate('home')}
-          onBack={() => onNavigate('home')}
+          onBack={onBack ?? (() => onNavigate('home'))}
           currentPage="logic"
           onNavigate={onNavigate}
         />

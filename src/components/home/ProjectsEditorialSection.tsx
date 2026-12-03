@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { ArrowRight, ArrowUpRight } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Star } from 'lucide-react';
 import { useGitHubRepos } from '../../hooks/useGitHubRepos';
 import type { GitHubRepo, PageType, ThemeMode } from '../../types';
 import AllProjectsModal, { type AllProjectsRepoEntry } from './AllProjectsModal';
@@ -9,6 +9,8 @@ export interface ProjectsEditorialSectionProps {
   theme: ThemeMode;
   onNavigate?: (page: PageType) => void;
 }
+
+const PINNED_FEATURED_ORDER = ['git-tulkun', 'bytesift', 'teqniqks'];
 
 function getAllUniqueRepos(
   featured: GitHubRepo[],
@@ -30,9 +32,18 @@ function getAllUniqueRepos(
     }
   }
 
-  return unique.sort(
-    (a, b) => new Date(b.updated_at).getTime() - new Date(a.updated_at).getTime()
-  );
+  return unique.sort((a, b) => {
+    const aPin = PINNED_FEATURED_ORDER.findIndex(
+      (n) => n.toLowerCase() === a.name.toLowerCase()
+    );
+    const bPin = PINNED_FEATURED_ORDER.findIndex(
+      (n) => n.toLowerCase() === b.name.toLowerCase()
+    );
+    if (aPin !== -1 && bPin !== -1) return aPin - bPin;
+    if (aPin !== -1) return -1;
+    if (bPin !== -1) return 1;
+    return new Date(b.updated_at).getTime() - new Date(a.updated_at).getTime();
+  });
 }
 
 export default function ProjectsEditorialSection({
@@ -47,27 +58,18 @@ export default function ProjectsEditorialSection({
     [featuredRepos, contributedRepos, otherRepos]
   );
 
-  const topRepos = useMemo(() => {
-    const pinnedOrder = ['git-tulkun', 'bytesift', 'teqniqks'];
-    const pinned: AllProjectsRepoEntry[] = [];
-    for (const target of pinnedOrder) {
-      const match = allRepos.find(
-        (repo) => repo.name.toLowerCase() === target.toLowerCase()
-      );
-      if (match) pinned.push(match);
-    }
-    for (const repo of allRepos) {
-      if (pinned.length >= 3) break;
-      if (!pinned.some((p) => p.name === repo.name)) {
-        pinned.push(repo);
-      }
-    }
-    return pinned;
-  }, [allRepos]);
+  const topRepos = useMemo(() => allRepos.slice(0, 3), [allRepos]);
 
   const openAt = (idx: number) => {
     setSelectedIndex(idx);
     setIsAllProjectsOpen(true);
+  };
+
+  const openRepoByName = (name: string) => {
+    const idx = allRepos.findIndex(
+      (r) => r.name.toLowerCase() === name.toLowerCase()
+    );
+    openAt(idx >= 0 ? idx : 0);
   };
 
   return (
@@ -127,19 +129,29 @@ export default function ProjectsEditorialSection({
                 role="button"
                 tabIndex={0}
                 className="proj-card-folder__front"
-                onClick={() => openAt(idx)}
+                onClick={() => openRepoByName(repo.name)}
                 onKeyDown={(e) => {
                   if (e.key === 'Enter' || e.key === ' ') {
                     e.preventDefault();
-                    openAt(idx);
+                    openRepoByName(repo.name);
                   }
                 }}
                 aria-label={`Inspect project ${repo.name}`}
               >
                 <div className="proj-card-folder__top">
-                  <span className="proj-card-folder__lang">
-                    {repo.language || 'TypeScript'}
-                  </span>
+                  <div className="proj-card-folder__badges">
+                    <span
+                      className={`proj-card-folder__origin ${
+                        repo.isContribution ? 'is-contrib' : 'is-owner'
+                      }`}
+                    >
+                      {repo.isContribution ? 'Contribution' : 'My Project'}
+                    </span>
+                    <span className="proj-card-folder__stars" title={`${repo.stargazers_count} stars`}>
+                      <Star size={11} />
+                      <span>{repo.stargazers_count}</span>
+                    </span>
+                  </div>
                   <a
                     href={repo.html_url}
                     target="_blank"
@@ -158,6 +170,20 @@ export default function ProjectsEditorialSection({
                   {repo.description ||
                     'Production engineering project and modular system architecture.'}
                 </p>
+
+                <div className="proj-card-folder__langs">
+                  <span className="proj-card-folder__lang">
+                    {repo.language || 'TypeScript'}
+                  </span>
+                  {(repo.topics ?? [])
+                    .filter((t) => t.toLowerCase() !== (repo.language || '').toLowerCase())
+                    .slice(0, 2)
+                    .map((topic) => (
+                      <span key={topic} className="proj-card-folder__topic">
+                        {topic}
+                      </span>
+                    ))}
+                </div>
               </div>
             </div>
           ))}

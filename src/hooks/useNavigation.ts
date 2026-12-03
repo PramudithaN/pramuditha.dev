@@ -57,6 +57,7 @@ export function useNavigation() {
   const section2Ref = useRef<HTMLDivElement>(null);
   const subpageRef = useRef<HTMLDivElement>(null);
   const transitionTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const historyStackRef = useRef<PageType[]>([page]);
 
   const navigateTo = useCallback(
     (newPage: PageType, options?: { skipPush?: boolean }) => {
@@ -83,8 +84,13 @@ export function useNavigation() {
       // Step 2: Midpoint swap (at 450ms, rectangles fully cover screen)
       transitionTimeoutRef.current = setTimeout(() => {
         setPage((currentPage) => {
-          if (newPage === 'about' && (currentPage === 'logic' || currentPage === 'aesthetics')) {
-            setPrevPage(currentPage);
+          setPrevPage(currentPage);
+          if (options?.skipPush) {
+            if (historyStackRef.current.length > 1) {
+              historyStackRef.current.pop();
+            }
+          } else {
+            historyStackRef.current.push(newPage);
           }
           return newPage;
         });
@@ -166,12 +172,21 @@ export function useNavigation() {
     }
   }, [page]);
 
+  const goBack = useCallback(() => {
+    if (historyStackRef.current.length > 1) {
+      window.history.back();
+    } else if (page !== 'home') {
+      navigateTo('home');
+    }
+  }, [navigateTo, page]);
+
   return {
     page,
     prevPage,
     isTransitioning,
     transitionPhase,
     navigateTo,
+    goBack,
     section2Ref,
     subpageRef,
   };

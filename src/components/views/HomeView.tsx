@@ -1,7 +1,7 @@
 import { useEffect, type RefObject } from 'react';
 import { motion } from 'motion/react';
 import Lenis from 'lenis';
-import type { PageType, ThemeMode } from '../../types';
+import type { PageType, PortfolioContent, ThemeMode } from '../../types';
 import HeroSection from '../home/HeroSection';
 import HeroCubeTransition from '../home/HeroCubeTransition';
 import HomeSectionNav from '../home/HomeSectionNav';
@@ -21,6 +21,7 @@ interface HomeViewProps {
   onToggleTheme?: (event?: React.MouseEvent<HTMLElement> | MouseEvent | { clientX?: number; clientY?: number }) => void;
   onNavigate: (page: PageType) => void;
   section2Ref?: RefObject<HTMLElement | null>;
+  portfolioContent?: PortfolioContent;
   onOpenSearch?: () => void;
   onNotFoundSearch?: (query: string) => void;
 }
@@ -28,6 +29,7 @@ interface HomeViewProps {
 export default function HomeView({
   theme,
   onNavigate,
+  portfolioContent,
   onNotFoundSearch,
 }: HomeViewProps) {
   useEffect(() => {
@@ -147,15 +149,25 @@ export default function HomeView({
               onNotFoundSearch={onNotFoundSearch}
             />
           }
-          bottomFace={<DeveloperTimelineSection theme={theme} />}
+          bottomFace={
+            <DeveloperTimelineSection
+              theme={theme}
+              experiences={portfolioContent?.logicExperience}
+            />
+          }
         />
         <ProjectsEditorialSection theme={theme} onNavigate={onNavigate} />
         <StorySection theme={theme} onNavigate={onNavigate} />
-        <GraphicTimelineSection />
+        <GraphicTimelineSection
+          experiences={portfolioContent?.aestheticsExperience}
+        />
         <AestheticsCollageSection />
         <FilmstripSection onNavigate={onNavigate} />
         <SpotlightSection />
-        <TestimonialsEditorialSection theme={theme} />
+        <TestimonialsEditorialSection
+          theme={theme}
+          testimonials={portfolioContent?.logicTestimonials}
+        />
         <BrandStatementSection />
         <SignatureFooterSection theme={theme} onNavigate={onNavigate} />
       </motion.main>

@@ -3,6 +3,7 @@
    ========================================================================== */
 
 .cluster-testimonials {
+  --orbit-radius: 112px;
   position: relative;
   width: 100%;
   padding: 1.5rem 0 2.5rem;
@@ -264,8 +265,8 @@
 }
 
 .cluster-sub-bubble__circle {
-  width: 42px;
-  height: 42px;
+  width: 38px;
+  height: 38px;
   aspect-ratio: 1 / 1;
   border-radius: 50%;
   overflow: hidden;
@@ -282,10 +283,19 @@
 }
 
 .cluster-sub-bubble__name {
-  font-size: 0.6rem;
+  font-size: 0.58rem;
   font-weight: 700;
+  line-height: 1.05;
   color: #52525b;
   white-space: nowrap;
+  padding: 0.08rem 0.28rem;
+  border-radius: 999px;
+  background: rgba(244, 244, 242, 0.88);
+}
+
+.testimonials-speak--dark .cluster-sub-bubble__name {
+  color: #d4d4d8;
+  background: rgba(10, 10, 11, 0.85);
 }
 
 /* Highlighted Editorial Content Card Beside the Main Bubble */
@@ -376,7 +386,7 @@
 
 @media (max-width: 768px) {
   .cluster-testimonials {
-    --orbit-radius: 88px;
+    --orbit-radius: 96px;
     padding: 0.5rem 0 1rem;
   }
 
@@ -400,8 +410,8 @@
   }
 
   .cluster-orbit-hub {
-    width: 170px;
-    height: 170px;
+    width: 204px;
+    height: 196px;
   }
 
   .cluster-main-bubble__circle {
@@ -410,8 +420,12 @@
   }
 
   .cluster-sub-bubble__circle {
-    width: 42px;
-    height: 42px;
+    width: 34px;
+    height: 34px;
+  }
+
+  .cluster-sub-bubble__name {
+    font-size: 0.54rem;
   }
 
   .cluster-focused__card {

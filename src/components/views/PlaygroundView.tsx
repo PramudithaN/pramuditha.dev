@@ -21,6 +21,7 @@ interface PlaygroundViewProps {
       | { clientX?: number; clientY?: number }
   ) => void;
   onNavigate: (page: PageType) => void;
+  onBack?: () => void;
   searchQuery?: string;
   subpageRef?: RefObject<HTMLDivElement | null>;
 }
@@ -54,6 +55,7 @@ export default function PlaygroundView({
   theme,
   onToggleTheme,
   onNavigate,
+  onBack,
   searchQuery,
   subpageRef,
 }: PlaygroundViewProps) {
@@ -289,7 +291,8 @@ export default function PlaygroundView({
           className="playground-back-btn"
           onClick={() => {
             soundEngine.playClickSound();
-            onNavigate('home');
+            if (onBack) onBack();
+            else onNavigate('home');
           }}
         >
           <ArrowLeft size={16} />

@@ -45,20 +45,57 @@ function highlightPlainSegment(
   );
 }
 
+const PRAISE_SIGNAL_REGEX =
+  /\b(excellent|exceptional|reliable|recommend|impressed|creative|precision|dedicated|talented|passionate|outstanding|professional|amazing|best|great|pleasure|asset|attention to detail|expectations|team player|well[- ]rounded|skilled|thoughtful|fast|clean|remarkable|standout|collaborative)\b/i;
+
+function pickAutoHighlightPhrase(text: string): string | null {
+  const sentences = text
+    .split(/(?<=[.!?])\s+/)
+    .map((s) => s.trim().replace(/^["“]|["”]$/g, ''))
+    .filter((s) => s.length >= 16);
+
+  const candidate =
+    sentences.find((s) => PRAISE_SIGNAL_REGEX.test(s)) || sentences[0];
+  if (!candidate) return null;
+
+  // If sentence has multiple clauses, highlight the strongest concise clause
+  const clauses = candidate
+    .split(/[,;—–]\s+/)
+    .map((c) => c.trim())
+    .filter((c) => c.length >= 14);
+  const bestClause =
+    clauses.find((c) => PRAISE_SIGNAL_REGEX.test(c) && c.length <= 95) ||
+    clauses.find((c) => c.length >= 18 && c.length <= 95);
+
+  if (bestClause) return bestClause;
+  if (candidate.length <= 95) return candidate;
+  return null;
+}
+
 /**
- * Highlights both inline `==phrase==` markers and any configured
- * per-testimonial or built-in highlight phrases.
+ * Highlights inline `==phrase==` markers, per-testimonial `highlights[]`,
+ * built-in `HIGHLIGHT_PHRASES`, or an auto-detected praise clause fallback.
  */
 function renderHighlightedQuote(
   text: string,
   customHighlights?: string[]
 ): ReactNode[] {
-  const activePhrases = [
-    ...(customHighlights?.map((p) => p.trim()).filter(Boolean) ?? []),
-    ...HIGHLIGHT_PHRASES,
-  ];
+  const customList = customHighlights?.map((p) => p.trim()).filter(Boolean) ?? [];
+  const activePhrases = [...customList, ...HIGHLIGHT_PHRASES];
 
   // Support inline ==highlight== syntax directly inside testimonial text
+  const hasInline = /==.+?==/.test(text);
+  const hasKnownMatch =
+    activePhrases.length > 0 &&
+    new RegExp(`(${activePhrases.map(escapeRegExp).join('|')})`, 'i').test(text);
+
+  if (!hasInline && !hasKnownMatch) {
+    const autoPhrase = pickAutoHighlightPhrase(text);
+    if (autoPhrase) {
+      return highlightPlainSegment(text, [autoPhrase], 'auto');
+    }
+  }
+
   const inlineParts = text.split(/(==.+?==)/g);
   return inlineParts.flatMap((part, idx) => {
     if (part.startsWith('==') && part.endsWith('==') && part.length > 4) {
@@ -215,8 +252,8 @@ export default function TestimonialsMarquee({
                     {secondaryItems.map(({ item, idx }, subIdx) => {
                       const subKey = item.id || `${item.name}-${idx}`;
                       const count = secondaryItems.length;
-                      const startDeg = count <= 2 ? 168 : 184;
-                      const endDeg = count <= 2 ? 112 : 96;
+                      const startDeg = count <= 2 ? 166 : count <= 4 ? 190 : 202;
+                      const endDeg = count <= 2 ? 114 : count <= 4 ? 90 : 76;
                       const deg =
                         count === 1
                           ? 142

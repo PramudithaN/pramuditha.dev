@@ -5,11 +5,13 @@ import SubpageHeader from '../common/SubpageHeader';
 import SubpageQuickNav from '../common/SubpageQuickNav';
 import ScrollToTopButton from '../common/ScrollToTopButton';
 import { useScrollTop } from '../../hooks/useScrollTop';
+import '../../styles/editorial-bento.css';
 
 interface LocalizationReleaseViewProps {
   theme: ThemeMode;
   onToggleTheme: (event?: React.MouseEvent<HTMLElement> | MouseEvent | { clientX?: number; clientY?: number }) => void;
   onNavigate: (page: PageType) => void;
+  onBack?: () => void;
   subpageRef: RefObject<HTMLDivElement | null>;
 }
 
@@ -610,6 +612,7 @@ export default function LocalizationReleaseView({
   theme,
   onToggleTheme,
   onNavigate,
+  onBack,
   subpageRef
 }: LocalizationReleaseViewProps) {
   const { showScrollTop, scrollToTop } = useScrollTop('localization', subpageRef);
@@ -721,21 +724,15 @@ export default function LocalizationReleaseView({
         className={`subpage-container localization-subpage ${theme}-theme`}
       >
         <div className="subpage-scroll-content">
-          {/* Subpage Background Watermark */}
-          <div className="subpage-bg-watermark right-watermark">
-            <span>PRAMUDITH NADUN | LOCALIZATION CHECK</span>
-          </div>
-
           {/* Top Header */}
           <SubpageHeader
             theme={theme}
             onToggleTheme={onToggleTheme}
             onNavigateHome={() => onNavigate('home')}
-            onBack={() => onNavigate('home')}
+            onBack={onBack ?? (() => onNavigate('home'))}
             currentPage="localization"
             onNavigate={onNavigate}
             hideNav={true}
-            hideBack={true}
             centerText="VS Code Extension | Localization Check"
           />
 
@@ -746,525 +743,329 @@ export default function LocalizationReleaseView({
           </p>
 
           <div className="localization-content-wrapper">
-            {/* Main Hero Card */}
-            <div className="localization-hero-card">
-              <div className="localization-hero-brand-row">
-                <img
-                  src="/images/localization-check-icon.avif"
-                  alt="Localization Check Logo"
-                  className="lc-brand-logo"
-                  width="72"
-                  height="72"
-                />
-                <div className="localization-hero-topbar">
-                  <div className="lc-badge-pill">
-                    <span className="lc-pulse-dot" />
-                    <span>{versionTag} Release</span>
+            {/* Pure Swiss-Editorial Bento Dashboard */}
+            <section className="bento-shell" aria-label="Localization Check Bento Showcase">
+              <div className="bento-topbar">
+                <div className="bento-topbar__brand">
+                  <span className="bento-topbar__grid-icon" aria-hidden="true">
+                    <span /><span /><span />
+                    <span /><span /><span />
+                    <span /><span /><span />
+                  </span>
+                  <span>LOCALIZATION.CHECK</span>
+                </div>
+                <div className="bento-topbar__metrics">
+                  <div className="bento-topbar__item">
+                    <span className="bento-topbar__k">ENGINE</span>
+                    <span className="bento-topbar__v">AST + COPILOT</span>
                   </div>
-                  <span className="lc-tag">
-                    <Icon icon="logos:visual-studio-code" width="14" height="14" />
-                    <span>VS Code ^1.84+</span>
-                  </span>
-                  <span className="lc-tag">
-                    <Icon icon="logos:github-copilot" width="14" height="14" />
-                    <span>Copilot AI Powered</span>
-                  </span>
-                  <span className="lc-tag">
-                    <Icon icon="mdi:license" width="14" height="14" />
-                    <span>MIT License</span>
-                  </span>
-                  <span className="lc-tag">
-                    <Icon icon="mdi:tag-outline" width="14" height="14" />
-                    <span>Linters &amp; I18n</span>
-                  </span>
-                  {starCount !== null && (
-                    <span className="lc-tag">
-                      <Icon icon="mdi:star" width="14" height="14" color="var(--site-primary)" />
-                      <span>{starCount} stars</span>
-                    </span>
-                  )}
+                  <div className="bento-topbar__item">
+                    <span className="bento-topbar__k">RELEASE</span>
+                    <span className="bento-topbar__v bento-topbar__v--lime">{versionTag}</span>
+                  </div>
+                  <div className="bento-topbar__item">
+                    <span className="bento-topbar__k">STARS</span>
+                    <span className="bento-topbar__v">{starCount ?? '—'}</span>
+                  </div>
+                  <div className="bento-topbar__item">
+                    <span className="bento-topbar__k">LICENSE</span>
+                    <span className="bento-topbar__v">MIT OPEN</span>
+                  </div>
+                </div>
+                <div className="bento-topbar__status">
+                  <span className="bento-topbar__dot" />
+                  <span>ACTIVE</span>
                 </div>
               </div>
 
-              <h2 className="localization-card-headline">
-                Catch &amp; Translate Hardcoded Text Before It Reaches Users
-              </h2>
-
-              <p className="localization-card-desc">
-                An intuitive <strong>VS Code extension</strong> that keeps your apps ready for global audiences.
-                It continuously watches your code as you type, highlighting plain English or untranslated words in buttons,
-                titles, forms, and popups. With built-in <strong>GitHub Copilot AI</strong>, you can turn raw text into
-                clean, multi-language translations and update your language dictionary with a single shortcut.
-              </p>
-
-              {/* Action Buttons */}
-              <div className="localization-hero-actions">
-                <a
-                  href={REPO_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="lc-primary-btn"
-                  title="View on GitHub"
-                >
-                  <Icon icon="mdi:github" width="18" height="18" />
-                  <span>GitHub Repository</span>
-                  <span>↗</span>
-                </a>
-
-                <a
-                  href={releaseUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="lc-secondary-btn"
-                  title="Download VSIX / GitHub Releases"
-                >
-                  <Icon icon="mdi:package-variant-closed" width="17" height="17" />
-                  <span>Releases &amp; VSIX</span>
-                </a>
-
-                <button
-                  type="button"
-                  className="lc-clone-pill-btn"
-                  onClick={handleCopyInstall}
-                  title="Copy VS Code install command"
-                >
-                  <Icon icon={copiedInstallCmd ? 'mdi:check' : 'mdi:content-copy'} width="14" height="14" />
-                  <span>{copiedInstallCmd ? 'Copied command!' : 'code --install-extension'}</span>
-                </button>
-
-                <button
-                  type="button"
-                  className="lc-clone-pill-btn"
-                  onClick={handleCopyClone}
-                  title="Copy git clone command"
-                >
-                  <Icon icon={copiedClone ? 'mdi:check' : 'mdi:git'} width="14" height="14" />
-                  <span>{copiedClone ? 'Copied git clone!' : 'git clone localization-check'}</span>
-                </button>
-              </div>
-
-              {/* Tech Stack Tags */}
-              <div className="lc-tech-stack-row">
-                <span className="lc-tech-tag">
-                  <Icon icon="logos:visual-studio-code" width="14" /> VS Code Extension API
-                </span>
-                <span className="lc-tech-tag">
-                  <Icon icon="logos:github-copilot" width="14" /> GitHub Copilot Quick Fix
-                </span>
-                <span className="lc-tech-tag">
-                  <Icon icon="logos:typescript-icon" width="14" /> TypeScript &amp; JavaScript
-                </span>
-                <span className="lc-tech-tag">
-                  <Icon icon="logos:react" width="14" /> react-i18next Hook Injector
-                </span>
-                <span className="lc-tech-tag">
-                  <Icon icon="mdi:code-json" width="14" /> en.json Dictionary Sync
-                </span>
-                <span className="lc-tech-tag">
-                  <Icon icon="logos:git-icon" width="14" /> Git Staged Diff Filtering
-                </span>
-              </div>
-            </div>
-
-            {/* Interactive Live Playground / AST Inspector */}
-            <div className="section-divider" />
-            <div className="showcase-section-header">
-              <div className="showcase-badge-pill">
-                <Icon icon="mdi:code-braces" width="14" height="14" />
-                <span>Interactive Live Demo</span>
-              </div>
-              <h2 className="section-title">See How It Works</h2>
-              <p className="skills-subtitle">
-                Watch how the extension highlights untranslated text and automatically turns it into clean multi-language code:
-              </p>
-            </div>
-
-            <div className="lc-playground-card">
-              {/* Window Titlebar & File Tabs */}
-              <div className="lc-playground-header">
-                <div className="lc-window-dots">
-                  <span className="lc-window-dot dot-red" />
-                  <span className="lc-window-dot dot-yellow" />
-                  <span className="lc-window-dot dot-green" />
-                </div>
-
-                <div className="lc-editor-tabs">
-                  {PLAYGROUND_SAMPLES.map((sample) => (
-                    <button
-                      key={sample.id}
-                      type="button"
-                      className={`lc-editor-tab ${sample.id === activeSampleId ? 'active' : ''}`}
-                      onClick={() => setActiveSampleId(sample.id)}
-                    >
-                      <Icon icon={sample.id === 'copilot-autofix' ? 'logos:github-copilot' : 'logos:typescript-icon'} width={13} />
-                      <span>{sample.filename}</span>
-                      <span className={`lc-tab-badge ${sample.id === 'copilot-autofix' ? 'copilot-badge' : ''}`}>
-                        {sample.tabLabel}
-                      </span>
-                    </button>
-                  ))}
-                </div>
-
-                <span className="lc-sample-badge-text">
-                  {activeSample.badge}
-                </span>
-              </div>
-
-              {/* Code Viewer */}
-              <div className="lc-editor-body">
-                {activeSample.codeLines.map((line) => (
-                  <div key={line.num} className="lc-code-line">
-                    <span className="lc-line-num">{line.num}</span>
-                    <div className="lc-code-content">
-                      {line.tokens.map((tok, i) => {
-                        if (tok.isError) {
-                          return (
-                            <span
-                              key={i}
-                              className="lc-flagged-error"
-                              data-tooltip={tok.tooltip}
-                            >
-                              {tok.text}
-                            </span>
-                          );
-                        }
-                        if (tok.isSuccess) {
-                          return (
-                            <span
-                              key={i}
-                              className="lc-flagged-success"
-                              data-tooltip={tok.tooltip}
-                            >
-                              {tok.text}
-                            </span>
-                          );
-                        }
-                        return (
-                          <span key={i} className={tok.className || ''}>
-                            {tok.text}
-                          </span>
-                        );
-                      })}
+              <div className="bento-grid">
+                <div className="bento-tile bento-tile--span-2 bento-tile--tall">
+                  <div>
+                    <div className="bento-tile__head">
+                      <span className="bento-tile__label">VS CODE EXTENSION · {versionTag}</span>
+                      <a href={REPO_URL} target="_blank" rel="noopener noreferrer" className="bento-tile__arrow-btn" aria-label="GitHub Repository">&#8599;</a>
+                    </div>
+                    <h2 className="bento-tile__editorial-title" style={{ marginTop: '1rem', fontSize: 'clamp(1.45rem, 2.5vw, 2rem)' }}>
+                      CATCH &amp; TRANSLATE HARDCODED TEXT BEFORE IT REACHES USERS.
+                    </h2>
+                    <p className="bento-tile__copy" style={{ marginTop: '0.75rem', textTransform: 'none', fontSize: '0.82rem', color: 'var(--site-ink-secondary)' }}>
+                      Watches JSX, TSX, and HTML as you type—flagging untranslated UI copy and turning raw strings into clean i18n keys with GitHub Copilot AI.
+                    </p>
+                  </div>
+                  <div>
+                    <div className="bento-actions">
+                      <a href={REPO_URL} target="_blank" rel="noopener noreferrer" className="bento-btn bento-btn--primary">
+                        <Icon icon="mdi:github" width="15" />
+                        <span>GitHub Repo</span>
+                      </a>
+                      <a href={releaseUrl} target="_blank" rel="noopener noreferrer" className="bento-btn bento-btn--cobalt">
+                        <Icon icon="mdi:package-variant-closed" width="15" />
+                        <span>Releases &amp; VSIX</span>
+                      </a>
+                      <button type="button" className="bento-btn" onClick={handleCopyInstall}>
+                        <Icon icon={copiedInstallCmd ? 'mdi:check' : 'mdi:content-copy'} width="14" />
+                        <span>{copiedInstallCmd ? 'Copied!' : 'code --install'}</span>
+                      </button>
+                      <button type="button" className="bento-btn" onClick={handleCopyClone}>
+                        <Icon icon={copiedClone ? 'mdi:check' : 'mdi:git'} width="14" />
+                        <span>{copiedClone ? 'Copied!' : 'git clone'}</span>
+                      </button>
+                    </div>
+                    <div className="bento-tile__foot">
+                      <span>VSCODE ^1.84+</span>
+                      <span>REACT-I18NEXT · EN.JSON</span>
                     </div>
                   </div>
-                ))}
-              </div>
-
-              {/* Mock VS Code Problems Panel */}
-              <div className="lc-problems-panel">
-                <div className="lc-problems-bar">
-                  <span className="lc-problems-title">
-                    <Icon
-                      icon={activeSample.id === 'copilot-autofix' ? 'mdi:check-circle-outline' : 'mdi:alert-circle-outline'}
-                      width="14"
-                      height="14"
-                      color={activeSample.id === 'copilot-autofix' ? 'var(--site-primary)' : 'var(--site-secondary)'}
-                    />
-                    <span>
-                      {activeSample.id === 'copilot-autofix'
-                        ? `AI AUTO-LOCALIZATION APPLIED (${activeSample.problems.length})`
-                        : `PROBLEMS (${activeSample.problems.length})`}
-                    </span>
-                  </span>
-                  <span>{activeSample.filename}</span>
                 </div>
 
-                {activeSample.problems.map((p, idx) => (
-                  <div
-                    key={idx}
-                    className={`lc-problem-item ${p.isSuccess ? 'item-success' : ''}`}
-                  >
-                    <Icon
-                      icon={p.isSuccess ? 'mdi:check-circle' : 'mdi:close-circle'}
-                      width="13"
-                      height="13"
-                      color={p.isSuccess ? 'var(--site-primary)' : 'var(--site-secondary)'}
-                    />
-                    <span>{p.message}</span>
-                    <span className="lc-problem-loc">
-                      [{p.rule}] Ln {p.line}, Col {p.col}
-                    </span>
+                <div className="bento-tile bento-tile--cobalt">
+                  <div className="bento-tile__head">
+                    <span className="bento-tile__label">DETECTION PASS</span>
+                    <span>&#8942;</span>
                   </div>
-                ))}
-              </div>
-            </div>
+                  <div className="bento-tile__metric-row">
+                    <span className="bento-tile__value">0.4s</span>
+                    <span className="bento-tile__denom">/ FILE</span>
+                  </div>
+                </div>
 
-            {/* Feature Highlights Grid */}
-            <div className="section-divider" />
-            <div className="showcase-section-header">
-              <div className="showcase-badge-pill">
-                <Icon icon="mdi:creation-outline" width="14" height="14" />
-                <span>Key Features &amp; Benefits</span>
-              </div>
-              <h2 className="section-title">Built for Speed, Designed for Global Teams</h2>
-              <p className="skills-subtitle">
-                Everything you need to build multilingual applications without the manual hassle:
-              </p>
-            </div>
+                <div className="bento-tile bento-tile--cobalt bento-tile--tall">
+                  <svg className="bento-wireframe-svg" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+                    <circle cx="90" cy="30" r="52" stroke="white" strokeWidth="1" />
+                    <line x1="38" y1="30" x2="118" y2="30" stroke="white" strokeWidth="1" />
+                    <line x1="90" y1="0" x2="90" y2="82" stroke="white" strokeWidth="1" />
+                  </svg>
+                  <div className="bento-tile__head">
+                    <span className="bento-tile__label">CORE PRINCIPLE</span>
+                  </div>
+                  <div>
+                    <h3 className="bento-tile__editorial-title">ZERO HARDCODED STRINGS.</h3>
+                    <p className="bento-tile__copy">
+                      AUTOMATICALLY FLAGS UNTRANSLATED UI COPY IN STAGED CHANGES AND SYNCS CLEAN KEYS.
+                    </p>
+                    <div className="bento-dots" aria-hidden="true">
+                      <span className="is-on" /><span /><span /><span />
+                    </div>
+                  </div>
+                </div>
 
-            <div className="lc-features-grid">
-              {/* Feature 1: Copilot AI */}
-              <div className="lc-feature-card">
-                <div className="lc-feature-icon-wrap">
-                  <Icon icon="logos:github-copilot" width="24" height="24" />
+                <div className="bento-tile">
+                  <div className="bento-tile__head">
+                    <span className="bento-tile__label">SUPPORTED RULES</span>
+                    <span>&#8942;</span>
+                  </div>
+                  <div className="bento-tile__metric-row">
+                    <span className="bento-tile__value">12</span>
+                    <span className="bento-tile__denom">/ AST</span>
+                  </div>
+                  <div className="bento-tile__foot">
+                    <span>ZERO FALSE POSITIVES</span>
+                    <span>DIFF SCOPED</span>
+                  </div>
                 </div>
-                <h3 className="lc-feature-title">AI-Powered One-Click Fixes</h3>
-                <p className="lc-feature-desc">
-                  Convert plain text into localized phrases instantly with GitHub Copilot. Simply press a keyboard shortcut to generate the right translation keys and update your code.
-                </p>
-                <div className="lc-feature-chips">
-                  <span className="lc-feature-chip">One-Click AI Fix</span>
-                  <span className="lc-feature-chip">Batch Translate</span>
-                  <span className="lc-feature-chip">Alt + L</span>
-                </div>
-              </div>
 
-              {/* Feature 2: Translation Hook Injector */}
-              <div className="lc-feature-card">
-                <div className="lc-feature-icon-wrap">
-                  <Icon icon="mdi:hook" width="24" height="24" />
-                </div>
-                <h3 className="lc-feature-title">Automatic Translation Setup</h3>
-                <p className="lc-feature-desc">
-                  No manual boilerplate. When you translate text, the extension automatically hooks up your React translation tools and imports without messing up your existing code.
-                </p>
-                <div className="lc-feature-chips">
-                  <span className="lc-feature-chip">Zero Boilerplate</span>
-                  <span className="lc-feature-chip">React &amp; Next.js</span>
-                  <span className="lc-feature-chip">Clean Imports</span>
-                </div>
-              </div>
+                <div className="bento-tile bento-tile--span-3" style={{ gap: '0.75rem' }}>
+                  <div className="bento-tile__head" style={{ flexWrap: 'wrap', gap: '0.6rem' }}>
+                    <span className="bento-tile__label">LIVE AST INSPECTOR · {activeSample.filename}</span>
+                    <div className="bento-tabs">
+                      {PLAYGROUND_SAMPLES.map((sample) => (
+                        <button
+                          key={sample.id}
+                          type="button"
+                          className={`bento-tab ${activeSampleId === sample.id ? 'is-active' : ''}`}
+                          onClick={() => setActiveSampleId(sample.id)}
+                        >
+                          {sample.tabLabel}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
 
-              {/* Feature 3: Dictionary Sync & Deduplication */}
-              <div className="lc-feature-card">
-                <div className="lc-feature-icon-wrap">
-                  <Icon icon="mdi:sync" width="24" height="24" />
+                  <div className="lc-playground-card" style={{ margin: 0 }}>
+                    <div className="lc-editor-body">
+                      <div className="lc-code-content">
+                        {activeSample.codeLines.map((line) => (
+                          <div key={line.num} className="lc-code-line">
+                            <span className="lc-line-num">{line.num}</span>
+                            <span>
+                              {line.tokens.map((tok, tIdx) => (
+                                <span
+                                  key={tIdx}
+                                  className={`${tok.className || ''} ${tok.isError ? 'lc-squiggle-error' : ''} ${tok.isSuccess ? 'lc-squiggle-success' : ''}`}
+                                  title={tok.tooltip}
+                                >
+                                  {tok.text}
+                                </span>
+                              ))}
+                            </span>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                    <div className="lc-problems-panel">
+                      <div className="lc-problems-bar">
+                        <span className="lc-problems-title">
+                          <Icon
+                            icon={activeSample.id === 'copilot-autofix' ? 'mdi:check-circle-outline' : 'mdi:alert-circle-outline'}
+                            width="14"
+                            height="14"
+                            color={activeSample.id === 'copilot-autofix' ? 'var(--site-primary)' : 'var(--site-secondary)'}
+                          />
+                          <span>
+                            {activeSample.id === 'copilot-autofix'
+                              ? `AI AUTO-LOCALIZATION APPLIED (${activeSample.problems.length})`
+                              : `PROBLEMS (${activeSample.problems.length})`}
+                          </span>
+                        </span>
+                        <span>{activeSample.badge}</span>
+                      </div>
+                      {activeSample.problems.map((p, idx) => (
+                        <div key={idx} className={`lc-problem-item ${p.isSuccess ? 'item-success' : ''}`}>
+                          <Icon
+                            icon={p.isSuccess ? 'mdi:check-circle' : 'mdi:close-circle'}
+                            width="13"
+                            height="13"
+                            color={p.isSuccess ? 'var(--site-primary)' : 'var(--site-secondary)'}
+                          />
+                          <span>{p.message}</span>
+                          <span className="lc-problem-loc">[{p.rule}] Ln {p.line}, Col {p.col}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
                 </div>
-                <h3 className="lc-feature-title">Auto-Organized Language Dictionary</h3>
-                <p className="lc-feature-desc">
-                  Keeps your translation files neat and tidy. New words are saved straight to your language dictionary, while common actions like "Save" or "Cancel" are automatically reused.
-                </p>
-                <div className="lc-feature-chips">
-                  <span className="lc-feature-chip">Auto-Saved Dictionary</span>
-                  <span className="lc-feature-chip">Smart Deduplication</span>
-                  <span className="lc-feature-chip">en.json</span>
-                </div>
-              </div>
 
-              {/* Feature 4: JSX & Prop Heuristics */}
-              <div className="lc-feature-card">
-                <div className="lc-feature-icon-wrap">
-                  <Icon icon="mdi:xml" width="24" height="24" />
-                </div>
-                <h3 className="lc-feature-title">Smart UI &amp; Text Detection</h3>
-                <p className="lc-feature-desc">
-                  Finds visible text everywhere your users see it—including buttons, placeholders, page titles, alerts, and accessibility labels—while safely ignoring internal code IDs.
-                </p>
-                <div className="lc-feature-chips">
-                  <span className="lc-feature-chip">Button Text</span>
-                  <span className="lc-feature-chip">Form Labels</span>
-                  <span className="lc-feature-chip">Accessibility (ARIA)</span>
-                </div>
-              </div>
+                <div className="bento-tile" style={{ justifyContent: 'space-between' }}>
+                  <div>
+                    <div className="bento-tile__head">
+                      <span className="bento-tile__label">ACCURACY INDEX</span>
+                    </div>
+                    <div className="bento-ring-wrap">
+                      <svg className="bento-ring-svg" viewBox="0 0 100 100" aria-hidden="true">
+                        <circle cx="50" cy="50" r="40" fill="none" stroke="var(--site-border)" strokeWidth="7" />
+                        <circle cx="50" cy="50" r="40" fill="none" stroke="var(--site-secondary)" strokeWidth="7" strokeDasharray="251.2" strokeDashoffset="22" strokeLinecap="butt" />
+                      </svg>
+                      <div className="bento-ring-center">
+                        <span className="bento-ring-num">92%</span>
+                        <span className="bento-ring-sub">AST PRECISION</span>
+                      </div>
+                    </div>
+                  </div>
 
-              {/* Feature 5: Smart Notification Scanning */}
-              <div className="lc-feature-card">
-                <div className="lc-feature-icon-wrap">
-                  <Icon icon="mdi:message-alert-outline" width="24" height="24" />
+                  <div style={{ marginTop: '1.25rem', paddingTop: '0.85rem', borderTop: '1px solid var(--site-border)' }}>
+                    <div className="bento-tile__head">
+                      <span className="bento-tile__label">COVERAGE</span>
+                      <span className="bento-tile__denom">100%</span>
+                    </div>
+                    <div className="bento-bars" style={{ marginTop: '0.6rem', justifyContent: 'space-between' }} aria-hidden="true">
+                      <div className="bento-bar-col"><div className="bento-bar" style={{ height: '30px' }} /><span className="bento-bar-tag">JSX</span></div>
+                      <div className="bento-bar-col"><div className="bento-bar" style={{ height: '44px' }} /><span className="bento-bar-tag">TSX</span></div>
+                      <div className="bento-bar-col"><div className="bento-bar bento-bar--active" style={{ height: '66px' }} /><span className="bento-bar-tag">I18N</span></div>
+                      <div className="bento-bar-col"><div className="bento-bar" style={{ height: '48px' }} /><span className="bento-bar-tag">KEY</span></div>
+                      <div className="bento-bar-col"><div className="bento-bar" style={{ height: '38px' }} /><span className="bento-bar-tag">GIT</span></div>
+                    </div>
+                  </div>
                 </div>
-                <h3 className="lc-feature-title">Popup &amp; Notification Scanning</h3>
-                <p className="lc-feature-desc">
-                  Checks alerts, error banners, and toast popups. It intelligently flags user-facing messages while skipping technical status codes like "success" or "error".
-                </p>
-                <div className="lc-feature-chips">
-                  <span className="lc-feature-chip">Toast Popups</span>
-                  <span className="lc-feature-chip">Alert Banners</span>
-                  <span className="lc-feature-chip">Error Messages</span>
-                </div>
-              </div>
 
-              {/* Feature 6: Community Learning & False Positives */}
-              <div className="lc-feature-card">
-                <div className="lc-feature-icon-wrap">
-                  <Icon icon="mdi:lightbulb-on-outline" width="24" height="24" />
+                <div className="bento-tile">
+                  <div className="bento-tile__head">
+                    <span className="bento-tile__label">01 / COPILOT AI</span>
+                    <span>&#8942;</span>
+                  </div>
+                  <h3 className="bento-tile__editorial-title" style={{ marginTop: '0.75rem', fontSize: '1.05rem' }}>ONE-CLICK FIXES</h3>
+                  <p className="bento-tile__copy" style={{ textTransform: 'none', fontSize: '0.76rem' }}>
+                    Convert plain text into localized keys instantly with GitHub Copilot.
+                  </p>
+                  <div className="bento-tile__foot"><span>ALT + L</span><span>BATCH</span></div>
                 </div>
-                <h3 className="lc-feature-title">Custom Rules &amp; Team Learning</h3>
-                <p className="lc-feature-desc">
-                  Easily customize what gets flagged. Teach the extension new patterns unique to your project, or quickly tell it to ignore specific technical terms with a single shortcut.
-                </p>
-                <div className="lc-feature-chips">
-                  <span className="lc-feature-chip">Custom Project Rules</span>
-                  <span className="lc-feature-chip">One-Key Ignore</span>
-                  <span className="lc-feature-chip">Community Driven</span>
+
+                <div className="bento-tile">
+                  <div className="bento-tile__head">
+                    <span className="bento-tile__label">02 / HOOK INJECT</span>
+                    <span>&#8942;</span>
+                  </div>
+                  <h3 className="bento-tile__editorial-title" style={{ marginTop: '0.75rem', fontSize: '1.05rem' }}>AUTO SETUP</h3>
+                  <p className="bento-tile__copy" style={{ textTransform: 'none', fontSize: '0.76rem' }}>
+                    Automatically injects React translation hooks and clean imports.
+                  </p>
+                  <div className="bento-tile__foot"><span>REACT</span><span>NEXT.JS</span></div>
                 </div>
-              </div>
-            </div>
 
-            {/* Commands & Keyboard Shortcuts Reference Table */}
-            <div className="section-divider" />
-            <div className="showcase-section-header">
-              <div className="showcase-badge-pill">
-                <Icon icon="mdi:keyboard-outline" width="14" height="14" />
-                <span>Quick Actions</span>
-              </div>
-              <h2 className="section-title">Commands &amp; Keyboard Shortcuts</h2>
-              <p className="skills-subtitle">
-                Speed up your localization workflow with these ready-to-use, customizable shortcuts:
-              </p>
-            </div>
+                <div className="bento-tile">
+                  <div className="bento-tile__head">
+                    <span className="bento-tile__label">03 / DICTIONARY</span>
+                    <span>&#8942;</span>
+                  </div>
+                  <h3 className="bento-tile__editorial-title" style={{ marginTop: '0.75rem', fontSize: '1.05rem' }}>DEDUPLICATION</h3>
+                  <p className="bento-tile__copy" style={{ textTransform: 'none', fontSize: '0.76rem' }}>
+                    Saves new strings to en.json and reuses common labels cleanly.
+                  </p>
+                  <div className="bento-tile__foot"><span>EN.JSON</span><span>SYNC</span></div>
+                </div>
 
-            <div className="lc-commands-table-card">
-              <div className="lc-table-responsive">
-                <table className="lc-commands-table">
-                  <thead>
-                    <tr>
-                      <th>Action &amp; Command</th>
-                      <th>Windows &amp; Linux</th>
-                      <th>macOS</th>
-                      <th>Command ID</th>
-                    </tr>
-                  </thead>
-                  <tbody>
+                <div className="bento-tile">
+                  <div className="bento-tile__head">
+                    <span className="bento-tile__label">04 / HEURISTICS</span>
+                    <span>&#8942;</span>
+                  </div>
+                  <h3 className="bento-tile__editorial-title" style={{ marginTop: '0.75rem', fontSize: '1.05rem' }}>UI &amp; ARIA SCAN</h3>
+                  <p className="bento-tile__copy" style={{ textTransform: 'none', fontSize: '0.76rem' }}>
+                    Flags buttons, alerts, and accessibility labels while skipping IDs.
+                  </p>
+                  <div className="bento-tile__foot"><span>ARIA</span><span>TOASTS</span></div>
+                </div>
+
+                <div className="bento-tile bento-tile--span-2">
+                  <div className="bento-tile__head">
+                    <span className="bento-tile__label">COMMANDS &amp; SHORTCUTS</span>
+                    <span>&#8942;</span>
+                  </div>
+                  <div className="bento-list">
                     {EXTENSION_COMMANDS.map((cmd) => (
-                      <tr key={cmd.id} className={cmd.isAi ? 'row-ai-feature' : ''}>
-                        <td>
-                          <div className="lc-cmd-title-cell">
-                            {cmd.isAi && (
-                              <span className="lc-ai-pill-tag">
-                                <Icon icon="logos:github-copilot" width="12" /> AI
-                              </span>
-                            )}
-                            <strong>{cmd.name}</strong>
-                          </div>
-                          <div className="lc-cmd-table-desc">{cmd.desc}</div>
-                        </td>
-                        <td>
-                          <kbd className="lc-kbd">{cmd.shortcutWin}</kbd>
-                        </td>
-                        <td>
-                          <kbd className="lc-kbd">{cmd.shortcutMac}</kbd>
-                        </td>
-                        <td>
-                          <div className="lc-cmd-copy-wrap">
-                            <code>{cmd.id}</code>
-                            <button
-                              type="button"
-                              className="lc-mini-copy-btn"
-                              onClick={() => handleCopyCommand(cmd.id)}
-                              title={`Copy ${cmd.id}`}
-                            >
-                              <Icon
-                                icon={copiedCommand === cmd.id ? 'mdi:check' : 'mdi:content-copy'}
-                                width="12"
-                                height="12"
-                              />
-                            </button>
-                          </div>
-                        </td>
-                      </tr>
+                      <div key={cmd.id} className="bento-list-row">
+                        <div style={{ display: 'flex', flexDirection: 'column', gap: '2px' }}>
+                          <strong style={{ fontSize: '0.78rem' }}>{cmd.name}</strong>
+                          <span style={{ fontSize: '0.7rem', color: 'var(--site-ink-muted)' }}>{cmd.shortcutWin} · {cmd.shortcutMac}</span>
+                        </div>
+                        <button type="button" className="bento-btn" style={{ padding: '0.3rem 0.55rem', fontSize: '0.64rem' }} onClick={() => handleCopyCommand(cmd.id)}>
+                          <Icon icon={copiedCommand === cmd.id ? 'mdi:check' : 'mdi:content-copy'} width="12" />
+                          <span>{copiedCommand === cmd.id ? 'Copied' : 'Copy'}</span>
+                        </button>
+                      </div>
                     ))}
-                  </tbody>
-                </table>
-              </div>
-            </div>
-
-            {/* Configuration Reference */}
-            <div className="section-divider" />
-            <div className="lc-reference-grid">
-              {/* Settings Card */}
-              <div className="lc-info-card" style={{ gridColumn: '1 / -1' }}>
-                <div className="lc-info-header">
-                  <h3 className="lc-info-title">
-                    <Icon icon="mdi:tune" width="20" height="20" color="var(--site-primary)" />
-                    <span>Workspace Settings Reference</span>
-                  </h3>
-                  <button
-                    type="button"
-                    className="logic-cv-pill-btn"
-                    style={{ padding: '0.25rem 0.6rem', fontSize: '0.75rem' }}
-                    onClick={handleCopyConfig}
-                    title="Copy settings.json block"
-                  >
-                    <Icon icon={copiedConfig ? 'mdi:check' : 'mdi:content-copy'} width="13" height="13" />
-                    <span>{copiedConfig ? 'Copied JSON' : 'Copy Config'}</span>
-                  </button>
-                </div>
-                <p className="lc-cmd-desc" style={{ marginBottom: '0.75rem' }}>
-                  Add these optional settings to your project's <code>.vscode/settings.json</code> to customize scan behavior and dictionary paths:
-                </p>
-                <pre className="lc-config-pre">
-                  <code>{settingsConfigJson}</code>
-                </pre>
-              </div>
-            </div>
-
-            {/* Installation Hub */}
-            <div className="section-divider" />
-            <div className="lc-install-hub">
-              <div className="showcase-badge-pill">
-                <Icon icon="mdi:download" width="14" height="14" />
-                <span>Easy Setup</span>
-              </div>
-              <h2 className="section-title" style={{ marginTop: '0.5rem' }}>Get Started in Seconds</h2>
-              <p className="skills-subtitle">
-                Choose the installation method that best fits your workflow:
-              </p>
-
-              <div className="lc-install-grid">
-                <div className="lc-install-option">
-                  <span className="lc-opt-num">01 / QUICK CLI</span>
-                  <h4 className="lc-opt-title">VS Code Terminal</h4>
-                  <p className="lc-opt-desc">
-                    Install the extension instantly with a single command in your terminal.
-                  </p>
-                  <div
-                    className="lc-copy-snippet"
-                    onClick={handleCopyInstall}
-                    title={`Click to copy: ${VSCODE_INSTALL_CMD}`}
-                  >
-                    <span>{copiedInstallCmd ? 'Copied to clipboard!' : VSCODE_INSTALL_CMD}</span>
-                    <Icon icon={copiedInstallCmd ? 'mdi:check' : 'mdi:content-copy'} width="14" height="14" />
                   </div>
                 </div>
 
-                <div className="lc-install-option">
-                  <span className="lc-opt-num">02 / DOWNLOAD PACKAGE</span>
-                  <h4 className="lc-opt-title">Manual VSIX Release</h4>
-                  <p className="lc-opt-desc">
-                    Download the pre-packaged <code>.vsix</code> file from GitHub Releases and install with one click in VS Code.
-                  </p>
-                  <a
-                    href={releaseUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="lc-copy-snippet"
-                    style={{ textDecoration: 'none' }}
-                    title="Download latest .vsix from GitHub Releases"
-                  >
-                    <span>Download Latest .vsix ({versionTag})</span>
-                    <Icon icon="mdi:open-in-new" width="14" height="14" />
-                  </a>
+                <div className="bento-tile bento-tile--span-2">
+                  <div className="bento-tile__head">
+                    <span className="bento-tile__label">WORKSPACE SETTINGS.JSON</span>
+                    <button type="button" className="bento-btn" style={{ padding: '0.3rem 0.6rem', fontSize: '0.64rem' }} onClick={handleCopyConfig}>
+                      <Icon icon={copiedConfig ? 'mdi:check' : 'mdi:content-copy'} width="12" />
+                      <span>{copiedConfig ? 'Copied!' : 'Copy JSON'}</span>
+                    </button>
+                  </div>
+                  <pre className="lc-config-pre" style={{ marginTop: '0.75rem', fontSize: '0.72rem', overflowX: 'auto' }}>
+                    <code>{settingsConfigJson}</code>
+                  </pre>
+                  <div className="bento-tile__foot">
+                    <span>CLI: {VSCODE_INSTALL_CMD}</span>
+                    <span>SOURCE: {CLONE_CMD}</span>
+                  </div>
                 </div>
 
-                <div className="lc-install-option">
-                  <span className="lc-opt-num">03 / OPEN SOURCE</span>
-                  <h4 className="lc-opt-title">Develop from Source</h4>
-                  <p className="lc-opt-desc">
-                    Clone the open-source repository, run <code>npm install</code>, and test or contribute new features.
-                  </p>
-                  <div
-                    className="lc-copy-snippet"
-                    onClick={handleCopyClone}
-                    title={`Click to copy: ${CLONE_CMD}`}
-                  >
-                    <span>{copiedClone ? 'Copied to clipboard!' : CLONE_CMD}</span>
-                    <Icon icon={copiedClone ? 'mdi:check' : 'mdi:content-copy'} width="14" height="14" />
+                <div className="bento-tile bento-tile--stone bento-tile--span-4">
+                  <div className="bento-tile__head">
+                    <span className="bento-tile__label">EXTENSION PACKAGE &amp; RELEASES</span>
+                    <a href={releaseUrl} target="_blank" rel="noopener noreferrer" className="bento-tile__arrow-btn" aria-label="Download VSIX">&#8599;</a>
+                  </div>
+                  <div className="bento-tile__metric-row">
+                    <h3 className="bento-tile__editorial-title" style={{ margin: 0 }}>VSIX &amp; CLI READY</h3>
+                    <span className="bento-tile__denom">MIT / {versionTag}</span>
                   </div>
                 </div>
               </div>
-            </div>
+            </section>
 
-            {/* Quick Navigation to Other Sections */}
             <SubpageQuickNav currentPage="localization" onNavigate={onNavigate} theme={theme} />
           </div>
         </div>

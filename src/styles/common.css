@@ -995,102 +995,100 @@
 /* Bottom Quick Nav Section */
 .subpage-quick-nav-section {
   width: 100%;
-  max-width: 950px;
-  margin: 3.5rem auto 2.5rem auto;
+  max-width: 1080px;
+  margin: 2.25rem auto 2rem auto;
   text-align: left;
 }
 
 .quick-nav-header {
-  margin-bottom: 1.8rem;
+  margin-bottom: 1.15rem;
 }
 
 .quick-nav-badge {
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
-  background: rgba(229, 29, 29, 0.08);
-  border: 1px solid rgba(229, 29, 29, 0.22);
-  color: var(--accent-red);
-  font-family: var(--font-sans);
+  background: var(--site-surface);
+  border: 1px solid var(--site-border-strong);
+  color: var(--site-secondary);
+  font-family: var(--font-mono, 'JetBrains Mono', monospace);
   font-size: 0.65rem;
   font-weight: 700;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  padding: 0.3rem 0.8rem;
-  border-radius: 999px;
-  margin-bottom: 0.75rem;
+  padding: 0.28rem 0.65rem;
+  border-radius: 2px;
+  margin-bottom: 0.65rem;
+}
+
+.dark-theme .quick-nav-badge {
+  color: var(--site-primary);
 }
 
 .quick-nav-badge-icon {
-  font-size: 0.95rem;
+  font-size: 0.9rem;
 }
 
 .quick-nav-title {
-  font-family: var(--font-sans);
-  font-size: 1.65rem;
-  font-weight: 800;
-  letter-spacing: -0.02em;
-  color: #111111;
-  margin-bottom: 0.35rem;
+  font-family: var(--font-wide, 'Space Grotesk', sans-serif);
+  font-size: 1.55rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  color: var(--site-ink);
+  margin-bottom: 0.3rem;
 }
 
 .dark-theme .quick-nav-title {
-  color: #ffffff;
+  color: var(--site-ink);
 }
 
 .quick-nav-subtitle {
   font-family: var(--font-sans);
-  font-size: 0.88rem;
-  color: rgba(0, 0, 0, 0.55);
+  font-size: 0.86rem;
+  color: var(--site-ink-muted);
   line-height: 1.5;
   margin: 0;
 }
 
 .dark-theme .quick-nav-subtitle {
-  color: rgba(255, 255, 255, 0.55);
+  color: var(--site-ink-muted);
 }
 
 .quick-nav-cards-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 1.5rem;
-  margin-top: 1.4rem;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 8px;
+  margin-top: 1rem;
 }
 
 .quick-nav-card {
   position: relative;
   overflow: hidden;
-  background: rgba(255, 255, 255, 0.45);
-  border: 1px solid rgba(0, 0, 0, 0.08);
-  border-radius: 12px;
-  padding: 1.8rem 1.6rem;
+  background: var(--site-surface);
+  border: 1px solid var(--site-border);
+  border-radius: 2px;
+  padding: 1.35rem 1.25rem;
   cursor: pointer;
-  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: border-color 0.2s ease, transform 0.2s ease;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 1.2rem;
+  gap: 1rem;
   text-align: left;
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
 }
 
 .dark-theme .quick-nav-card {
-  background: rgba(20, 20, 20, 0.75);
-  border-color: rgba(255, 255, 255, 0.08);
+  background: var(--site-surface);
+  border-color: var(--site-border);
 }
 
 .quick-nav-card:hover {
-  background: rgba(255, 255, 255, 0.85);
-  border-color: rgba(229, 29, 29, 0.4);
-  transform: translateY(-4px);
-  box-shadow: 0 14px 35px rgba(229, 29, 29, 0.1);
+  border-color: var(--site-secondary);
+  transform: translateY(-2px);
 }
 
 .dark-theme .quick-nav-card:hover {
-  background: rgba(28, 28, 28, 0.9);
-  border-color: rgba(229, 29, 29, 0.5);
-  box-shadow: 0 14px 35px rgba(0, 0, 0, 0.55);
+  border-color: var(--site-primary);
 }
 
 .quick-nav-card-header {
@@ -1100,30 +1098,39 @@
 }
 
 .quick-nav-icon-wrap {
-  width: 40px;
-  height: 40px;
-  border-radius: 10px;
-  background: rgba(229, 29, 29, 0.08);
-  border: 1px solid rgba(229, 29, 29, 0.2);
+  width: 36px;
+  height: 36px;
+  border-radius: 2px;
+  background: var(--site-surface-alt);
+  border: 1px solid var(--site-border);
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
 .quick-nav-card-icon {
-  font-size: 1.3rem;
-  color: var(--accent-red);
+  font-size: 1.2rem;
+  color: var(--site-secondary);
+}
+
+.dark-theme .quick-nav-card-icon {
+  color: var(--site-primary);
 }
 
 .quick-nav-card-arrow {
-  font-size: 1.15rem;
-  color: var(--accent-red);
+  font-size: 1.05rem;
+  color: var(--site-ink);
   font-weight: 700;
-  transition: transform 0.25s ease;
+  transition: transform 0.2s ease, color 0.2s ease;
 }
 
 .quick-nav-card:hover .quick-nav-card-arrow {
-  transform: translate(3px, -3px);
+  transform: translate(2px, -2px);
+  color: var(--site-secondary);
+}
+
+.dark-theme .quick-nav-card:hover .quick-nav-card-arrow {
+  color: var(--site-primary);
 }
 
 .quick-nav-card-body {
@@ -1133,36 +1140,40 @@
 }
 
 .quick-nav-card-tag {
-  font-family: var(--font-sans);
-  font-size: 0.65rem;
+  font-family: var(--font-mono, 'JetBrains Mono', monospace);
+  font-size: 0.62rem;
   font-weight: 700;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--accent-red);
+  color: var(--site-secondary);
+}
+
+.dark-theme .quick-nav-card-tag {
+  color: var(--site-primary);
 }
 
 .quick-nav-card-title {
-  font-family: var(--font-sans);
-  font-size: 1.15rem;
+  font-family: var(--font-wide, 'Space Grotesk', sans-serif);
+  font-size: 1.08rem;
   font-weight: 700;
-  color: #111111;
+  color: var(--site-ink);
   margin: 0;
 }
 
 .dark-theme .quick-nav-card-title {
-  color: #ffffff;
+  color: var(--site-ink);
 }
 
 .quick-nav-card-desc {
   font-family: var(--font-sans);
-  font-size: 0.82rem;
-  color: rgba(0, 0, 0, 0.6);
+  font-size: 0.8rem;
+  color: var(--site-ink-muted);
   line-height: 1.5;
   margin: 0;
 }
 
 .dark-theme .quick-nav-card-desc {
-  color: rgba(255, 255, 255, 0.6);
+  color: var(--site-ink-muted);
 }
 
 /* Quick Nav Responsive Rules */
@@ -1227,13 +1238,17 @@
     padding: 0.15rem 0.3rem;
   }
 
-  /* Subpage pills & desktop back button move inside mobile hamburger menu */
+  /* Subpage pills move inside mobile hamburger menu; keep compact Back button accessible */
   .header-quick-nav {
     display: none !important;
   }
 
-  .header-back-btn {
-    display: none !important;
+  .header-back-text-full {
+    display: none;
+  }
+
+  .header-back-text-short {
+    display: inline;
   }
 
   .header-buttons {

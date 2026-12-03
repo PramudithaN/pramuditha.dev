@@ -242,6 +242,22 @@ export default function AllProjectsModal({
     }
   }, [isOpen, initialIndex]);
 
+  // Support browser/Android hardware back button to close modal cleanly
+  useEffect(() => {
+    if (!isOpen) return;
+    window.history.pushState({ ...(window.history.state || {}), modal: 'all-projects' }, '');
+    const handlePop = () => {
+      onClose();
+    };
+    window.addEventListener('popstate', handlePop);
+    return () => {
+      window.removeEventListener('popstate', handlePop);
+      if (window.history.state?.modal === 'all-projects') {
+        window.history.back();
+      }
+    };
+  }, [isOpen, onClose]);
+
   const total = repos.length;
   const safeIndex = total > 0 ? ((activeIndex % total) + total) % total : 0;
   const currentRepo = repos[safeIndex];
@@ -276,6 +292,22 @@ export default function AllProjectsModal({
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [isOpen, total, onClose]);
+
+  // Preload adjacent project triptych images for seamless swipe transitions
+  useEffect(() => {
+    if (!isOpen || total <= 1) return;
+    const neighborIndices = [(safeIndex + 1) % total, (safeIndex - 1 + total) % total];
+    for (const nIdx of neighborIndices) {
+      const neighbor = repos[nIdx];
+      if (!neighbor) continue;
+      for (const src of getProjectTriptych(neighbor.name)) {
+        if (src) {
+          const img = new Image();
+          img.src = src;
+        }
+      }
+    }
+  }, [isOpen, safeIndex, total, repos]);
 
   // Fetch languages breakdown and PramudithaN contribution count for active repo
   useEffect(() => {
@@ -407,10 +439,14 @@ export default function AllProjectsModal({
       </button>
 
       {/* Top 3-Column Project Preview Triptych */}
-      <div className="all-projects__triptych" aria-hidden="true">
+      <div
+        key={`triptych-${currentRepo.name}`}
+        className={`all-projects__triptych all-projects__triptych--${slideDir}`}
+        aria-hidden="true"
+      >
         {getProjectTriptych(currentRepo.name).map((imgSrc, idx) => (
           <div
-            key={idx}
+            key={`${currentRepo.name}-${idx}`}
             className={`all-projects__triptych-frame ${imgSrc ? 'has-image' : ''}`}
           >
             {imgSrc ? (
@@ -418,7 +454,7 @@ export default function AllProjectsModal({
                 src={imgSrc}
                 alt={`${currentRepo.name} preview ${idx + 1}`}
                 className="all-projects__triptych-img"
-                loading="lazy"
+                decoding="async"
               />
             ) : (
               <div className="all-projects__placeholder-inner">

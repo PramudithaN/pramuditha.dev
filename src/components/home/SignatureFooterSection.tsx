@@ -22,6 +22,10 @@ export default function SignatureFooterSection({
   onNavigate,
 }: SignatureFooterSectionProps) {
   const scrollToTop = () => {
+    const scrollContainer = document.querySelector<HTMLElement>('.scroll-container');
+    if (scrollContainer) {
+      scrollContainer.scrollTo({ top: 0, behavior: 'smooth' });
+    }
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 

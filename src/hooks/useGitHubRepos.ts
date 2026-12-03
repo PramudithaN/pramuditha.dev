@@ -9,12 +9,13 @@ const FALLBACK_FEATURED: GitHubRepo[] = [
   {
     name: 'git-tulkun',
     html_url: 'https://github.com/PramudithaN/git-tulkun',
-    description: 'Animated pixel-art GitHub contribution whale card generator with multiple camera views and share cards.',
-    stargazers_count: 1,
+    homepage: 'https://pramudithan.github.io/git-tulkun/',
+    description: 'Procedural pixel-art Tulkun whale generated from your GitHub contributions and language colors as a looping GIF for your profile README.',
+    stargazers_count: 28,
     forks_count: 0,
     updated_at: '2026-11-28T12:00:00Z',
-    language: 'TypeScript',
-    topics: ['github-actions', 'pixel-art', 'svg', 'typescript'],
+    language: 'Rust',
+    topics: ['rust', 'pixel-art', 'github-actions'],
     license: { key: 'mit', name: 'MIT License' }
   },
   {
@@ -388,12 +389,19 @@ export function useGitHubRepos() {
         setFeaturedRepos(featuredWithFallbacks);
         setOtherRepos(other);
 
-        // Process contributed repos
-        const contributed = [];
-        for (const cr of contributedRes) {
-          if (cr.ok) {
-            const data = await cr.json();
+        // Process contributed repos with per-repo fallback so rate-limits on one repo never drop Teqniqks
+        const contributed: GitHubRepo[] = [];
+        for (let i = 0; i < CONTRIBUTED_REPOS.length; i++) {
+          const slug = CONTRIBUTED_REPOS[i];
+          const cr = contributedRes[i];
+          if (cr && cr.ok) {
+            const data = (await cr.json()) as GitHubRepo;
             contributed.push(data);
+          } else {
+            const fb = FALLBACK_CONTRIBUTED.find(
+              (f) => f.full_name?.toLowerCase() === slug.toLowerCase()
+            );
+            if (fb) contributed.push(fb);
           }
         }
         setContributedRepos(contributed.length > 0 ? contributed : FALLBACK_CONTRIBUTED);

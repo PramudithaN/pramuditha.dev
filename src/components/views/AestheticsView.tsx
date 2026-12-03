@@ -20,6 +20,7 @@ interface AestheticsViewProps {
       | { clientX?: number; clientY?: number }
   ) => void;
   onNavigate: (page: PageType) => void;
+  onBack?: () => void;
   portfolioContent: PortfolioContent;
   subpageRef: RefObject<HTMLDivElement | null>;
   onOpenSearch?: () => void;
@@ -75,6 +76,7 @@ export default function AestheticsView({
   theme,
   onToggleTheme,
   onNavigate,
+  onBack,
   portfolioContent,
   subpageRef,
   onOpenSearch,
@@ -139,7 +141,7 @@ export default function AestheticsView({
             theme={theme}
             onToggleTheme={onToggleTheme}
             onNavigateHome={() => onNavigate('home')}
-            onBack={() => onNavigate('home')}
+            onBack={onBack ?? (() => onNavigate('home'))}
             currentPage="aesthetics"
             onNavigate={onNavigate}
             onOpenSearch={onOpenSearch}

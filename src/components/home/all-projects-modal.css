@@ -52,6 +52,37 @@
   grid-template-columns: repeat(3, 1fr);
   gap: 5px;
   flex-shrink: 0;
+  will-change: transform, opacity;
+}
+
+.all-projects__triptych--next {
+  animation: allProjectsTriptychNext 0.44s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.all-projects__triptych--prev {
+  animation: allProjectsTriptychPrev 0.44s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes allProjectsTriptychNext {
+  from {
+    opacity: 0;
+    transform: translate3d(28px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes allProjectsTriptychPrev {
+  from {
+    opacity: 0;
+    transform: translate3d(-28px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
 }
 
 .all-projects__triptych-frame {
