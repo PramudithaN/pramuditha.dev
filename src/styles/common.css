@@ -1813,3 +1813,64 @@
    REMINDER.AFK RELEASE MARKETING PAGE & SPOTLIGHT STYLES
    ═══════════════════════════════════════════════════════════════════ */
 
+
+
+/* ── Shared Subpage Title / Subtitle / Divider (consolidated from about.css) ── */
+.subpage-title {
+  font-family: var(--font-wide);
+  font-size: 3.5rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  margin-top: 3.5rem;
+  margin-bottom: 0.5rem;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  text-align: center;
+}
+
+.subpage-subtitle {
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: inherit;
+  opacity: 0.65;
+  margin-bottom: 2.25rem;
+  text-align: center;
+}
+
+.section-divider {
+  width: 100%;
+  max-width: 1080px;
+  height: 1px;
+  background: var(--site-border);
+  margin: 2rem auto;
+}
+
+/* ── Top Header Center Info Badge (consolidated from reminder.css) ── */
+.header-center-info-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.42rem 0.95rem;
+  min-height: 34px;
+  box-sizing: border-box;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(244, 244, 242, 0.16);
+  border-radius: 2px;
+  font-family: var(--font-mono, 'JetBrains Mono', monospace);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #f4f4f2;
+  backdrop-filter: blur(8px);
+}
+
+.info-pulse-dot {
+  width: 6px;
+  height: 6px;
+  background: var(--site-primary);
+  box-shadow: 0 0 8px var(--site-primary);
+  border-radius: 50%;
+}

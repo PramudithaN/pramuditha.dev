@@ -8,6 +8,7 @@ import SignatureFooterSection from '../home/SignatureFooterSection';
 import GitHubContributionGraph from '../showcase/GitHubContributionGraph';
 import { EXTERNAL_LINKS } from '../../constants/links';
 import { useScrollTop } from '../../hooks/useScrollTop';
+import '../../styles/logic.css';
 import '../../styles/logic-terminal.css';
 
 interface LogicViewProps {

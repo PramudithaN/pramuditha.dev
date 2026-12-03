@@ -1,6 +1,6 @@
 /* ==========================================================================
    Pramuditha.dev — Main Stylesheet
-   Modular CSS Architecture
+   Modular CSS Architecture (Route-specific CSS is lazy-loaded per view)
    ========================================================================== */
 
 /* Centralized Website Theme Tokens (Single Source of Truth) */
@@ -9,19 +9,13 @@
 /* Global Foundations, Fonts & Custom Variables */
 @import './styles/base.css';
 
-/* Core Views & Layouts */
+/* Core Global Views & Shared Components */
 @import './styles/home.css';
 @import './styles/common.css';
-@import './styles/about.css';
-@import './styles/logic.css';
-@import './styles/aesthetics.css';
-@import './styles/reminder.css';
-@import './styles/localization.css';
-@import './styles/admin.css';
 
 /* Global Theming & Responsive Adaptations */
 @import './styles/dark-theme.css';
 @import './styles/responsive.css';
 
-/* Interaction Overhaul (Island Nav, 3D Lab Drawer, Command Palette, Music) */
+/* Interaction Overhaul (Island Nav, Command Palette, Music) */
 @import './styles/interaction-overhaul.css';

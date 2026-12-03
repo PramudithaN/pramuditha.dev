@@ -1,5 +1,5 @@
 import { useState, useCallback, useEffect, useRef } from 'react';
-import { createInkTransition, type InkTransition, type Point } from '@pramuditha/theme.changer';
+import type { InkTransition, Point } from '@pramuditha/theme.changer';
 import type { ThemeMode } from '../types';
 
 /**
@@ -88,21 +88,10 @@ export function useTheme() {
     }
   }, []);
 
-  // Initialize and mount @pramuditha/theme.changer WebGL2 transition engine
+  // Synchronize React state whenever @pramuditha/theme.changer updates dataset.theme
   useEffect(() => {
     if (typeof window === 'undefined') return;
 
-    try {
-      const ink = createInkTransition({
-        preset: 'ink',
-        captureMode: 'viewport'
-      });
-      inkRef.current = ink;
-    } catch (err) {
-      console.warn('[theme.changer] Could not initialize WebGL2 InkTransition:', err);
-    }
-
-    // Synchronize React state whenever theme.changer updates dataset.theme
     const observer = new MutationObserver((mutations) => {
       for (const m of mutations) {
         if (m.type === 'attributes' && m.attributeName === 'data-theme') {
@@ -135,25 +124,27 @@ export function useTheme() {
     };
   }, []);
 
-  const toggleTheme = useCallback(
-    (event?: React.MouseEvent<HTMLElement> | MouseEvent | Point | { clientX?: number; clientY?: number }) => {
-      if (inkRef.current) {
-        if (
-          event &&
-          'clientX' in event &&
-          typeof event.clientX === 'number' &&
-          typeof event.clientY === 'number'
-        ) {
-          inkRef.current.toggle({ x: event.clientX, y: event.clientY });
-        } else if (event && 'x' in event && typeof event.x === 'number') {
-          inkRef.current.toggle(event as Point);
+  const triggerInkToggle = useCallback(
+    async (point?: Point) => {
+      try {
+        if (!inkRef.current) {
+          const { createInkTransition } = await import('@pramuditha/theme.changer');
+          inkRef.current = createInkTransition({
+            preset: 'ink',
+            captureMode: 'viewport'
+          });
+        }
+        if (point) {
+          inkRef.current.toggle(point);
         } else {
           inkRef.current.toggle();
         }
         return;
+      } catch (err) {
+        console.warn('[theme.changer] Could not initialize WebGL2 InkTransition:', err);
       }
 
-      // Fallback if InkTransition is not available
+      // Fallback if InkTransition is unavailable
       setTheme((prev) => {
         const nextTheme: ThemeMode = prev === 'light' ? 'dark' : 'light';
         const autoTheme = getAutoTheme();
@@ -170,6 +161,24 @@ export function useTheme() {
       });
     },
     []
+  );
+
+  const toggleTheme = useCallback(
+    (event?: React.MouseEvent<HTMLElement> | MouseEvent | Point | { clientX?: number; clientY?: number }) => {
+      let point: Point | undefined;
+      if (
+        event &&
+        'clientX' in event &&
+        typeof event.clientX === 'number' &&
+        typeof event.clientY === 'number'
+      ) {
+        point = { x: event.clientX, y: event.clientY };
+      } else if (event && 'x' in event && typeof event.x === 'number') {
+        point = event as Point;
+      }
+      void triggerInkToggle(point);
+    },
+    [triggerInkToggle]
   );
 
   // Update theme when crossing day/night boundary if no manual session preference is active

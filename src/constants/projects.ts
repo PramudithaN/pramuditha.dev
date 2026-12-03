@@ -54,9 +54,9 @@ export const portfolioProjects: ProjectItem[] = [
       demo: 'https://pramudithan.github.io/git-tulkun/'
     },
     media: {
-      heroImage: '/images/projects/git-tulkun-preview.svg',
+      heroImage: '/images/projects/git-tulkun-1.avif',
       gallery: [
-        '/images/projects/git-tulkun-preview.svg'
+        '/images/projects/git-tulkun-1.avif'
       ],
       interactiveType: 'none'
     },
@@ -203,9 +203,9 @@ export const portfolioProjects: ProjectItem[] = [
       demo: 'https://brain-tumor-detection-umber.vercel.app'
     },
     media: {
-      heroImage: '/images/projects/brain-tumor-preview.svg',
+      heroImage: '/images/projects/brain-tumor-detection-1.avif',
       gallery: [
-        '/images/projects/brain-tumor-preview.svg'
+        '/images/projects/brain-tumor-detection-1.avif'
       ],
       interactiveType: 'iframe'
     },
@@ -275,9 +275,9 @@ export const portfolioProjects: ProjectItem[] = [
       demo: 'https://www.drag2place.site'
     },
     media: {
-      heroImage: '/images/projects/drag2place-preview.svg',
+      heroImage: '/images/projects/drag2place-1.avif',
       gallery: [
-        '/images/projects/drag2place-preview.svg'
+        '/images/projects/drag2place-1.avif'
       ],
       interactiveType: 'iframe'
     },
@@ -348,9 +348,9 @@ export const portfolioProjects: ProjectItem[] = [
       showcasePage: 'localization'
     },
     media: {
-      heroImage: '/images/projects/localization-preview.svg',
+      heroImage: '/images/projects/localization-check-1.avif',
       gallery: [
-        '/images/projects/localization-preview.svg',
+        '/images/projects/localization-check-1.avif',
         '/images/localization-check-icon.avif'
       ],
       interactiveType: 'code-playground'
@@ -421,9 +421,9 @@ export const portfolioProjects: ProjectItem[] = [
       demo: 'https://digital-wedding-invitation-beige.vercel.app/invite/general'
     },
     media: {
-      heroImage: '/images/projects/wedding-preview.svg',
+      heroImage: '/images/projects/digital-wedding-invitation-1.avif',
       gallery: [
-        '/images/projects/wedding-preview.svg'
+        '/images/projects/digital-wedding-invitation-1.avif'
       ],
       interactiveType: 'iframe'
     },
@@ -495,9 +495,9 @@ export const portfolioProjects: ProjectItem[] = [
       videoUrl: 'https://youtu.be/rtwIa1_t3vo'
     },
     media: {
-      heroImage: '/images/projects/petrocast-preview.svg',
+      heroImage: '/images/projects/petrocast-1.avif',
       gallery: [
-        '/images/projects/petrocast-preview.svg'
+        '/images/projects/petrocast-1.avif'
       ],
       videoDemoUrl: 'https://youtu.be/rtwIa1_t3vo',
       interactiveType: 'none'
@@ -568,9 +568,9 @@ export const portfolioProjects: ProjectItem[] = [
       demo: 'https://11labs-m.vercel.app'
     },
     media: {
-      heroImage: '/images/projects/11labs-preview.svg',
+      heroImage: '/images/projects/11labsm-1.avif',
       gallery: [
-        '/images/projects/11labs-preview.svg'
+        '/images/projects/11labsm-1.avif'
       ],
       interactiveType: 'none'
     },
@@ -633,9 +633,9 @@ export const portfolioProjects: ProjectItem[] = [
       github: 'https://github.com/PramudithaN/FraudVista-Frontend.git'
     },
     media: {
-      heroImage: '/images/projects/fraudvista-preview.svg',
+      heroImage: '/images/projects/fraudvista-frontend-1.avif',
       gallery: [
-        '/images/projects/fraudvista-preview.svg'
+        '/images/projects/fraudvista-frontend-1.avif'
       ],
       interactiveType: 'none'
     },
@@ -692,9 +692,9 @@ export const portfolioProjects: ProjectItem[] = [
       demo: 'https://openissue-dev.vercel.app'
     },
     media: {
-      heroImage: '/images/projects/openissue-preview.svg',
+      heroImage: '/images/projects/openissue-dev-1.avif',
       gallery: [
-        '/images/projects/openissue-preview.svg'
+        '/images/projects/openissue-dev-1.avif'
       ],
       interactiveType: 'none'
     },

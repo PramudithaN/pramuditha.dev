@@ -56,92 +56,48 @@ The portfolio presents a split architecture highlighting two core disciplines:
 portfolio/
 ├── api/
 │   └── pinterest.ts             # Serverless proxy for Pinterest RSS fetching
-├── public/                      # Static assets, icons, fonts, and documents
-│   ├── fonts/                   # Custom typefaces (Might, Hookride, Harmera, Gondens)
-│   ├── icons/                   # Vector icon collections
+├── public/                      # Static assets, icons, fonts, and AVIF media
 │   ├── images/
-│   │   ├── about/               # About section banners and institution badges
-│   │   ├── projects/            # Vector preview banners and project media
-│   │   └── localization-check-icon.png # Localization Check brand logo
-│   ├── favicon.svg & favicon.png
+│   │   ├── about/               # About section portraits & editorial visuals (.avif)
+│   │   ├── projects/            # 3-image AVIF galleries per project
+│   │   └── timeline/            # Graphic designer & timeline AVIF media
+│   ├── favicon.avif
 │   └── _redirects & .htaccess
 ├── src/
-│   ├── assets/                  # Brand graphics and media assets
+│   ├── assets/fonts/            # Custom bundled display typefaces
 │   ├── components/
-│   │   ├── common/              # Reusable UI elements
-│   │   │   ├── RepoCard.tsx
-│   │   │   ├── ScrollToTopButton.tsx
-│   │   │   ├── SocialLinks.tsx
-│   │   │   ├── SubpageHeader.tsx
-│   │   │   ├── SubpageQuickNav.tsx
-│   │   │   ├── TestimonialCard.tsx
-│   │   │   ├── ThemeToggle.tsx
-│   │   │   └── TimelineItem.tsx
-│   │   ├── home/                # Unified Home Morph Stage & scroll transition
-│   │   │   ├── HomeMorphStage.tsx
-│   │   │   └── home-morph.css
-│   │   ├── projects/            # Master-detail Projects Showcase components
-│   │   │   ├── projects.ts
-│   │   │   ├── ProjectsShowcase.tsx
-│   │   │   ├── projects-showcase.css
-│   │   │   └── index.ts
-│   │   ├── seasonal/            # Modular Seasonal & Holiday Atmosphere
-│   │   │   ├── ChristmasHat.tsx
-│   │   │   ├── PeekingSanta.tsx
-│   │   │   ├── SeasonalExperience.tsx
-│   │   │   ├── SeasonalToggle.tsx
-│   │   │   ├── SnowfallCanvas.tsx
-│   │   │   └── index.ts
-│   │   ├── showcase/            # Multimedia presentation components
-│   │   │   ├── GridImage.tsx
-│   │   │   ├── Lightbox.tsx
-│   │   │   └── VideoShowcase.tsx
-│   │   ├── views/               # Top-level view controllers
-│   │   │   ├── AboutView.tsx
-│   │   │   ├── AestheticsView.tsx
-│   │   │   ├── HomeView.tsx
-│   │   │   ├── LogicView.tsx
-│   │   │   ├── ReminderReleaseView.tsx
-│   │   │   ├── LocalizationReleaseView.tsx
-│   │   │   └── AdminPanelView.tsx
-│   ├── constants/               # Static datasets and configuration
-│   │   ├── beyondCode.ts
-│   │   ├── projects.ts          # Rich project catalog & deep-dive metadata
-│   │   ├── seasonal.ts          # Seasonal presets & particle configuration
-│   │   ├── skills.ts
-│   │   └── socials.ts
-│   ├── hooks/                   # Custom React hooks
-│   │   ├── useGitHubRepos.ts
-│   │   ├── useNavigation.ts
-│   │   ├── useScrollTop.ts
-│   │   └── useTheme.ts
-│   ├── services/                # External API and state management
-│   │   ├── contentStore.ts
-│   │   └── supabaseClient.ts
-│   ├── styles/                  # Modular stylesheets
-│   │   ├── about.css
-│   │   ├── admin.css
-│   │   ├── aesthetics.css
+│   │   ├── common/              # Shared header, quick nav, command palette, marquee, modals
+│   │   ├── home/                # Home sections, cube transition, timelines, all-projects modal
+│   │   ├── seasonal/            # Modular seasonal atmosphere components
+│   │   ├── showcase/            # Lightbox & GitHub contribution graph
+│   │   └── views/               # Lazy-loaded route views + HomeView
+│   ├── constants/               # Static project catalog & Pinterest fallbacks
+│   ├── hooks/                   # Custom React hooks (useGitHubRepos, useNavigation, useTheme, useScrollTop)
+│   ├── services/                # Supabase client, content store & procedural sound engine
+│   ├── styles/                  # Global theme tokens + route-scoped stylesheets
+│   │   ├── theme-tokens.css
 │   │   ├── base.css
 │   │   ├── common.css
-│   │   ├── dark-theme.css
 │   │   ├── home.css
-│   │   ├── logic.css
-│   │   ├── reminder.css
+│   │   ├── dark-theme.css
+│   │   ├── responsive.css
+│   │   ├── interaction-overhaul.css
+│   │   ├── editorial-bento.css  # Route-scoped Bento dashboard system
+│   │   ├── admin.css            # Route-scoped Admin Panel styles
+│   │   ├── logic.css & logic-terminal.css
+│   │   ├── aesthetics-graphics.css
 │   │   ├── localization.css
-│   │   ├── seasonal.css
-│   │   └── responsive.css
+│   │   └── reminder.css
 │   ├── types/                   # Centralized TypeScript definitions
-│   │   ├── portfolio.ts
-│   │   └── index.ts
-│   ├── App.tsx                  # Root application router and layout
-│   ├── index.css                # Global stylesheet entry point
+│   ├── App.tsx                  # Root application with React.lazy route code-splitting
+│   ├── index.css                # Global core stylesheet entry point
 │   └── main.tsx                 # Application entry point
 ├── scripts/
 │   └── copy-404.js              # SPA routing fallback generator
 ├── index.html                   # HTML template
 ├── package.json                 # Dependency manifests and scripts
-├── tsconfig.json                # TypeScript compiler configuration
+├── tsconfig.json                # TypeScript compiler configuration (incremental)
+├── vite.config.ts               # Vite + Rolldown manual chunk configuration
 └── vercel.json                  # Edge routing and caching policies
 ```
 

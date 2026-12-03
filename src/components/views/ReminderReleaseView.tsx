@@ -6,6 +6,7 @@ import SubpageHeader from '../common/SubpageHeader';
 import SubpageQuickNav from '../common/SubpageQuickNav';
 import ScrollToTopButton from '../common/ScrollToTopButton';
 import { useScrollTop } from '../../hooks/useScrollTop';
+import '../../styles/reminder.css';
 import '../../styles/editorial-bento.css';
 
 interface ReminderReleaseViewProps {

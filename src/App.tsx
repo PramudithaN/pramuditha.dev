@@ -1,21 +1,20 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, lazy, Suspense } from 'react';
 import { Analytics } from '@vercel/analytics/react';
 import { getStoredContent, type PortfolioContent, soundEngine } from './services';
 import { useTheme, useNavigation } from './hooks';
-import {
-  HomeView,
-  AboutView,
-  LogicView,
-  AestheticsView,
-  ReminderReleaseView,
-  LocalizationReleaseView,
-  AdminPanelView,
-  PlaygroundView,
-  NotFoundView
-} from './components/views';
+import HomeView from './components/views/HomeView';
 import { PageTransitionOverlay, CommandPalette } from './components/common';
 import ReactingGridLoader from './components/common/ReactingGridLoader';
 import './index.css';
+
+const AboutView = lazy(() => import('./components/views/AboutView'));
+const LogicView = lazy(() => import('./components/views/LogicView'));
+const AestheticsView = lazy(() => import('./components/views/AestheticsView'));
+const ReminderReleaseView = lazy(() => import('./components/views/ReminderReleaseView'));
+const LocalizationReleaseView = lazy(() => import('./components/views/LocalizationReleaseView'));
+const AdminPanelView = lazy(() => import('./components/views/AdminPanelView'));
+const PlaygroundView = lazy(() => import('./components/views/PlaygroundView'));
+const NotFoundView = lazy(() => import('./components/views/NotFoundView'));
 
 export default function App() {
   return <PortfolioApp />;
@@ -141,86 +140,89 @@ function PortfolioApp() {
         />
       )}
 
-      {/* Admin View */}
-      {page === 'admin' && (
-        <AdminPanelView onNavigateHome={goBack} />
-      )}
+      {/* Lazy-Loaded Route Subpages */}
+      <Suspense fallback={<ReactingGridLoader size="lg" fullscreen />}>
+        {/* Admin View */}
+        {page === 'admin' && (
+          <AdminPanelView onNavigateHome={goBack} />
+        )}
 
-      {/* About Me Subpage */}
-      {page === 'about' && (
-        <AboutView
-          theme={theme}
-          onToggleTheme={toggleTheme}
-          onNavigate={navigateTo}
-          onBack={goBack}
-          prevPage={prevPage}
-          portfolioContent={portfolioContent}
-          subpageRef={subpageRef}
-        />
-      )}
+        {/* About Me Subpage */}
+        {page === 'about' && (
+          <AboutView
+            theme={theme}
+            onToggleTheme={toggleTheme}
+            onNavigate={navigateTo}
+            onBack={goBack}
+            prevPage={prevPage}
+            portfolioContent={portfolioContent}
+            subpageRef={subpageRef}
+          />
+        )}
 
-      {/* Logic & Systems Subpage */}
-      {page === 'logic' && (
-        <LogicView
-          theme={theme}
-          onToggleTheme={toggleTheme}
-          onNavigate={navigateTo}
-          onBack={goBack}
-          portfolioContent={portfolioContent}
-          subpageRef={subpageRef}
-        />
-      )}
+        {/* Logic & Systems Subpage */}
+        {page === 'logic' && (
+          <LogicView
+            theme={theme}
+            onToggleTheme={toggleTheme}
+            onNavigate={navigateTo}
+            onBack={goBack}
+            portfolioContent={portfolioContent}
+            subpageRef={subpageRef}
+          />
+        )}
 
-      {/* Aesthetics & Motion Subpage */}
-      {page === 'aesthetics' && (
-        <AestheticsView
-          theme={theme}
-          onToggleTheme={toggleTheme}
-          onNavigate={navigateTo}
-          onBack={goBack}
-          portfolioContent={portfolioContent}
-          subpageRef={subpageRef}
-        />
-      )}
+        {/* Aesthetics & Motion Subpage */}
+        {page === 'aesthetics' && (
+          <AestheticsView
+            theme={theme}
+            onToggleTheme={toggleTheme}
+            onNavigate={navigateTo}
+            onBack={goBack}
+            portfolioContent={portfolioContent}
+            subpageRef={subpageRef}
+          />
+        )}
 
-      {/* Reminder.afk Product Release Subpage */}
-      {page === 'reminder' && (
-        <ReminderReleaseView
-          theme={theme}
-          onToggleTheme={toggleTheme}
-          onNavigate={navigateTo}
-          onBack={goBack}
-          subpageRef={subpageRef}
-        />
-      )}
+        {/* Reminder.afk Product Release Subpage */}
+        {page === 'reminder' && (
+          <ReminderReleaseView
+            theme={theme}
+            onToggleTheme={toggleTheme}
+            onNavigate={navigateTo}
+            onBack={goBack}
+            subpageRef={subpageRef}
+          />
+        )}
 
-      {/* Localization Check VS Code Extension Subpage */}
-      {page === 'localization' && (
-        <LocalizationReleaseView
-          theme={theme}
-          onToggleTheme={toggleTheme}
-          onNavigate={navigateTo}
-          onBack={goBack}
-          subpageRef={subpageRef}
-        />
-      )}
+        {/* Localization Check VS Code Extension Subpage */}
+        {page === 'localization' && (
+          <LocalizationReleaseView
+            theme={theme}
+            onToggleTheme={toggleTheme}
+            onNavigate={navigateTo}
+            onBack={goBack}
+            subpageRef={subpageRef}
+          />
+        )}
 
-      {/* Interactive Fun Zone Subpage (for unmatched hero searches) */}
-      {page === 'playground' && (
-        <PlaygroundView
-          theme={theme}
-          onToggleTheme={toggleTheme}
-          onNavigate={navigateTo}
-          onBack={goBack}
-          searchQuery={notFoundSearchQuery}
-          subpageRef={subpageRef}
-        />
-      )}
+        {/* Interactive Fun Zone Subpage (for unmatched hero searches) */}
+        {page === 'playground' && (
+          <PlaygroundView
+            theme={theme}
+            onToggleTheme={toggleTheme}
+            onNavigate={navigateTo}
+            onBack={goBack}
+            searchQuery={notFoundSearchQuery}
+            subpageRef={subpageRef}
+          />
+        )}
 
-      {/* 404 Not Found View */}
-      {page === 'not-found' && (
-        <NotFoundView onNavigate={navigateTo} />
-      )}
+        {/* 404 Not Found View */}
+        {page === 'not-found' && (
+          <NotFoundView onNavigate={navigateTo} />
+        )}
+      </Suspense>
 
       {/* Main Home Layout */}
       {page === 'home' && (

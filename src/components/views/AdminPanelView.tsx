@@ -19,7 +19,7 @@ import {
 } from '../../services/contentStore';
 import { isSupabaseConfigured } from '../../services/supabaseClient';
 import { portfolioProjects } from '../../constants/projects';
-import { projects as showcaseProjects } from '../projects/projects';
+import '../../styles/admin.css';
 
 interface AdminPanelProps {
   onNavigateHome: () => void;
@@ -87,18 +87,8 @@ export default function AdminPanel({ onNavigateHome }: AdminPanelProps) {
       defaultImages: string[];
     }> = [];
 
-    const norm = (s: string) => s.toLowerCase().replace(/[.\-_]/g, '');
-    const addedKeys = new Set<string>();
-
     for (const proj of portfolioProjects) {
-      const key = norm(proj.repoName || proj.id);
-      addedKeys.add(key);
-
-      const showcaseMatch = showcaseProjects.find((sp) => norm(sp.name) === key);
       const defaults: string[] = [];
-      if (showcaseMatch?.img) {
-        defaults.push(showcaseMatch.img);
-      }
       if (proj.media.gallery && proj.media.gallery.length > 0) {
         for (const g of proj.media.gallery) {
           if (!defaults.includes(g)) defaults.push(g);
@@ -115,21 +105,6 @@ export default function AdminPanel({ onNavigateHome }: AdminPanelProps) {
         tagline: proj.tagline,
         defaultImages: defaults
       });
-    }
-
-    for (const sp of showcaseProjects) {
-      const key = norm(sp.name);
-      if (!addedKeys.has(key)) {
-        addedKeys.add(key);
-        list.push({
-          id: sp.name,
-          repoName: sp.name,
-          title: sp.name,
-          categoryLabel: sp.category,
-          tagline: sp.tagline,
-          defaultImages: sp.img ? [sp.img] : []
-        });
-      }
     }
 
     return list;

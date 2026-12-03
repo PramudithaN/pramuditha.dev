@@ -5,6 +5,7 @@ import SubpageHeader from '../common/SubpageHeader';
 import SubpageQuickNav from '../common/SubpageQuickNav';
 import ScrollToTopButton from '../common/ScrollToTopButton';
 import { useScrollTop } from '../../hooks/useScrollTop';
+import '../../styles/localization.css';
 import '../../styles/editorial-bento.css';
 
 interface LocalizationReleaseViewProps {
