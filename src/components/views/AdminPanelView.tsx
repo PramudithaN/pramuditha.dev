@@ -629,7 +629,7 @@ create policy "Admin can modify portfolio content"
           <div className="admin-login-visual-pane" aria-hidden="true">
             <div className="admin-login-visual-surface">
               <img
-                src="/images/admin-login-banner.jpg"
+                src="/images/admin-login-banner.avif"
                 alt=""
                 className="admin-login-visual-img"
               />

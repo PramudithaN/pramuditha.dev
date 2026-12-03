@@ -5,10 +5,10 @@ export interface SilhouettePortraitProps {
 }
 
 const FRAMES = [
-  '/images/about/pramuditha-f1.jpg',
-  '/images/about/pramuditha-f2.jpg',
-  '/images/about/pramuditha-f3.jpg',
-  '/images/about/pramuditha-f4.jpg',
+  '/images/about/pramuditha-f1.avif',
+  '/images/about/pramuditha-f2.avif',
+  '/images/about/pramuditha-f3.avif',
+  '/images/about/pramuditha-f4.avif',
 ] as const;
 
 const SHUTTER_SEQUENCE = [0, 1, 0, 2, 3, 1] as const;

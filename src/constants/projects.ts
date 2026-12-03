@@ -351,7 +351,7 @@ export const portfolioProjects: ProjectItem[] = [
       heroImage: '/images/projects/localization-preview.svg',
       gallery: [
         '/images/projects/localization-preview.svg',
-        '/images/localization-check-icon.png'
+        '/images/localization-check-icon.avif'
       ],
       interactiveType: 'code-playground'
     },

@@ -77,7 +77,7 @@ export default function SignatureFooterSection({
         <div className="profile-footer__top-row">
           <div className="profile-footer__avatar-wrap">
             <img
-              src="/images/about/pramuditha-f1.jpg"
+              src="/images/about/pramuditha-f1.avif"
               alt="Pramuditha Nadun"
               className="profile-footer__avatar"
               loading="lazy"

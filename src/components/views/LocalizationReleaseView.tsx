@@ -750,7 +750,7 @@ export default function LocalizationReleaseView({
             <div className="localization-hero-card">
               <div className="localization-hero-brand-row">
                 <img
-                  src="/images/localization-check-icon.png"
+                  src="/images/localization-check-icon.avif"
                   alt="Localization Check Logo"
                   className="lc-brand-logo"
                   width="72"

@@ -25,7 +25,7 @@ const flyers = getBoardImages('flyers', '/images/about/AboutSection.webp');
 const logos = getBoardImages('logos', '/images/about/UOW.webp');
 const manipulations = getBoardImages(
   'manipulations',
-  '/images/about/pramuditha-suit.jpg'
+  '/images/about/pramuditha-suit.avif'
 );
 
 const CREATIVE_MILESTONES: readonly CreativeMilestone[] = [
@@ -104,7 +104,7 @@ const CREATIVE_MILESTONES: readonly CreativeMilestone[] = [
     thumb: manipulations[0] ?? '/images/about/AboutSection.webp',
     collage: [
       manipulations[0] ?? '/images/about/AboutSection.webp',
-      manipulations[1] ?? '/images/about/pramuditha-suit.jpg',
+      manipulations[1] ?? '/images/about/pramuditha-suit.avif',
       flyers[2] ?? '/images/about/UOW.webp',
       logos[0] ?? '/images/about/AboutSection.webp',
     ],
@@ -120,9 +120,9 @@ const CREATIVE_MILESTONES: readonly CreativeMilestone[] = [
     thumb: manipulations[1] ?? '/images/about/AboutSection.webp',
     collage: [
       manipulations[1] ?? '/images/about/AboutSection.webp',
-      manipulations[2] ?? '/images/about/pramuditha-suit.jpg',
+      manipulations[2] ?? '/images/about/pramuditha-suit.avif',
       manipulations[0] ?? '/images/about/AboutSection.webp',
-      '/images/hero-silhouette.jpg',
+      '/images/hero-silhouette.avif',
     ],
   },
   {
@@ -133,10 +133,10 @@ const CREATIVE_MILESTONES: readonly CreativeMilestone[] = [
     role: 'pramuditha.dev',
     description:
       'Unified graphic design sensibilities, typography, and motion systems into an editorial software engineering flagship.',
-    thumb: '/images/hero-silhouette.jpg',
+    thumb: '/images/hero-silhouette.avif',
     collage: [
-      '/images/hero-silhouette.jpg',
-      manipulations[2] ?? '/images/about/pramuditha-suit.jpg',
+      '/images/hero-silhouette.avif',
+      manipulations[2] ?? '/images/about/pramuditha-suit.avif',
       logos[0] ?? '/images/about/UOW.webp',
       '/images/about/AboutSection.webp',
     ],

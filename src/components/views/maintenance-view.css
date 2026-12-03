@@ -29,7 +29,7 @@
   position: absolute;
   inset: 0;
   z-index: 0;
-  background-image: url('/images/maintenance-bg.jpg');
+  background-image: url('/images/maintenance-bg.avif');
   background-size: cover;
   background-position: center 46%;
   opacity: 0.34;

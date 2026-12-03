@@ -877,7 +877,7 @@ export default function ReminderReleaseView({
                     className={`tray-toggle-pill ${!trayPreviewMuted ? 'active' : ''}`}
                     onClick={() => setTrayPreviewMuted(false)}
                   >
-                    <img src="/trayIconAFK.png" alt="Active" width="14" height="14" />
+                    <img src="/trayIconAFK.avif" alt="Active" width="14" height="14" />
                     <span>Active Tray</span>
                   </button>
                   <button
@@ -885,7 +885,7 @@ export default function ReminderReleaseView({
                     className={`tray-toggle-pill ${trayPreviewMuted ? 'active' : ''}`}
                     onClick={() => setTrayPreviewMuted(true)}
                   >
-                    <img src="/mutedTrayIconAFK.png" alt="Muted" width="14" height="14" />
+                    <img src="/mutedTrayIconAFK.avif" alt="Muted" width="14" height="14" />
                     <span>Muted Tray</span>
                   </button>
                 </div>

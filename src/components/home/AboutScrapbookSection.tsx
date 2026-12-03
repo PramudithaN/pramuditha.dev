@@ -43,7 +43,7 @@ export default function AboutScrapbookSection(_props: AboutScrapbookSectionProps
               <div className="about-exhibit__frame-backing" aria-hidden="true" />
               <figure className="about-exhibit__frame">
                 <img
-                  src="/images/about/westminster-graduate-2026.jpg"
+                  src="/images/about/westminster-graduate-2026.avif"
                   alt="Pramuditha Nadun, University of Westminster Graduate 2026 editorial illustration"
                   className="about-exhibit__photo"
                 />
@@ -65,7 +65,7 @@ export default function AboutScrapbookSection(_props: AboutScrapbookSectionProps
 
               <div className="about-exhibit__map-card" aria-hidden="true">
                 <img
-                  src="/images/about/colombo-dark-map.jpg"
+                  src="/images/about/colombo-dark-map.avif"
                   alt="Colombo, Sri Lanka dark-mode map"
                   className="about-exhibit__map-img"
                 />

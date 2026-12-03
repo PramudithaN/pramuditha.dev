@@ -151,7 +151,7 @@ export default function HeroSection({
           {/* Backlit Recreated Silhouette Portrait */}
           <div className="hero-poster-backdrop" aria-hidden="true">
             <img
-              src="/images/hero-silhouette.jpg"
+              src="/images/hero-silhouette.avif"
               alt="Pramuditha Nadun backlit silhouette portrait"
               className="hero-poster-backdrop__img"
               decoding="async"

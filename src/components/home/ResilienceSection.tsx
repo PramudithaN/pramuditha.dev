@@ -109,7 +109,7 @@ export default function ResilienceSection({ onNavigate }: ResilienceSectionProps
 
         <div className="resilience-section__figure-wrap">
           <img
-            src="/images/resilience-knight.png"
+            src="/images/resilience-knight.avif"
             alt="Armored knight kneeling with arrows"
             className="resilience-section__knight-img"
             loading="lazy"
