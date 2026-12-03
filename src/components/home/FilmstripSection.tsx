@@ -76,7 +76,7 @@ export default function FilmstripSection({ onNavigate }: FilmstripSectionProps) 
                   loading="lazy"
                 />
                 <span className="filmstrip-frame__meta">
-                  <span>{reel.category}</span>
+                  <span>{reel.role}</span>
                   <span>{reel.title}</span>
                 </span>
               </button>

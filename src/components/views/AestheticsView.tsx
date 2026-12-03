@@ -98,7 +98,7 @@ export default function AestheticsView({
       : defaultVideoReels;
   const safeVideoIdx = Math.min(activeVideoIdx, Math.max(0, videoReels.length - 1));
   const activeVideo = videoReels[safeVideoIdx] ?? defaultVideoReels[0];
-  const embedUrl = getEmbedUrl(activeVideo.url);
+  const embedUrl = getEmbedUrl(activeVideo.videoUrl);
 
   const allPins = useMemo<GalleryImage[]>(() => FALLBACK_PIN_IMAGES, []);
 
@@ -361,7 +361,7 @@ export default function AestheticsView({
                     <div className="gfx-cinema__meta">
                       <div className="gfx-cinema__badges">
                         <span className="gfx-cinema__badge is-lime">MOTION REEL</span>
-                        <span className="gfx-cinema__badge">{activeVideo.category}</span>
+                        <span className="gfx-cinema__badge">{activeVideo.role}</span>
                       </div>
                       <h2 className="gfx-cinema__title">{activeVideo.title}</h2>
                       <p className="gfx-cinema__desc">{activeVideo.description}</p>
@@ -392,7 +392,7 @@ export default function AestheticsView({
                             <img src={reel.thumbnail} alt={reel.title} loading="lazy" />
                           </div>
                           <strong>{reel.title}</strong>
-                          <span>{reel.category}</span>
+                          <span>{reel.role}</span>
                         </button>
                       );
                     })}

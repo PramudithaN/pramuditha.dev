@@ -639,11 +639,9 @@ export default function InsideGalleryModal({
 
       {lightboxIndex !== null && (
         <Lightbox
-          isOpen
           images={images}
-          currentIndex={lightboxIndex}
+          startIndex={lightboxIndex}
           onClose={() => setLightboxIndex(null)}
-          onNavigate={setLightboxIndex}
         />
       )}
     </div>
