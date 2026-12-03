@@ -267,3 +267,75 @@
   margin: 0;
 }
 
+@media (max-width: 640px) {
+  .lc-playground-header {
+    height: auto;
+    min-height: 40px;
+    padding: 0.45rem 0.75rem;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .lc-editor-tabs {
+    max-width: 100%;
+    width: 100%;
+  }
+
+  .lc-editor-tab {
+    padding: 0.4rem 0.65rem;
+    font-size: 0.74rem;
+    min-height: 36px;
+  }
+
+  .lc-editor-body {
+    padding: 0.85rem 0.75rem;
+    font-size: 0.76rem;
+    min-height: 150px;
+  }
+
+  .lc-line-num {
+    width: 22px;
+    margin-right: 0.6rem;
+    font-size: 0.7rem;
+  }
+
+  .lc-code-content {
+    word-break: break-word;
+  }
+
+  .lc-problems-panel {
+    padding: 0.65rem 0.75rem;
+  }
+
+  .lc-problems-bar {
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    font-size: 0.7rem;
+  }
+
+  .lc-problem-item {
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 0.35rem 0.5rem;
+    font-size: 0.73rem;
+    padding: 0.4rem 0.5rem;
+  }
+
+  .lc-problem-loc {
+    margin-left: 1.25rem;
+    width: 100%;
+    font-size: 0.68rem;
+  }
+
+  .lc-config-pre {
+    padding: 0.75rem;
+    font-size: 0.74rem;
+  }
+
+  .lc-flagged-error:hover::after,
+  .lc-flagged-success:hover::after {
+    max-width: calc(100vw - 2rem);
+    white-space: normal;
+  }
+}
+
