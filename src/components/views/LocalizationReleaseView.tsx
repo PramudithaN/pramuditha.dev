@@ -779,7 +779,7 @@ export default function LocalizationReleaseView({
                   </span>
                   {starCount !== null && (
                     <span className="lc-tag">
-                      <Icon icon="mdi:star" width="14" height="14" color="#f59e0b" />
+                      <Icon icon="mdi:star" width="14" height="14" color="var(--site-primary)" />
                       <span>{starCount} stars</span>
                     </span>
                   )}
@@ -958,7 +958,7 @@ export default function LocalizationReleaseView({
                       icon={activeSample.id === 'copilot-autofix' ? 'mdi:check-circle-outline' : 'mdi:alert-circle-outline'}
                       width="14"
                       height="14"
-                      color={activeSample.id === 'copilot-autofix' ? '#f59e0b' : '#ef4444'}
+                      color={activeSample.id === 'copilot-autofix' ? 'var(--site-primary)' : 'var(--site-secondary)'}
                     />
                     <span>
                       {activeSample.id === 'copilot-autofix'
@@ -978,7 +978,7 @@ export default function LocalizationReleaseView({
                       icon={p.isSuccess ? 'mdi:check-circle' : 'mdi:close-circle'}
                       width="13"
                       height="13"
-                      color={p.isSuccess ? '#f59e0b' : '#ef4444'}
+                      color={p.isSuccess ? 'var(--site-primary)' : 'var(--site-secondary)'}
                     />
                     <span>{p.message}</span>
                     <span className="lc-problem-loc">
@@ -1175,7 +1175,7 @@ export default function LocalizationReleaseView({
               <div className="lc-info-card" style={{ gridColumn: '1 / -1' }}>
                 <div className="lc-info-header">
                   <h3 className="lc-info-title">
-                    <Icon icon="mdi:tune" width="20" height="20" color="#f59e0b" />
+                    <Icon icon="mdi:tune" width="20" height="20" color="var(--site-primary)" />
                     <span>Workspace Settings Reference</span>
                   </h3>
                   <button

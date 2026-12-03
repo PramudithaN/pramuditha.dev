@@ -14,9 +14,11 @@ export default function HeroCubeTransition({
   const runwayRef = useRef<HTMLDivElement>(null);
   const rawProgress = useMotionValue(0);
   const smoothProgress = useSpring(rawProgress, {
-    stiffness: 150,
+    stiffness: 115,
     damping: 26,
-    mass: 0.55,
+    mass: 0.65,
+    restDelta: 0.0001,
+    restSpeed: 0.0001,
   });
 
   const [isSecondFaceActive, setIsSecondFaceActive] = useState(false);
@@ -25,10 +27,10 @@ export default function HeroCubeTransition({
   // Cube rotates +90deg on X axis as user scrolls through runway, rolling bottom face up
   const cubeTransform = useTransform(
     smoothProgress,
-    (p) => `translateZ(-50dvh) rotateX(${(p * 90).toFixed(3)}deg)`
+    (p) => `translateZ(-50dvh) rotateX(${(p * 90).toFixed(4)}deg)`
   );
-  const frontOpacity = useTransform(smoothProgress, [0, 0.72, 0.94], [1, 0.85, 0]);
-  const bottomOpacity = useTransform(smoothProgress, [0.05, 0.35, 0.94], [0.25, 0.92, 1]);
+  const frontOpacity = useTransform(smoothProgress, [0, 0.65, 0.92], [1, 0.85, 0]);
+  const bottomOpacity = useTransform(smoothProgress, [0.02, 0.3, 0.85], [0.2, 0.9, 1]);
 
   useEffect(() => {
     const runwayEl = runwayRef.current;
@@ -57,12 +59,14 @@ export default function HeroCubeTransition({
       const scrolled = Math.max(0, Math.min(totalTravel, -rect.top));
       const p = scrolled / totalTravel;
       rawProgress.set(p);
+    };
 
-      const secondActive = p >= 0.45;
-      const settled = p >= 0.92;
+    const unsubscribeSpring = smoothProgress.on('change', (sp) => {
+      const secondActive = sp >= 0.45;
+      const settled = sp >= 0.999 && rawProgress.get() >= 0.99;
       setIsSecondFaceActive((prev) => (prev !== secondActive ? secondActive : prev));
       setIsSettled((prev) => (prev !== settled ? settled : prev));
-    };
+    });
 
     const onScroll = () => {
       if (!rafId) {
@@ -77,11 +81,12 @@ export default function HeroCubeTransition({
 
     return () => {
       if (rafId) window.cancelAnimationFrame(rafId);
+      unsubscribeSpring();
       scrollContainer?.removeEventListener('scroll', onScroll);
       window.removeEventListener('scroll', onScroll);
       window.removeEventListener('resize', onScroll);
     };
-  }, [rawProgress]);
+  }, [rawProgress, smoothProgress]);
 
   return (
     <div ref={runwayRef} className="hero-cube-runway">

@@ -1901,12 +1901,37 @@ VITE_SUPABASE_ANON_KEY=your-supabase-anon-key`}
                   rows={6}
                   required
                   className="admin-textarea"
-                  placeholder="Paste or write the full testimonial feedback..."
+                  placeholder="Paste or write the full testimonial feedback... Wrap words in ==phrase== to highlight them."
                   value={editingTestimonial.item.text}
                   onChange={(e) =>
                     setEditingTestimonial({
                       ...editingTestimonial,
                       item: { ...editingTestimonial.item!, text: e.target.value }
+                    })
+                  }
+                />
+                <small style={{ color: 'var(--site-ink-muted)', marginTop: '0.35rem', display: 'block' }}>
+                  Tip: Wrap any phrase in <code>==double equals==</code> inside the quote, or list phrases below.
+                </small>
+              </div>
+
+              <div className="admin-form-group">
+                <label>Highlight Phrases (comma-separated, optional)</label>
+                <input
+                  type="text"
+                  className="admin-input"
+                  placeholder="e.g., attention to detail, fast delivery"
+                  value={(editingTestimonial.item.highlights ?? []).join(', ')}
+                  onChange={(e) =>
+                    setEditingTestimonial({
+                      ...editingTestimonial,
+                      item: {
+                        ...editingTestimonial.item!,
+                        highlights: e.target.value
+                          .split(',')
+                          .map((s) => s.trim())
+                          .filter(Boolean),
+                      },
                     })
                   }
                 />

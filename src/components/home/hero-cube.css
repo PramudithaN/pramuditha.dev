@@ -5,7 +5,7 @@
 .hero-cube-runway {
   position: relative;
   width: 100%;
-  min-height: 200dvh;
+  min-height: 220dvh;
   background: #0a0a0b;
 }
 
@@ -42,6 +42,8 @@
   -webkit-backface-visibility: hidden;
   pointer-events: none;
   overflow: hidden;
+  will-change: transform, opacity;
+  contain: layout style;
 }
 
 .hero-cube-face.is-interactive {

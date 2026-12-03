@@ -7,6 +7,7 @@ export interface TestimonialItem {
   role: string;
   avatarUrl: string;
   text: string;
+  highlights?: string[];
 }
 
 export interface ExperienceItem {

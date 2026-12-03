@@ -64,6 +64,19 @@
   overflow: hidden;
 }
 
+.all-projects__triptych-frame.has-image {
+  filter: none;
+  background: #0a0a0b;
+}
+
+.all-projects__triptych-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+}
+
 .all-projects__placeholder-inner {
   display: flex;
   flex-direction: column;

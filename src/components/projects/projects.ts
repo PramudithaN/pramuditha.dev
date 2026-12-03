@@ -304,36 +304,6 @@ export const projects: Project[] = [
     img: "/images/projects/petrocast-preview.svg"
   },
   {
-    name: "java-threadworks",
-    category: "Dev tools & 3D",
-    tagline: "Concurrent multithreading algorithms and worker pool implementations in Java",
-    description: "A deep dive into multithreading, concurrent memory models, synchronization primitives, lock-free queues, and worker thread pool architectures in core Java.",
-    result: "Demonstrates high-throughput thread concurrency with zero race conditions or deadlocks.",
-    metrics: [
-      { value: "Java", label: "concurrency" }
-    ],
-    stack: ["Java", "Multithreading", "Concurrency"],
-    status: "Active",
-    links: [
-      { label: "Source", href: "https://github.com/PramudithaN/java-threadworks" }
-    ]
-  },
-  {
-    name: "puzzle-pathfinder",
-    category: "Dev tools & 3D",
-    tagline: "Shortest path maze traversal visualizer using the A* heuristic algorithm",
-    description: "Finding the start, end nodes, and the optimal shortest path in complex 2D mazes using the A* search heuristic algorithm with interactive visual traversal.",
-    result: "Demonstrates graph search optimization and heuristic pathfinding with step-by-step state visualization.",
-    metrics: [
-      { value: "A*", label: "algorithm" }
-    ],
-    stack: ["Java", "Algorithms & Data Structures"],
-    status: "Active",
-    links: [
-      { label: "Source", href: "https://github.com/PramudithaN/puzzle-pathfinder" }
-    ]
-  },
-  {
     name: "adsync-shared",
     category: "AI & ML",
     tagline: "Intelligent digital billboard system with real-time computer vision crowd analysis",
@@ -432,18 +402,5 @@ export const projects: Project[] = [
       { label: "Source", href: "https://github.com/PramudithaN/11labsM" }
     ],
     img: "/images/projects/11labs-preview.svg"
-  },
-  {
-    name: "Vapi-Clone_React_Ts",
-    category: "Web & systems",
-    tagline: "Conversational voice assistant clone built with React & TypeScript",
-    description: "Reimplementation of Vapi voice agent orchestration interface using React, TypeScript, and modern modular state handling.",
-    result: "Enables interactive prompt design and voice bot testing with reactive parameter controls.",
-    metrics: [],
-    stack: ["React", "TypeScript", "Tailwind CSS"],
-    status: "Active",
-    links: [
-      { label: "Source", href: "https://github.com/PramudithaN/Vapi-Clone_React_Ts" }
-    ]
   }
 ];

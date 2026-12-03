@@ -49,10 +49,174 @@ const LANGUAGE_ICONS: Record<string, string> = {
   'C++': 'simple-icons:cplusplus',
   'C#': 'simple-icons:csharp',
   Go: 'simple-icons:go',
+  Astro: 'simple-icons:astro',
+  'Jupyter Notebook': 'simple-icons:jupyter',
 };
 
 function getLanguageIcon(lang: string): string {
   return LANGUAGE_ICONS[lang] || 'mdi:code-tags';
+}
+
+const PROJECT_GALLERY_MAP: Record<string, readonly string[]> = {
+  bytesift: [
+    '/images/projects/bytesift-1.avif',
+    '/images/projects/bytesift-2.avif',
+    '/images/projects/bytesift-3.avif',
+  ],
+  'git-tulkun': [
+    '/images/projects/git-tulkun-1.avif',
+    '/images/projects/git-tulkun-2.avif',
+    '/images/projects/git-tulkun-3.avif',
+  ],
+  filee: [
+    '/images/projects/filee-1.avif',
+    '/images/projects/filee-2.avif',
+    '/images/projects/filee-3.avif',
+  ],
+  'theme-changer': [
+    '/images/projects/theme-changer-1.avif',
+    '/images/projects/theme-changer-2.avif',
+    '/images/projects/theme-changer-3.avif',
+  ],
+  'angel-paradise': [
+    '/images/projects/angel-paradise-1.avif',
+    '/images/projects/angel-paradise-2.avif',
+    '/images/projects/angel-paradise-3.avif',
+  ],
+  'batting-planner': [
+    '/images/projects/batting-planner-1.avif',
+    '/images/projects/batting-planner-2.avif',
+    '/images/projects/batting-planner-3.avif',
+  ],
+  'digital-wedding-invitation': [
+    '/images/projects/digital-wedding-invitation-1.avif',
+    '/images/projects/digital-wedding-invitation-2.avif',
+    '/images/projects/digital-wedding-invitation-3.avif',
+  ],
+  drag2place: [
+    '/images/projects/drag2place-1.avif',
+    '/images/projects/drag2place-2.avif',
+    '/images/projects/drag2place-3.avif',
+  ],
+  'pramuditha-cv': [
+    '/images/projects/pramuditha-cv-1.avif',
+    '/images/projects/pramuditha-cv-2.avif',
+    '/images/projects/pramuditha-cv-3.avif',
+  ],
+  'localization-check': [
+    '/images/projects/localization-check-1.avif',
+    '/images/projects/localization-check-2.avif',
+    '/images/projects/localization-check-3.avif',
+  ],
+  'reminder-afk': [
+    '/images/projects/reminder-afk-1.avif',
+    '/images/projects/reminder-afk-2.avif',
+    '/images/projects/reminder-afk-3.avif',
+  ],
+  'generate-rules': [
+    '/images/projects/generate-rules-1.avif',
+    '/images/projects/generate-rules-2.avif',
+    '/images/projects/generate-rules-3.avif',
+  ],
+  'brain-tumor-detection': [
+    '/images/projects/brain-tumor-detection-1.avif',
+    '/images/projects/brain-tumor-detection-2.avif',
+    '/images/projects/brain-tumor-detection-3.avif',
+  ],
+  'silence-remover': [
+    '/images/projects/silence-remover-1.avif',
+    '/images/projects/silence-remover-2.avif',
+    '/images/projects/silence-remover-3.avif',
+  ],
+  'openissue-dev': [
+    '/images/projects/openissue-dev-1.avif',
+    '/images/projects/openissue-dev-2.avif',
+    '/images/projects/openissue-dev-3.avif',
+  ],
+  essentials: [
+    '/images/projects/essentials-1.avif',
+    '/images/projects/essentials-2.avif',
+    '/images/projects/essentials-3.avif',
+  ],
+  petrocast: [
+    '/images/projects/petrocast-1.avif',
+    '/images/projects/petrocast-2.avif',
+    '/images/projects/petrocast-3.avif',
+  ],
+  'petrocast-frontend': [
+    '/images/projects/petrocast-1.avif',
+    '/images/projects/petrocast-2.avif',
+    '/images/projects/petrocast-3.avif',
+  ],
+  'petrocast-core': [
+    '/images/projects/petrocast-core-1.avif',
+    '/images/projects/petrocast-core-2.avif',
+    '/images/projects/petrocast-core-3.avif',
+  ],
+  'petrocast-backend': [
+    '/images/projects/petrocast-backend-1.avif',
+    '/images/projects/petrocast-backend-2.avif',
+    '/images/projects/petrocast-backend-3.avif',
+  ],
+  'vapi-clone-frontend': [
+    '/images/projects/vapi-clone-frontend-1.avif',
+    '/images/projects/vapi-clone-frontend-2.avif',
+    '/images/projects/vapi-clone-frontend-3.avif',
+  ],
+  'fraudvista-frontend': [
+    '/images/projects/fraudvista-frontend-1.avif',
+    '/images/projects/fraudvista-frontend-2.avif',
+    '/images/projects/fraudvista-frontend-3.avif',
+  ],
+  'ai-english-tutor': [
+    '/images/projects/ai-english-tutor-1.avif',
+    '/images/projects/ai-english-tutor-2.avif',
+    '/images/projects/ai-english-tutor-3.avif',
+  ],
+  'lowlevel-gemini-clone': [
+    '/images/projects/ai-english-tutor-1.avif',
+    '/images/projects/ai-english-tutor-2.avif',
+    '/images/projects/ai-english-tutor-3.avif',
+  ],
+  '11labsm': [
+    '/images/projects/11labsm-1.avif',
+    '/images/projects/11labsm-2.avif',
+    '/images/projects/11labsm-3.avif',
+  ],
+  adsync: [
+    '/images/projects/adsync-1.avif',
+    '/images/projects/adsync-2.avif',
+    '/images/projects/adsync-3.avif',
+  ],
+  'adsync-shared': [
+    '/images/projects/adsync-1.avif',
+    '/images/projects/adsync-2.avif',
+    '/images/projects/adsync-3.avif',
+  ],
+  'battery-notifier': [
+    '/images/projects/battery-notifier-1.avif',
+    '/images/projects/battery-notifier-2.avif',
+    '/images/projects/battery-notifier-3.avif',
+  ],
+  'hike-tracker': [
+    '/images/projects/hike-tracker-1.avif',
+    '/images/projects/hike-tracker-2.avif',
+    '/images/projects/hike-tracker-3.avif',
+  ],
+  teqniqks: [
+    '/images/projects/teqniqks-1.avif',
+    '/images/projects/teqniqks-2.avif',
+    '/images/projects/teqniqks-3.avif',
+  ],
+};
+
+function getProjectTriptych(repoName: string): readonly (string | null)[] {
+  const key = repoName.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  const images = PROJECT_GALLERY_MAP[key];
+  if (images && images.length > 0) {
+    return [images[0] ?? null, images[1] ?? null, images[2] ?? null];
+  }
+  return [null, null, null];
 }
 
 function getRepoSlug(repo: AllProjectsRepoEntry): string {
@@ -242,14 +406,26 @@ export default function AllProjectsModal({
         <span>Close</span>
       </button>
 
-      {/* Top 3-Column Monochrome Placeholder Triptych */}
+      {/* Top 3-Column Project Preview Triptych */}
       <div className="all-projects__triptych" aria-hidden="true">
-        {[1, 2, 3].map((slot) => (
-          <div key={slot} className="all-projects__triptych-frame">
-            <div className="all-projects__placeholder-inner">
-              <ImageIcon size={22} strokeWidth={1.5} />
-              <span>Preview 0{slot}</span>
-            </div>
+        {getProjectTriptych(currentRepo.name).map((imgSrc, idx) => (
+          <div
+            key={idx}
+            className={`all-projects__triptych-frame ${imgSrc ? 'has-image' : ''}`}
+          >
+            {imgSrc ? (
+              <img
+                src={imgSrc}
+                alt={`${currentRepo.name} preview ${idx + 1}`}
+                className="all-projects__triptych-img"
+                loading="lazy"
+              />
+            ) : (
+              <div className="all-projects__placeholder-inner">
+                <ImageIcon size={22} strokeWidth={1.5} />
+                <span>Preview 0{idx + 1}</span>
+              </div>
+            )}
           </div>
         ))}
       </div>

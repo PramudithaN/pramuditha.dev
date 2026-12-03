@@ -2,10 +2,54 @@ import { useState, useEffect } from 'react';
 import type { GitHubRepo } from '../types';
 
 const USERNAME = 'PramudithaN';
-const FEATURED_NAMES = ['git-tulkun', 'localization-check', 'reminder.afk', 'brain-tumor-detection', 'drag2place', '11labsM', 'petrocast-backend', 'digital-wedding-invitation'];
-const CONTRIBUTED_REPOS = ['arnabnandy7/openissue.dev', 'sameerasw/essentials'];
+const FEATURED_NAMES = ['git-tulkun', 'bytesift', 'teqniqks', 'Filee', 'theme.changer', 'localization-check', 'reminder.afk', 'brain-tumor-detection', 'drag2place', '11labsM', 'petrocast-backend', 'digital-wedding-invitation'];
+const CONTRIBUTED_REPOS = ['Teqniqks/teqniqks', 'arnabnandy7/openissue.dev', 'sameerasw/essentials'];
 
 const FALLBACK_FEATURED: GitHubRepo[] = [
+  {
+    name: 'git-tulkun',
+    html_url: 'https://github.com/PramudithaN/git-tulkun',
+    description: 'Animated pixel-art GitHub contribution whale card generator with multiple camera views and share cards.',
+    stargazers_count: 1,
+    forks_count: 0,
+    updated_at: '2026-11-28T12:00:00Z',
+    language: 'TypeScript',
+    topics: ['github-actions', 'pixel-art', 'svg', 'typescript'],
+    license: { key: 'mit', name: 'MIT License' }
+  },
+  {
+    name: 'bytesift',
+    html_url: 'https://github.com/PramudithaN/bytesift',
+    description: 'Offline one-click file organizer and duplicate isolator that sorts cluttered folders cleanly with instant undo.',
+    stargazers_count: 3,
+    forks_count: 0,
+    updated_at: '2026-11-25T12:00:00Z',
+    language: 'Python',
+    topics: ['file-organizer', 'deduplication', 'offline', 'desktop-app'],
+    license: { key: 'mit', name: 'MIT License' }
+  },
+  {
+    name: 'Filee',
+    html_url: 'https://github.com/PramudithaN/Filee',
+    description: 'Offline multi-format file converter and editor with a customizable radial donut toolbar and watch folders.',
+    stargazers_count: 1,
+    forks_count: 0,
+    updated_at: '2026-11-20T12:00:00Z',
+    language: 'TypeScript',
+    topics: ['file-converter', 'offline', 'desktop-app', 'typescript'],
+    license: { key: 'mit', name: 'MIT License' }
+  },
+  {
+    name: 'theme.changer',
+    html_url: 'https://github.com/PramudithaN/theme.changer',
+    description: 'WebGL2 GPU-accelerated theme transition engine with procedural ink-bleed, watercolor, smoke, and ripple shaders.',
+    stargazers_count: 1,
+    forks_count: 0,
+    updated_at: '2026-11-15T12:00:00Z',
+    language: 'TypeScript',
+    topics: ['webgl2', 'shaders', 'theme-transitions', 'typescript'],
+    license: { key: 'mit', name: 'MIT License' }
+  },
   {
     name: 'localization-check',
     html_url: 'https://github.com/PramudithaN/localization-check',
@@ -111,10 +155,141 @@ const FALLBACK_OTHER: GitHubRepo[] = [
     updated_at: new Date().toISOString(),
     language: 'Kotlin',
     topics: ['Android']
+  },
+  {
+    name: 'batting-planner',
+    html_url: 'https://github.com/PramudithaN/batting-planner',
+    homepage: 'https://pramudithan.github.io/batting-planner/',
+    description: 'Interactive cricket batting order and lineup planning web application.',
+    stargazers_count: 0,
+    forks_count: 0,
+    updated_at: '2026-11-10T12:00:00Z',
+    language: 'TypeScript',
+    topics: ['cricket', 'planner', 'typescript']
+  },
+  {
+    name: 'angel-paradise',
+    html_url: 'https://github.com/PramudithaN/angel-paradise',
+    homepage: 'https://angel-paradise.vercel.app/',
+    description: 'Full-stack web application built with TypeScript, Vite, and Tailwind CSS.',
+    stargazers_count: 0,
+    forks_count: 0,
+    updated_at: '2026-11-05T12:00:00Z',
+    language: 'TypeScript',
+    topics: ['typescript', 'vite', 'tailwindcss']
+  },
+  {
+    name: 'generate-rules',
+    html_url: 'https://github.com/PramudithaN/generate-rules',
+    description: 'Zero-dependency Node.js CLI tool that inspects any codebase and generates tailored AGENTS.md and GEMINI.md guidelines.',
+    stargazers_count: 0,
+    forks_count: 0,
+    updated_at: '2026-10-28T12:00:00Z',
+    language: 'JavaScript',
+    topics: ['cli', 'nodejs', 'ai-agents']
+  },
+  {
+    name: 'silence-remover',
+    html_url: 'https://github.com/PramudithaN/silence-remover',
+    homepage: 'https://silence-remover-six.vercel.app/',
+    description: 'Automated audio/video silence detection and removal web utility.',
+    stargazers_count: 0,
+    forks_count: 0,
+    updated_at: '2026-10-20T12:00:00Z',
+    language: 'TypeScript',
+    topics: ['audio', 'video', 'web-app']
+  },
+  {
+    name: 'petrocast-frontend',
+    html_url: 'https://github.com/PramudithaN/petrocast-frontend',
+    homepage: 'https://petrocast.vercel.app/',
+    description: 'Interactive forecasting dashboard for Brent crude oil price predictions powered by Petrocast hybrid ML models.',
+    stargazers_count: 0,
+    forks_count: 0,
+    updated_at: '2026-10-15T12:00:00Z',
+    language: 'TypeScript',
+    topics: ['react', 'forecasting', 'dashboard']
+  },
+  {
+    name: 'FraudVista-Frontend',
+    html_url: 'https://github.com/PramudithaN/FraudVista-Frontend',
+    description: 'Final year project frontend application built with React, TypeScript, and Ant Design for real-time fraud detection.',
+    stargazers_count: 0,
+    forks_count: 0,
+    updated_at: '2026-10-10T12:00:00Z',
+    language: 'TypeScript',
+    topics: ['react', 'typescript', 'antd', 'fraud-detection']
+  },
+  {
+    name: 'pramuditha.cv',
+    html_url: 'https://github.com/PramudithaN/pramuditha.cv',
+    homepage: 'https://pramudithan.github.io/pramuditha.cv/',
+    description: 'Interactive web curriculum vitae and printable resume showcase.',
+    stargazers_count: 0,
+    forks_count: 0,
+    updated_at: '2026-10-05T12:00:00Z',
+    language: 'TypeScript',
+    topics: ['cv', 'resume', 'portfolio']
+  },
+  {
+    name: 'adsync-shared',
+    html_url: 'https://github.com/PramudithaN/adsync-shared',
+    homepage: 'https://ad-synclk.vercel.app/',
+    description: 'Shared synchronization modules and utilities for the AdSync platform.',
+    stargazers_count: 0,
+    forks_count: 0,
+    updated_at: '2026-09-28T12:00:00Z',
+    language: 'TypeScript',
+    topics: ['typescript', 'adsync']
+  },
+  {
+    name: 'lowLevel-gemini.clone',
+    html_url: 'https://github.com/PramudithaN/lowLevel-gemini.clone',
+    homepage: 'https://ai-english-tutor-nine.vercel.app/',
+    description: 'Low-level Gemini AI conversational tutor and real-time language assistant.',
+    stargazers_count: 0,
+    forks_count: 0,
+    updated_at: '2026-09-20T12:00:00Z',
+    language: 'TypeScript',
+    topics: ['gemini', 'ai', 'typescript']
+  },
+  {
+    name: 'petrocast-core',
+    html_url: 'https://github.com/PramudithaN/petrocast-core',
+    homepage: 'https://petrocast.vercel.app/',
+    description: 'Core hybrid forecasting engine combining VMD signal decomposition, ARIMA, GRU, XGBoost, and FinBERT sentiment.',
+    stargazers_count: 0,
+    forks_count: 0,
+    updated_at: '2026-09-15T12:00:00Z',
+    language: 'Python',
+    topics: ['machine-learning', 'vmd', 'arima', 'gru', 'xgboost']
+  },
+  {
+    name: 'hike-tracker',
+    html_url: 'https://github.com/PramudithaN/hike-tracker',
+    description: 'Trail navigation, elevation telemetry, and GPS route tracking application for hikers.',
+    stargazers_count: 0,
+    forks_count: 0,
+    updated_at: '2026-09-12T12:00:00Z',
+    language: 'TypeScript',
+    topics: ['hiking', 'gps', 'maps', 'tracker']
   }
 ];
 
 const FALLBACK_CONTRIBUTED: GitHubRepo[] = [
+  {
+    name: 'teqniqks',
+    full_name: 'Teqniqks/teqniqks',
+    html_url: 'https://github.com/Teqniqks/teqniqks',
+    homepage: 'https://teqniqks.com',
+    description: 'Teqniqks | An independent craft and engineering dwelling',
+    stargazers_count: 3,
+    forks_count: 0,
+    updated_at: '2026-11-27T23:19:25Z',
+    language: 'Astro',
+    topics: ['portfolio', 'studio'],
+    license: { key: 'mit', name: 'MIT License' }
+  },
   {
     name: 'openissue.dev',
     full_name: 'arnabnandy7/openissue.dev',
@@ -151,7 +326,11 @@ const EXCLUDED_NAMES = [
   'my-to-do-app',
   'Celestial-Routes-Figma',
   'Wavewatchers-Figma',
-  'pramuditha.dev'
+  'pramuditha.dev',
+  'java-threadworks',
+  'puzzle-pathfinder',
+  'Vapi-Clone_React_Ts',
+  'CW_WEB'
 ];
 
 export function useGitHubRepos() {

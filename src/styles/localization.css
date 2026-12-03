@@ -4,13 +4,13 @@
 
 /* ── Localization Subpage Container ──────────────────────────── */
 .subpage-container.localization-subpage {
-  background-color: #DDD9D4;
-  color: #111111;
+  background-color: var(--site-bg);
+  color: var(--site-ink);
 }
 
 .subpage-container.localization-subpage.dark-theme {
-  background-color: #0a0a0a;
-  color: #ffffff;
+  background-color: var(--site-bg);
+  color: var(--site-ink);
 }
 
 /* ── Content Wrapper matching Portfolio Standard ───────────── */
@@ -53,8 +53,8 @@
   height: 72px;
   border-radius: 16px;
   object-fit: cover;
-  box-shadow: 0 8px 24px rgba(245, 158, 11, 0.25);
-  border: 2px solid rgba(245, 158, 11, 0.4);
+  box-shadow: 0 8px 24px rgba(32, 68, 255, 0.25);
+  border: 2px solid rgba(200, 255, 0, 0.4);
   flex-shrink: 0;
   transition: transform 0.3s ease;
 }
@@ -75,28 +75,28 @@
   align-items: center;
   gap: 0.45rem;
   padding: 0.32rem 0.8rem;
-  background: rgba(245, 158, 11, 0.12);
-  border: 1px solid rgba(245, 158, 11, 0.35);
+  background: rgba(32, 68, 255, 0.12);
+  border: 1px solid rgba(32, 68, 255, 0.35);
   border-radius: 9999px;
   font-size: 0.74rem;
   font-weight: 700;
   letter-spacing: 0.05em;
-  color: #d97706;
+  color: var(--site-secondary);
   text-transform: uppercase;
 }
 
 .dark-theme .lc-badge-pill {
-  background: rgba(245, 158, 11, 0.18);
-  border-color: rgba(245, 158, 11, 0.45);
-  color: #fbbf24;
+  background: rgba(200, 255, 0, 0.16);
+  border-color: rgba(200, 255, 0, 0.45);
+  color: var(--site-primary);
 }
 
 .lc-pulse-dot {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background-color: #f59e0b;
-  box-shadow: 0 0 8px #f59e0b;
+  background-color: var(--site-primary);
+  box-shadow: 0 0 8px var(--site-primary);
   animation: lcPulse 2s infinite ease-in-out;
 }
 
@@ -128,7 +128,7 @@
   font-family: var(--font-wide);
   font-size: clamp(1.4rem, 2.6vw, 1.85rem);
   font-weight: 700;
-  color: #111111;
+  color: var(--site-ink);
   margin-bottom: 0.85rem;
   line-height: 1.25;
 }
@@ -149,7 +149,7 @@
 }
 
 .localization-card-desc strong {
-  color: #111111;
+  color: var(--site-ink);
   font-weight: 600;
 }
 
@@ -171,8 +171,8 @@
   align-items: center;
   gap: 0.55rem;
   padding: 0.75rem 1.45rem;
-  background: #d97706;
-  color: #ffffff;
+  background: var(--site-primary);
+  color: var(--site-primary-ink);
   border: none;
   border-radius: 8px;
   font-family: var(--font-sans);
@@ -185,9 +185,9 @@
 }
 
 .lc-primary-btn:hover {
-  background: #f59e0b;
+  background: var(--site-primary-light);
   transform: translateY(-2px);
-  box-shadow: 0 4px 14px rgba(245, 158, 11, 0.35);
+  box-shadow: 0 4px 14px rgba(32, 68, 255, 0.35);
 }
 
 .lc-secondary-btn {
@@ -197,7 +197,7 @@
   padding: 0.75rem 1.25rem;
   background: rgba(0, 0, 0, 0.05);
   border: 1px solid rgba(0, 0, 0, 0.12);
-  color: #111111;
+  color: var(--site-ink);
   border-radius: 8px;
   font-family: var(--font-sans);
   font-size: 0.86rem;
@@ -357,7 +357,7 @@
 .lc-editor-tab.active {
   color: #ffffff;
   background: #1e1e1e;
-  border-top: 2px solid #f59e0b;
+  border-top: 2px solid var(--site-primary);
 }
 
 .lc-tab-badge {
@@ -365,13 +365,13 @@
   border-radius: 4px;
   font-size: 0.65rem;
   font-weight: 700;
-  background: rgba(245, 158, 11, 0.2);
-  color: #fbbf24;
+  background: rgba(200, 255, 0, 0.2);
+  color: var(--site-primary);
 }
 
 .lc-tab-badge.copilot-badge {
-  background: rgba(245, 158, 11, 0.2);
-  color: #fbbf24;
+  background: rgba(200, 255, 0, 0.2);
+  color: var(--site-primary);
 }
 
 .lc-sample-badge-text {
@@ -459,9 +459,9 @@
 /* Flagged Success Highlight in Editor (Copilot AI output) */
 .lc-flagged-success {
   position: relative;
-  background: rgba(245, 158, 11, 0.15);
-  border-bottom: 2px solid #f59e0b;
-  color: #fbbf24;
+  background: rgba(200, 255, 0, 0.16);
+  border-bottom: 2px solid var(--site-primary);
+  color: var(--site-primary);
   font-weight: 600;
   cursor: help;
   padding: 0 3px;
@@ -475,14 +475,14 @@
   left: 50%;
   transform: translateX(-50%);
   background: #181818;
-  color: #fbbf24;
+  color: var(--site-primary);
   padding: 0.4rem 0.75rem;
   border-radius: 6px;
   font-size: 0.75rem;
   font-family: var(--font-sans);
   white-space: nowrap;
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
-  border: 1px solid rgba(245, 158, 11, 0.4);
+  border: 1px solid rgba(200, 255, 0, 0.4);
   z-index: 100;
   pointer-events: none;
 }
@@ -526,8 +526,8 @@
 }
 
 .lc-problem-item.item-success {
-  color: #fbbf24;
-  background: rgba(245, 158, 11, 0.08);
+  color: var(--site-primary);
+  background: rgba(32, 68, 255, 0.08);
 }
 
 .lc-problem-loc {
@@ -556,7 +556,7 @@
 
 .lc-feature-card:hover {
   transform: translateY(-3px);
-  border-color: rgba(245, 158, 11, 0.35);
+  border-color: rgba(32, 68, 255, 0.35);
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
 }
 
@@ -566,7 +566,7 @@
 }
 
 .dark-theme .lc-feature-card:hover {
-  border-color: rgba(245, 158, 11, 0.45);
+  border-color: rgba(200, 255, 0, 0.45);
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
 }
 
@@ -574,8 +574,8 @@
   width: 44px;
   height: 44px;
   border-radius: 10px;
-  background: rgba(245, 158, 11, 0.12);
-  color: #d97706;
+  background: rgba(32, 68, 255, 0.12);
+  color: var(--site-secondary);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -583,15 +583,15 @@
 }
 
 .dark-theme .lc-feature-icon-wrap {
-  background: rgba(245, 158, 11, 0.18);
-  color: #fbbf24;
+  background: rgba(200, 255, 0, 0.16);
+  color: var(--site-primary);
 }
 
 .lc-feature-title {
   font-family: var(--font-wide);
   font-size: 1.05rem;
   font-weight: 700;
-  color: #111111;
+  color: var(--site-ink);
   margin-bottom: 0.5rem;
 }
 
@@ -701,11 +701,11 @@
 }
 
 .lc-commands-table tr.row-ai-feature td {
-  background: rgba(245, 158, 11, 0.02);
+  background: rgba(200, 255, 0, 0.03);
 }
 
 .dark-theme .lc-commands-table tr.row-ai-feature td {
-  background: rgba(245, 158, 11, 0.03);
+  background: rgba(200, 255, 0, 0.04);
 }
 
 .lc-cmd-title-cell {
@@ -713,7 +713,7 @@
   align-items: center;
   gap: 0.5rem;
   font-size: 0.9rem;
-  color: #111111;
+  color: var(--site-ink);
   margin-bottom: 0.25rem;
 }
 
@@ -726,18 +726,18 @@
   align-items: center;
   gap: 0.3rem;
   padding: 0.15rem 0.45rem;
-  background: rgba(245, 158, 11, 0.12);
-  border: 1px solid rgba(245, 158, 11, 0.35);
+  background: rgba(32, 68, 255, 0.12);
+  border: 1px solid rgba(32, 68, 255, 0.35);
   border-radius: 4px;
   font-size: 0.68rem;
   font-weight: 700;
-  color: #d97706;
+  color: var(--site-secondary);
 }
 
 .dark-theme .lc-ai-pill-tag {
-  background: rgba(245, 158, 11, 0.18);
-  border-color: rgba(245, 158, 11, 0.4);
-  color: #fbbf24;
+  background: rgba(200, 255, 0, 0.16);
+  border-color: rgba(200, 255, 0, 0.4);
+  color: var(--site-primary);
 }
 
 .lc-cmd-table-desc {
@@ -757,7 +757,7 @@
   font-family: var(--font-mono);
   font-size: 0.78rem;
   font-weight: 600;
-  color: #111111;
+  color: var(--site-ink);
   background: #ffffff;
   border: 1px solid rgba(0, 0, 0, 0.15);
   border-bottom-width: 2px;
@@ -767,10 +767,10 @@
 }
 
 .dark-theme .lc-kbd {
-  color: #fbbf24;
+  color: var(--site-primary);
   background: #181818;
   border-color: rgba(255, 255, 255, 0.15);
-  border-bottom-color: rgba(245, 158, 11, 0.4);
+  border-bottom-color: rgba(200, 255, 0, 0.4);
 }
 
 .lc-cmd-copy-wrap {
@@ -801,7 +801,7 @@
 
 .lc-mini-copy-btn:hover {
   background: rgba(0, 0, 0, 0.05);
-  color: #111111;
+  color: var(--site-ink);
 }
 
 .dark-theme .lc-mini-copy-btn {
@@ -856,7 +856,7 @@
   font-family: var(--font-wide);
   font-size: 1.05rem;
   font-weight: 700;
-  color: #111111;
+  color: var(--site-ink);
 }
 
 .dark-theme .lc-info-title {
@@ -880,7 +880,7 @@
   font-family: var(--font-mono);
   font-size: 0.82rem;
   font-weight: 700;
-  color: #d97706;
+  color: var(--site-secondary);
   margin-bottom: 0.25rem;
   display: flex;
   align-items: center;
@@ -888,7 +888,7 @@
 }
 
 .dark-theme .lc-cmd-name {
-  color: #fbbf24;
+  color: var(--site-primary);
 }
 
 .lc-cmd-desc {
@@ -954,18 +954,18 @@
   font-family: var(--font-mono);
   font-size: 0.72rem;
   font-weight: 700;
-  color: #d97706;
+  color: var(--site-secondary);
   margin-bottom: 0.4rem;
 }
 
 .dark-theme .lc-opt-num {
-  color: #fbbf24;
+  color: var(--site-primary);
 }
 
 .lc-opt-title {
   font-weight: 700;
   font-size: 0.95rem;
-  color: #111111;
+  color: var(--site-ink);
   margin-bottom: 0.4rem;
 }
 
@@ -994,7 +994,7 @@
   border-radius: 6px;
   font-family: var(--font-mono);
   font-size: 0.78rem;
-  color: #fbbf24;
+  color: var(--site-primary);
   border: 1px solid rgba(255, 255, 255, 0.1);
   cursor: pointer;
   margin-top: auto;
@@ -1019,5 +1019,5 @@
 
 .lc-copy-snippet:hover {
   background: #222222;
-  border-color: rgba(245, 158, 11, 0.4);
+  border-color: rgba(200, 255, 0, 0.4);
 }

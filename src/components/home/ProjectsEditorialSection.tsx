@@ -47,7 +47,23 @@ export default function ProjectsEditorialSection({
     [featuredRepos, contributedRepos, otherRepos]
   );
 
-  const topRepos = useMemo(() => allRepos.slice(0, 3), [allRepos]);
+  const topRepos = useMemo(() => {
+    const pinnedOrder = ['git-tulkun', 'bytesift', 'teqniqks'];
+    const pinned: AllProjectsRepoEntry[] = [];
+    for (const target of pinnedOrder) {
+      const match = allRepos.find(
+        (repo) => repo.name.toLowerCase() === target.toLowerCase()
+      );
+      if (match) pinned.push(match);
+    }
+    for (const repo of allRepos) {
+      if (pinned.length >= 3) break;
+      if (!pinned.some((p) => p.name === repo.name)) {
+        pinned.push(repo);
+      }
+    }
+    return pinned;
+  }, [allRepos]);
 
   const openAt = (idx: number) => {
     setSelectedIndex(idx);

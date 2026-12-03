@@ -23,23 +23,53 @@ const HIGHLIGHT_PHRASES = [
   'fantastic eye for aesthetics and storytelling',
 ];
 
-const HIGHLIGHT_REGEX = new RegExp(
-  `(${HIGHLIGHT_PHRASES.map((p) =>
-    p.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
-  ).join('|')})`,
-  'gi'
-);
+function escapeRegExp(value: string): string {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
 
-function renderHighlightedQuote(text: string): ReactNode[] {
-  return text.split(HIGHLIGHT_REGEX).map((part, idx) =>
+function highlightPlainSegment(
+  segment: string,
+  phrases: string[],
+  keyPrefix: string
+): ReactNode[] {
+  if (phrases.length === 0) return [segment];
+  const regex = new RegExp(`(${phrases.map(escapeRegExp).join('|')})`, 'gi');
+  return segment.split(regex).map((part, idx) =>
     idx % 2 === 1 ? (
-      <mark key={idx} className="cluster-highlight">
+      <mark key={`${keyPrefix}-${idx}`} className="cluster-highlight">
         {part}
       </mark>
     ) : (
       part
     )
   );
+}
+
+/**
+ * Highlights both inline `==phrase==` markers and any configured
+ * per-testimonial or built-in highlight phrases.
+ */
+function renderHighlightedQuote(
+  text: string,
+  customHighlights?: string[]
+): ReactNode[] {
+  const activePhrases = [
+    ...(customHighlights?.map((p) => p.trim()).filter(Boolean) ?? []),
+    ...HIGHLIGHT_PHRASES,
+  ];
+
+  // Support inline ==highlight== syntax directly inside testimonial text
+  const inlineParts = text.split(/(==.+?==)/g);
+  return inlineParts.flatMap((part, idx) => {
+    if (part.startsWith('==') && part.endsWith('==') && part.length > 4) {
+      return (
+        <mark key={`inline-${idx}`} className="cluster-highlight">
+          {part.slice(2, -2)}
+        </mark>
+      );
+    }
+    return highlightPlainSegment(part, activePhrases, `seg-${idx}`);
+  });
 }
 
 interface TestimonialsMarqueeProps {
@@ -258,7 +288,7 @@ export default function TestimonialsMarquee({
                   </button>
 
                   <p className="cluster-node__popover-quote">
-                    &ldquo;{renderHighlightedQuote(activeItem.text)}&rdquo;
+                    &ldquo;{renderHighlightedQuote(activeItem.text, activeItem.highlights)}&rdquo;
                   </p>
 
                   <div className="cluster-node__popover-author">
