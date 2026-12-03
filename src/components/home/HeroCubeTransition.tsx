@@ -20,14 +20,15 @@ export default function HeroCubeTransition({
   });
 
   const [isSecondFaceActive, setIsSecondFaceActive] = useState(false);
+  const [isSettled, setIsSettled] = useState(false);
 
   // Cube rotates +90deg on X axis as user scrolls through runway, rolling bottom face up
   const cubeTransform = useTransform(
     smoothProgress,
     (p) => `translateZ(-50dvh) rotateX(${(p * 90).toFixed(3)}deg)`
   );
-  const frontOpacity = useTransform(smoothProgress, [0, 0.72, 0.96], [1, 0.85, 0]);
-  const bottomOpacity = useTransform(smoothProgress, [0.05, 0.35, 1], [0.25, 0.92, 1]);
+  const frontOpacity = useTransform(smoothProgress, [0, 0.72, 0.94], [1, 0.85, 0]);
+  const bottomOpacity = useTransform(smoothProgress, [0.05, 0.35, 0.94], [0.25, 0.92, 1]);
 
   useEffect(() => {
     const runwayEl = runwayRef.current;
@@ -36,7 +37,11 @@ export default function HeroCubeTransition({
     const prefersReduced =
       typeof window !== 'undefined' &&
       window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReduced) return;
+    if (prefersReduced) {
+      setIsSecondFaceActive(true);
+      setIsSettled(true);
+      return;
+    }
 
     const scrollContainer =
       runwayEl.closest<HTMLElement>('.scroll-container') ??
@@ -53,8 +58,10 @@ export default function HeroCubeTransition({
       const p = scrolled / totalTravel;
       rawProgress.set(p);
 
-      const secondActive = p >= 0.5;
+      const secondActive = p >= 0.45;
+      const settled = p >= 0.92;
       setIsSecondFaceActive((prev) => (prev !== secondActive ? secondActive : prev));
+      setIsSettled((prev) => (prev !== settled ? settled : prev));
     };
 
     const onScroll = () => {
@@ -81,14 +88,14 @@ export default function HeroCubeTransition({
       <div className="hero-cube-sticky">
         <div className="hero-cube-viewport">
           <motion.div
-            className="hero-cube-box"
-            style={{ transform: cubeTransform }}
+            className={`hero-cube-box ${isSettled ? 'is-settled' : ''}`}
+            style={{ transform: isSettled ? 'none' : cubeTransform }}
           >
             {/* Front Face: Hero Section */}
             <motion.div
               className={`hero-cube-face hero-cube-face--front ${
                 !isSecondFaceActive ? 'is-interactive' : ''
-              }`}
+              } ${isSettled ? 'is-settled' : ''}`}
               style={{ opacity: frontOpacity }}
             >
               {frontFace}
@@ -98,8 +105,8 @@ export default function HeroCubeTransition({
             <motion.div
               className={`hero-cube-face hero-cube-face--bottom ${
                 isSecondFaceActive ? 'is-interactive' : ''
-              }`}
-              style={{ opacity: bottomOpacity }}
+              } ${isSettled ? 'is-settled' : ''}`}
+              style={{ opacity: isSettled ? 1 : bottomOpacity }}
             >
               {bottomFace}
             </motion.div>

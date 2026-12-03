@@ -143,6 +143,7 @@
 .dev-ribbon__node {
   cursor: pointer;
   outline: none;
+  pointer-events: bounding-box;
 }
 
 .dev-ribbon__present-badge {

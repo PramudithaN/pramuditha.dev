@@ -48,6 +48,21 @@
   pointer-events: auto;
 }
 
+.hero-cube-box.is-settled {
+  transform: none !important;
+  transform-style: flat;
+}
+
+.hero-cube-face--front.is-settled {
+  display: none;
+}
+
+.hero-cube-face--bottom.is-settled {
+  transform: none;
+  z-index: 10;
+  pointer-events: auto;
+}
+
 .hero-cube-face--front {
   transform: rotateX(0deg) translateZ(50dvh);
   background: #0a0a0b;
