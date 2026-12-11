@@ -95,40 +95,6 @@
     scale(1.06);
 }
 
-@media (min-width: 769px) and (min-aspect-ratio: 1/1) {
-  .hero-poster-backdrop {
-    background: radial-gradient(
-      ellipse 56% 68% at 50% 48%,
-      rgba(26, 33, 46, 0.42) 0%,
-      rgba(16, 20, 28, 0.2) 48%,
-      transparent 78%
-    );
-  }
-
-  .hero-poster-backdrop__img {
-    width: min(100%, 78dvh);
-    height: 100%;
-    margin: 0 auto;
-    display: block;
-    object-fit: cover;
-    object-position: center 12%;
-    -webkit-mask-image: radial-gradient(
-      ellipse 49% 56% at 50% 48%,
-      #000 40%,
-      rgba(0, 0, 0, 0.72) 64%,
-      rgba(0, 0, 0, 0.22) 84%,
-      transparent 100%
-    );
-    mask-image: radial-gradient(
-      ellipse 49% 56% at 50% 48%,
-      #000 40%,
-      rgba(0, 0, 0, 0.72) 64%,
-      rgba(0, 0, 0, 0.22) 84%,
-      transparent 100%
-    );
-  }
-}
-
 /* Theme Color-Grade Mist & Dark Top Vignette (Opposite Background Depth) */
 .hero-poster-backdrop__tint {
   position: absolute;
