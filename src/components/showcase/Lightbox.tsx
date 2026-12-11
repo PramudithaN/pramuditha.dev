@@ -4,6 +4,7 @@ import { motion } from 'motion/react';
 import { ChevronLeft, ChevronRight, X } from 'lucide-react';
 import { springs } from '../../constants/motion';
 import ReactingGridLoader from '../common/ReactingGridLoader';
+import './lightbox.css';
 
 export interface GalleryImage {
   src: string;

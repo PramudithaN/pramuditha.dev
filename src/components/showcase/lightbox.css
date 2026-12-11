@@ -1,0 +1,191 @@
+/* ==========================================================================
+   Floating Glass Card Lightbox with Blurred Backdrop
+   ========================================================================== */
+
+.gfx-lightbox-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+  background: rgba(10, 10, 11, 0.72);
+  -webkit-backdrop-filter: blur(26px) saturate(140%);
+  backdrop-filter: blur(26px) saturate(140%);
+}
+
+.gfx-lightbox-card {
+  position: relative;
+  width: min(430px, 92vw);
+  height: min(610px, 86dvh);
+  border-radius: 22px;
+  overflow: hidden;
+  background: #0a0a0b;
+  border: 1px solid rgba(244, 244, 242, 0.18);
+  box-shadow: 0 36px 90px rgba(0, 0, 0, 0.75);
+  display: flex;
+  flex-direction: column;
+}
+
+.gfx-lightbox-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 4;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid rgba(244, 244, 242, 0.25);
+  background: rgba(10, 10, 11, 0.62);
+  color: #f4f4f2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.gfx-lightbox-close:hover {
+  background: #c8ff00;
+  border-color: #c8ff00;
+  color: #0a0a0b;
+}
+
+.gfx-lightbox-media {
+  position: relative;
+  flex: 1 1 auto;
+  width: 100%;
+  height: 100%;
+  background: #0a0a0b;
+}
+
+.gfx-lightbox-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.gfx-lightbox-img.is-ready {
+  opacity: 1;
+}
+
+.gfx-lightbox-overlay {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 3;
+  padding: 2.5rem 1.35rem 1.35rem;
+  background: linear-gradient(
+    180deg,
+    rgba(10, 10, 11, 0) 0%,
+    rgba(10, 10, 11, 0.78) 42%,
+    rgba(10, 10, 11, 0.96) 100%
+  );
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  color: #f4f4f2;
+}
+
+.gfx-lightbox-dots {
+  display: flex;
+  justify-content: center;
+  gap: 5px;
+  margin-bottom: 0.75rem;
+}
+
+.gfx-lightbox-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(244, 244, 242, 0.4);
+  transition: width 0.2s ease, background-color 0.2s ease;
+}
+
+.gfx-lightbox-dot.is-active {
+  width: 16px;
+  background: #c8ff00;
+}
+
+.gfx-lightbox-title {
+  margin: 0 0 0.25rem;
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #f4f4f2;
+}
+
+.gfx-lightbox-meta {
+  margin: 0 0 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--font-mono, monospace);
+  font-size: 0.7rem;
+  color: rgba(244, 244, 242, 0.74);
+}
+
+.gfx-lightbox-sep {
+  opacity: 0.4;
+}
+
+.gfx-lightbox-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.gfx-lightbox-nav-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.45rem 0.65rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #f4f4f2;
+  font-family: var(--font-mono, monospace);
+  font-size: 0.74rem;
+  font-weight: 700;
+}
+
+.gfx-lightbox-nav-pill button {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #f4f4f2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.gfx-lightbox-nav-pill button:hover {
+  color: #c8ff00;
+}
+
+.gfx-lightbox-cta {
+  flex: 1 1 auto;
+  height: 40px;
+  border-radius: 999px;
+  border: 0;
+  background: #f4f4f2;
+  color: #0a0a0b;
+  font-family: var(--font-display, 'Plus Jakarta Sans', system-ui, sans-serif);
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.gfx-lightbox-cta:hover {
+  background: #c8ff00;
+  transform: translateY(-1px);
+}
