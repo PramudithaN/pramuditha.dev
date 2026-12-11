@@ -19,17 +19,7 @@ export default function HeroSection({
   onNavigate,
 }: HeroSectionProps) {
   const [isVisible, setIsVisible] = useState(false);
-  const [needsGyroPermission, setNeedsGyroPermission] = useState<boolean>(() => {
-    if (typeof window === 'undefined') return false;
-    const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-    if (reducedMotion) return false;
-    const DeviceOrientCtor = window.DeviceOrientationEvent as unknown as
-      | DeviceOrientationEventWithPermission
-      | undefined;
-    return typeof DeviceOrientCtor?.requestPermission === 'function';
-  });
   const sectionRef = useRef<HTMLElement>(null);
-  const requestGyroRef = useRef<(() => void) | null>(null);
 
   useEffect(() => {
     const rafId = window.requestAnimationFrame(() => {
@@ -141,20 +131,17 @@ export default function HeroSection({
             if (res === 'granted') {
               attachGyro();
             }
-            setNeedsGyroPermission(false);
             removeGestureListeners();
           })
           .catch(() => {
             // Keep listeners active if WebKit rejected a non-gesture event,
-            // so a direct tap on "Enable Motion" or next click can still succeed.
+            // so a subsequent user gesture can still succeed.
             isRequesting = false;
           });
       } catch {
         isRequesting = false;
       }
     };
-
-    requestGyroRef.current = requestGyroPermission;
 
     sectionEl.addEventListener('pointermove', handlePointerMove, { passive: true });
     sectionEl.addEventListener('pointerleave', handlePointerLeave, { passive: true });
@@ -165,7 +152,6 @@ export default function HeroSection({
 
     return () => {
       if (rafId) window.cancelAnimationFrame(rafId);
-      requestGyroRef.current = null;
       sectionEl.removeEventListener('pointermove', handlePointerMove);
       sectionEl.removeEventListener('pointerleave', handlePointerLeave);
       window.removeEventListener('deviceorientation', handleOrientation, true);
@@ -273,16 +259,6 @@ export default function HeroSection({
             <span className="hero-poster-footer__brand">
               <strong>PRAMUDITHA</strong>.dev
             </span>
-            {needsGyroPermission && (
-              <button
-                type="button"
-                className="hero-poster-btn hero-poster-btn--dark"
-                onClick={() => requestGyroRef.current?.()}
-                aria-label="Enable motion parallax"
-              >
-                Enable Motion
-              </button>
-            )}
             <span className="hero-poster-footer__tag">Engineering</span>
           </div>
         </div>

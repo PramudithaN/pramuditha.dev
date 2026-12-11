@@ -24,14 +24,28 @@ export type {
 
 export const defaultLogicExperience: ExperienceItem[] = [
   {
+    id: "exp-0",
+    company: "LOLC Technologies",
+    role: "Fusion X Team - Fullstack Developer",
+    title: "Software Engineer",
+    duration: "2024 - Present",
+    tech: ["React", "TypeScript", "Spring Boot", "Redux", "Ant Design (AntD)", "ArgoCD", "Jenkins", "Git"],
+    accomplishments: [
+      "Engineering resilient core banking and enterprise lending systems across React, TypeScript, and Spring Boot APIs.",
+      "Architecting modular frontend workflows with Redux, React Hooks, and Ant Design (AntD).",
+      "Managing QA, UAT, and Production deployments via Jenkins and ArgoCD CI/CD pipelines.",
+      "Enforcing RBAC security, screen permissions, and parameterized API hardening."
+    ]
+  },
+  {
     id: "exp-1",
     company: "LOLC Technologies",
     role: "Fusion X Team - Fullstack Developer",
     title: "Associate Software Engineer",
-    duration: "2023 - Present",
+    duration: "2023 - 2024",
     tech: ["React", "TypeScript", "Redux", "Ant Design (AntD)", "Figma", "Spring Boot", "Jenkins", "ArgoCD", "Git"],
     accomplishments: [
-      "Working on software development in a hybrid environment.",
+      "Worked on software development in a hybrid environment.",
       "Mastered React and TypeScript, with a deep understanding of React Hooks and Forms.",
       "Worked with state management using Redux for efficient data handling.",
       "Gained experience in Ant Design (AntD) for building modern UI components.",
@@ -386,10 +400,10 @@ export function getStoredContent(): PortfolioContent {
     const parsed = JSON.parse(raw);
     const reels = Array.isArray(parsed.videoReels) ? parsed.videoReels : defaultVideoReels;
     const rawLogicExp = Array.isArray(parsed.logicExperience) ? parsed.logicExperience : defaultLogicExperience;
-    const logicExperience = rawLogicExp.map((exp: ExperienceItem) => {
+    let logicExperience = rawLogicExp.map((exp: ExperienceItem) => {
       let updated = exp;
-      if (updated.id === 'exp-1' && (updated.duration === '2024 - Present' || updated.duration === '2024 – Present')) {
-        updated = { ...updated, duration: '2023 - Present' };
+      if (updated.id === 'exp-1' && (updated.duration === '2023 - Present' || updated.duration === '2023 – Present')) {
+        updated = { ...updated, duration: '2023 - 2024' };
       }
       if (updated.id === 'exp-2' && (updated.duration === 'Mar 2022 - Oct 2024' || updated.duration === 'Mar 2022 – Oct 2024' || updated.duration === '2022 - 2023')) {
         updated = { ...updated, duration: 'Mar 2022 - Oct 2023' };
@@ -399,6 +413,9 @@ export function getStoredContent(): PortfolioContent {
       }
       return updated;
     });
+    if (!logicExperience.some((exp: ExperienceItem) => exp.id === 'exp-0' || exp.title === 'Software Engineer')) {
+      logicExperience = [defaultLogicExperience[0], ...logicExperience];
+    }
 
     return {
       logicTestimonials: Array.isArray(parsed.logicTestimonials) ? parsed.logicTestimonials : defaultLogicTestimonials,

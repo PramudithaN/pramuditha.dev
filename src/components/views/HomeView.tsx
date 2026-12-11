@@ -56,12 +56,56 @@ export default function HomeView({
 
     let rafId = 0;
     let snapTimer: number | undefined;
+    let cooldownTimer: number | undefined;
     let isAutoSnapping = false;
+    let isHeroTransitioning = false;
+    let heroCooldown = false;
+    let touchStartY = 0;
+    let touchStartX = 0;
+
+    const getHeroTransitionTarget = (): number => {
+      const runway = contentEl.querySelector<HTMLElement>('.hero-cube-runway');
+      const vh = scrollContainer.clientHeight || window.innerHeight || 1;
+      if (!runway) return vh;
+      const containerTop = scrollContainer.getBoundingClientRect().top;
+      const runwayTop = runway.getBoundingClientRect().top - containerTop + scrollContainer.scrollTop;
+      return Math.max(0, Math.round(runwayTop + Math.max(0, runway.offsetHeight - vh)));
+    };
+
+    const startHeroTransition = (targetTop: number) => {
+      if (isHeroTransitioning) return;
+      if (snapTimer !== undefined) {
+        window.clearTimeout(snapTimer);
+        snapTimer = undefined;
+      }
+      if (cooldownTimer !== undefined) {
+        window.clearTimeout(cooldownTimer);
+        cooldownTimer = undefined;
+      }
+
+      isHeroTransitioning = true;
+      isAutoSnapping = true;
+      heroCooldown = true;
+
+      lenis.scrollTo(targetTop, {
+        lock: true,
+        duration: 1.2,
+        easing: (t) => 1 - Math.pow(1 - t, 3.5),
+        onComplete: () => {
+          isHeroTransitioning = false;
+          isAutoSnapping = false;
+          cooldownTimer = window.setTimeout(() => {
+            heroCooldown = false;
+            cooldownTimer = undefined;
+          }, 320);
+        },
+      });
+    };
 
     const getSnapTargets = (): number[] => {
       const containerTop = scrollContainer.getBoundingClientRect().top;
       const currentScroll = scrollContainer.scrollTop;
-      const targets: number[] = [0];
+      const targets: number[] = [0, getHeroTransitionTarget()];
 
       const sections = contentEl.querySelectorAll<HTMLElement>(
         ':scope > section, :scope > footer'
@@ -78,9 +122,10 @@ export default function HomeView({
       if (snapTimer !== undefined) {
         window.clearTimeout(snapTimer);
       }
-      if (isAutoSnapping) return;
+      if (isAutoSnapping || isHeroTransitioning) return;
 
       snapTimer = window.setTimeout(() => {
+        if (isHeroTransitioning) return;
         if (Math.abs(lenis.velocity) > 0.35) {
           scheduleMagneticSnap();
           return;
@@ -113,8 +158,75 @@ export default function HomeView({
       }, 150);
     };
 
+    const canBottomFaceScrollUp = (): boolean => {
+      const bottomFace = contentEl.querySelector<HTMLElement>('.hero-cube-face--bottom');
+      return Boolean(bottomFace && bottomFace.scrollTop > 2);
+    };
+
+    const handleDirectionInput = (deltaY: number, event: Event): boolean => {
+      if (isHeroTransitioning || heroCooldown) {
+        event.preventDefault();
+        event.stopPropagation();
+        return true;
+      }
+
+      const current = scrollContainer.scrollTop;
+      const secondTop = getHeroTransitionTarget();
+      if (secondTop <= 0) return false;
+
+      // Scrolling down from Hero or mid-transition -> smoothly settle on 2nd section
+      if (deltaY > 0 && current < secondTop - 2) {
+        event.preventDefault();
+        event.stopPropagation();
+        startHeroTransition(secondTop);
+        return true;
+      }
+
+      // Scrolling up from 2nd section or mid-transition -> smoothly return to Hero
+      if (deltaY < 0 && current > 2 && current <= secondTop + 6) {
+        if (current >= secondTop - 6 && canBottomFaceScrollUp()) {
+          return false;
+        }
+        event.preventDefault();
+        event.stopPropagation();
+        startHeroTransition(0);
+        return true;
+      }
+
+      return false;
+    };
+
+    const onWheelCapture = (e: WheelEvent) => {
+      if (Math.abs(e.deltaY) < 1) return;
+      handleDirectionInput(e.deltaY, e);
+    };
+
+    const onTouchStartCapture = (e: TouchEvent) => {
+      if (e.touches.length !== 1) return;
+      touchStartY = e.touches[0].clientY;
+      touchStartX = e.touches[0].clientX;
+    };
+
+    const onTouchMoveCapture = (e: TouchEvent) => {
+      if (e.touches.length !== 1) return;
+      const dy = touchStartY - e.touches[0].clientY;
+      const dx = touchStartX - e.touches[0].clientX;
+      if (Math.abs(dy) < 10 || Math.abs(dy) < Math.abs(dx)) {
+        if (isHeroTransitioning || heroCooldown) {
+          e.preventDefault();
+          e.stopPropagation();
+        }
+        return;
+      }
+      handleDirectionInput(dy, e);
+    };
+
+    scrollContainer.addEventListener('wheel', onWheelCapture, { passive: false, capture: true });
+    scrollContainer.addEventListener('touchstart', onTouchStartCapture, { passive: true, capture: true });
+    scrollContainer.addEventListener('touchmove', onTouchMoveCapture, { passive: false, capture: true });
+
     lenis.on('scroll', () => {
-      if (!isAutoSnapping) {
+      if (!isAutoSnapping && !isHeroTransitioning) {
         scheduleMagneticSnap();
       }
     });
@@ -127,7 +239,11 @@ export default function HomeView({
 
     return () => {
       if (snapTimer !== undefined) window.clearTimeout(snapTimer);
+      if (cooldownTimer !== undefined) window.clearTimeout(cooldownTimer);
       if (rafId) window.cancelAnimationFrame(rafId);
+      scrollContainer.removeEventListener('wheel', onWheelCapture, { capture: true });
+      scrollContainer.removeEventListener('touchstart', onTouchStartCapture, { capture: true });
+      scrollContainer.removeEventListener('touchmove', onTouchMoveCapture, { capture: true });
       scrollContainer.classList.remove('home-morph-active');
       lenis.destroy();
     };

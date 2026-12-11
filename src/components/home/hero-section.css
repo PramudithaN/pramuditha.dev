@@ -95,6 +95,40 @@
     scale(1.06);
 }
 
+@media (min-width: 769px) and (min-aspect-ratio: 1/1) {
+  .hero-poster-backdrop {
+    background: radial-gradient(
+      ellipse 56% 68% at 50% 48%,
+      rgba(26, 33, 46, 0.42) 0%,
+      rgba(16, 20, 28, 0.2) 48%,
+      transparent 78%
+    );
+  }
+
+  .hero-poster-backdrop__img {
+    width: min(100%, 78dvh);
+    height: 100%;
+    margin: 0 auto;
+    display: block;
+    object-fit: cover;
+    object-position: center 12%;
+    -webkit-mask-image: radial-gradient(
+      ellipse 49% 56% at 50% 48%,
+      #000 40%,
+      rgba(0, 0, 0, 0.72) 64%,
+      rgba(0, 0, 0, 0.22) 84%,
+      transparent 100%
+    );
+    mask-image: radial-gradient(
+      ellipse 49% 56% at 50% 48%,
+      #000 40%,
+      rgba(0, 0, 0, 0.72) 64%,
+      rgba(0, 0, 0, 0.22) 84%,
+      transparent 100%
+    );
+  }
+}
+
 /* Theme Color-Grade Mist & Dark Top Vignette (Opposite Background Depth) */
 .hero-poster-backdrop__tint {
   position: absolute;
@@ -441,6 +475,36 @@
   }
   50% {
     transform: translateY(3px);
+  }
+}
+
+@media (min-width: 769px) and (min-aspect-ratio: 1/1) {
+  .hero-poster-bio {
+    max-width: clamp(200px, 16vw, 250px);
+    font-size: clamp(0.86rem, 1.02vw, 1rem);
+    line-height: 1.34;
+  }
+
+  .hero-poster-brand {
+    font-size: clamp(3.5rem, 6.2vw, 5.65rem);
+  }
+
+  .hero-poster-actions {
+    margin-top: 1.5rem;
+    gap: 0.65rem;
+  }
+
+  .hero-poster-btn {
+    padding: 0.52rem 1.1rem;
+    font-size: 0.8rem;
+  }
+
+  .hero-poster-footer {
+    right: clamp(6.25rem, 8vw, 7.5rem);
+  }
+
+  .hero-swipe-cue {
+    bottom: clamp(1.4rem, 3.5vh, 2.4rem);
   }
 }
 

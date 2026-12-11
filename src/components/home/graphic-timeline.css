@@ -50,11 +50,11 @@
 
 .designer-spread__year {
   margin: 0;
-  font-family: var(--font-serif, 'Instrument Serif', Georgia, serif);
-  font-size: clamp(3.6rem, 8.5vw, 6.2rem);
-  font-weight: 400;
-  line-height: 0.88;
-  letter-spacing: -0.02em;
+  font-family: var(--font-display, 'Plus Jakarta Sans', system-ui, sans-serif);
+  font-size: clamp(3.2rem, 7.2vw, 5.25rem);
+  font-weight: 800;
+  line-height: 0.92;
+  letter-spacing: -0.04em;
   color: #2044ff;
   animation: spreadFadeIn 0.35s cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -93,11 +93,11 @@
 
 .designer-spread__title {
   margin: 0;
-  font-family: var(--font-serif, 'Instrument Serif', Georgia, serif);
-  font-style: italic;
-  font-weight: 400;
-  font-size: clamp(1.9rem, 3.6vw, 2.75rem);
-  line-height: 1.05;
+  font-family: var(--font-display, 'Plus Jakarta Sans', system-ui, sans-serif);
+  font-weight: 700;
+  font-size: clamp(1.75rem, 3.2vw, 2.45rem);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
   color: #0a0a0b;
 }
 
@@ -121,11 +121,11 @@
 
 .designer-spread__desc {
   margin: 0;
-  font-family: var(--font-serif, 'Instrument Serif', Georgia, serif);
-  font-size: clamp(1.02rem, 1.4vw, 1.18rem);
-  line-height: 1.48;
+  font-family: var(--font-display, 'Plus Jakarta Sans', system-ui, sans-serif);
+  font-size: clamp(0.92rem, 1.15vw, 1rem);
+  line-height: 1.55;
   color: #2e2e32;
-  max-width: 34ch;
+  max-width: 40ch;
 }
 
 .designer-spread__nav {

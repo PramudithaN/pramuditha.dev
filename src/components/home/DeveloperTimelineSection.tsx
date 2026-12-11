@@ -38,7 +38,7 @@ const RIBBON_MILESTONES: readonly RibbonMilestone[] = [
   },
   {
     id: 'associate-2023',
-    year: '2023',
+    year: '2023 - 2024',
     shortTitle: 'Associate SE',
     role: 'Associate Software Engineer',
     org: 'LOLC Technologies · Fusion X',
@@ -46,27 +46,13 @@ const RIBBON_MILESTONES: readonly RibbonMilestone[] = [
       'Promoted to Associate Software Engineer on the Fusion X Team, delivering modular enterprise banking interfaces with React, Redux, and Ant Design alongside Jenkins CI/CD.',
     stack: ['React', 'Redux', 'Ant Design', 'Jenkins'],
     isPresent: false,
-    x: 615,
-    y: 232,
-    labelPos: 'top',
-  },
-  {
-    id: 'freelance-2023',
-    year: '2023 - Present',
-    shortTitle: 'Freelance Dev',
-    role: 'Freelance Full-Stack & Visual Developer',
-    org: 'Independent · Global Clients',
-    description:
-      'Designing and engineering custom web platforms, AI/ML portals, 3D desktop experiences, and high-contrast editorial brand systems for clients.',
-    stack: ['React', 'TypeScript', 'FastAPI', 'Supabase', 'Three.js'],
-    isPresent: true,
-    x: 615,
-    y: 232,
+    x: 770,
+    y: 184,
     labelPos: 'bottom',
   },
   {
-    id: 'se-2025',
-    year: '2025 - Present',
+    id: 'se-2024',
+    year: '2024 - Present',
     shortTitle: 'Software Eng',
     role: 'Software Engineer',
     org: 'LOLC Technologies · Fusion X',
@@ -92,10 +78,10 @@ const RIBBON_ANCHORS: ReadonlyArray<{
   y: number;
   labelPos: 'top' | 'bottom';
 }> = [
-  { x: 345, y: 334, labelPos: 'bottom' },
-  { x: 615, y: 232, labelPos: 'top' },
-  { x: 770, y: 184, labelPos: 'bottom' },
-  { x: 970, y: 92, labelPos: 'top' },
+  { x: 345, y: 348, labelPos: 'bottom' },
+  { x: 545, y: 270, labelPos: 'top' },
+  { x: 785, y: 190, labelPos: 'bottom' },
+  { x: 965, y: 102, labelPos: 'top' },
 ];
 
 function getAnchorForIndex(idx: number, total: number) {
@@ -151,7 +137,7 @@ export default function DeveloperTimelineSection({
     [experiences]
   );
   const [activeId, setActiveId] = useState<string>(
-    () => milestones[milestones.length - 1]?.id ?? 'se-2025'
+    () => milestones[milestones.length - 1]?.id ?? 'se-2024'
   );
   const activeMilestone =
     milestones.find((m) => m.id === activeId) ??
@@ -215,22 +201,22 @@ export default function DeveloperTimelineSection({
               </linearGradient>
             </defs>
 
-            {/* Soft Directional Cast Shadow (Slimmer Start -> Wider End Pointer) */}
+            {/* Soft Directional Cast Shadow (Slimmer Start -> Sleek Arrowhead) */}
             <path
-              d="M 16 326 L 228 326 C 272 326, 292 350, 335 350 C 415 350, 470 268, 550 268 C 635 268, 688 184, 770 184 C 855 184, 912 100, 990 98 L 1084 114 L 1048 160 C 984 150, 918 228, 770 228 C 688 228, 635 306, 550 306 C 470 306, 415 380, 335 380 C 292 380, 272 350, 228 350 L 16 350 Z"
+              d="M 16 326 L 228 326 C 272 326, 292 350, 335 350 C 415 350, 470 268, 550 268 C 635 268, 688 184, 770 184 C 855 184, 912 100, 996 98 L 986 74 L 1094 108 L 1004 166 L 1012 140 C 938 144, 892 228, 770 228 C 688 228, 635 306, 550 306 C 470 306, 415 380, 335 380 C 292 380, 272 350, 228 350 L 16 350 Z"
               fill="rgba(10, 10, 11, 0.22)"
               filter="url(#ribbonShadow)"
             />
 
-            {/* Main Seamless Sculptural 3D Ribbon Body (Slim 22px Start -> Wide 58px End Pointer) */}
+            {/* Main Seamless Sculptural 3D Ribbon Body (Slim 22px Start -> Sculpted Arrowhead) */}
             <path
-              d="M 0 314 L 228 314 C 272 314, 292 336, 335 336 C 415 336, 470 254, 550 254 C 635 254, 688 170, 770 170 C 855 170, 912 86, 990 84 L 1094 102 L 1048 148 C 984 138, 918 214, 770 214 C 688 214, 635 292, 550 292 C 470 292, 415 364, 335 364 C 292 364, 272 336, 228 336 L 0 336 Z"
+              d="M 0 314 L 228 314 C 272 314, 292 336, 335 336 C 415 336, 470 254, 550 254 C 635 254, 688 170, 770 170 C 855 170, 912 86, 996 86 L 984 62 L 1098 96 L 1004 156 L 1010 130 C 936 134, 892 214, 770 214 C 688 214, 635 292, 550 292 C 470 292, 415 364, 335 364 C 292 364, 272 336, 228 336 L 0 336 Z"
               fill="url(#ribbonFront)"
             />
 
             {/* Subtle 3D Bottom Bevel Edge */}
             <path
-              d="M 0 335 L 228 335 C 272 335, 292 363, 335 363 C 415 363, 470 291, 550 291 C 635 291, 688 213, 770 213 C 918 213, 984 137, 1048 147"
+              d="M 0 335 L 228 335 C 272 335, 292 363, 335 363 C 415 363, 470 291, 550 291 C 635 291, 688 213, 770 213 C 892 213, 936 133, 1010 129"
               fill="none"
               stroke="rgba(0, 0, 0, 0.55)"
               strokeWidth="4"
@@ -239,19 +225,19 @@ export default function DeveloperTimelineSection({
 
             {/* Crisp Luminous Top Rim Highlight */}
             <path
-              d="M 0 315 L 228 315 C 272 315, 292 337, 335 337 C 415 337, 470 255, 550 255 C 635 255, 688 171, 770 171 C 855 171, 912 87, 990 85 L 1092 102"
+              d="M 0 315 L 228 315 C 272 315, 292 337, 335 337 C 415 337, 470 255, 550 255 C 635 255, 688 171, 770 171 C 855 171, 912 87, 996 87"
               fill="none"
               stroke="url(#ribbonRim)"
               strokeWidth="2.4"
               strokeLinecap="round"
             />
 
-            {/* Sculpted Arrow Pointer Accent at End Tip */}
+            {/* Sculpted Arrowhead Leading Edge Accent */}
             <path
-              d="M 1068 97 L 1094 102 L 1064 132"
+              d="M 984 62 L 1098 96 L 1004 156"
               fill="none"
               stroke="#c8ff00"
-              strokeWidth="2.5"
+              strokeWidth="2.6"
               strokeLinecap="round"
               strokeLinejoin="round"
             />
@@ -269,7 +255,17 @@ export default function DeveloperTimelineSection({
               const isShared2023 = false;
               const stemTop = isBottom ? nodeY + 26 : nodeY - 6;
               const stemBottom = 434;
-              const labelY = isBottom ? nodeY + 56 : nodeY - 36;
+              const labelX =
+                !isBottom && m.x < 900
+                  ? m.x - 24
+                  : isBottom && m.x > 400
+                    ? m.x + 24
+                    : m.x;
+              const labelY = isBottom
+                ? Math.min(394, nodeY + 84)
+                : m.x < 900
+                  ? nodeY - 58
+                  : nodeY - 40;
               const showBaselineYear = true;
               const baselineYearText = m.year;
 
@@ -369,7 +365,7 @@ export default function DeveloperTimelineSection({
 
                   {/* Short Role Title */}
                   <text
-                    x={m.x}
+                    x={labelX}
                     y={labelY}
                     textAnchor="middle"
                     className={`dev-ribbon__metric ${
