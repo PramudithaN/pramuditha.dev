@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { ArrowLeft, ArrowRight, ChevronLeft, ChevronRight, Expand, Mouse, X } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Expand, X } from 'lucide-react';
 import type { GalleryImage } from '../showcase/Lightbox';
 import Lightbox from '../showcase/Lightbox';
 import './inside-gallery-modal.css';
@@ -20,211 +20,84 @@ export interface InsideGalleryModalProps {
 }
 
 interface ImageEditorialMeta {
-  leadPhrases: string[];
-  accentPhrases: string[];
   categoryLabel: string;
   tools: string[];
   concepts: string[];
   descriptions: string[];
-  fallbackColors: string[];
 }
 
 const BOARD_EDITORIAL_META: Record<string, ImageEditorialMeta> = {
   manipulations: {
-    leadPhrases: [
-      'Layered light in',
-      'Surreal worlds built with',
-      'Atmospheric depth &',
-      'Visual storytelling in',
-    ],
-    accentPhrases: [
-      'composite craft.',
-      'tonal precision.',
-      'cinematic mood.',
-      'seamless blending.',
-    ],
     categoryLabel: 'Photo Manipulation',
     tools: ['Adobe Photoshop', 'Photoshop + Lightroom', 'Photoshop CC'],
     concepts: [
-      'Atmospheric Lighting & Depth',
-      'Surreal Environmental Blending',
-      'Cinematic Color Grading',
-      'Mood & Contrast Storytelling',
+      'Atmospheric Depth',
+      'Surreal Blending',
+      'Cinematic Grading',
+      'Mood & Contrast',
     ],
     descriptions: [
       'Multi-layered photo composite balancing directional rim lighting, atmospheric haze, and seamless edge masking.',
       'Surreal visual narrative built by merging isolated photography, custom shadows, and tonal color harmony.',
       'High-contrast editorial composite focused on depth-of-field separation and dramatic mood.',
     ],
-    fallbackColors: ['#1e3a5f', '#4a2545', '#1b4332', '#5c2d16'],
   },
   flyers: {
-    leadPhrases: [
-      'Bold layouts in',
-      'Print-ready energy &',
-      'Key visuals shaped by',
-      'Editorial posters with',
-    ],
-    accentPhrases: [
-      'sharp hierarchy.',
-      'vivid contrast.',
-      'event presence.',
-      'clean balance.',
-    ],
     categoryLabel: 'Flyers & Print',
     tools: ['Adobe Photoshop', 'Photoshop + Illustrator', 'Illustrator CC'],
     concepts: [
       'Typographic Hierarchy',
-      'High-Impact Key Visual',
-      'Grid-Driven Editorial Layout',
-      'Event Brand Storytelling',
+      'Key Visual',
+      'Editorial Layout',
+      'Event Storytelling',
     ],
     descriptions: [
       'Bold event key visual structured around sharp typographic contrast, focal framing, and print-ready balance.',
       'Editorial poster composition combining layered textures with clear visual hierarchy for instant readability.',
       'Promotional flyer design engineered to anchor attention with strong subject framing and clean spacing.',
     ],
-    fallbackColors: ['#7c2d12', '#1e3a8a', '#3f2e56', '#14532d'],
   },
   logos: {
-    leadPhrases: [
-      'Brands in pursuit of',
-      'Identity marks crafted with',
-      'Geometric clarity &',
-      'Timeless symbols built on',
-    ],
-    accentPhrases: [
-      'good ideas.',
-      'vector precision.',
-      'negative space.',
-      'minimal form.',
-    ],
     categoryLabel: 'Brand & Logos',
     tools: ['Adobe Illustrator', 'Illustrator + Figma', 'Adobe Illustrator CC'],
     concepts: [
       'Geometric Minimalism',
-      'Scalable Monogram Craft',
-      'Negative Space Balance',
-      'Timeless Brand Recognition',
+      'Monogram Craft',
+      'Negative Space',
+      'Brand Identity',
     ],
     descriptions: [
       'Minimalist vector identity constructed on a disciplined geometric grid for crisp legibility at any scale.',
       'Custom wordmark and symbol pairing designed to communicate brand character with clean negative space.',
       'Scalable brand mark balancing sharp vector geometry with memorable visual proportion.',
     ],
-    fallbackColors: ['#0f4c5c', '#3b2f63', '#2d4739', '#6b2737'],
   },
   social: {
-    leadPhrases: [
-      'Campaigns designed for',
-      'Scroll-stopping',
-      'Digital stories built with',
-      'Brand engagement through',
-    ],
-    accentPhrases: [
-      'real impact.',
-      'social craft.',
-      'bold framing.',
-      'visual rhythm.',
-    ],
     categoryLabel: 'Social Media',
     tools: ['Adobe Photoshop', 'Photoshop + After Effects', 'Figma + Photoshop'],
     concepts: [
-      'Scroll-Stopping Visual Hook',
-      'Modular Campaign System',
-      'Digital Brand Consistency',
-      'Bold Product Framing',
+      'Visual Hook',
+      'Campaign System',
+      'Digital Brand',
+      'Bold Framing',
     ],
     descriptions: [
       'Digital campaign creative crafted for instant feed clarity, bold contrast, and clean mobile framing.',
       'Social-first visual layout pairing punchy focal imagery with structured typographic callouts.',
       'Cohesive social media artwork designed to elevate brand presence across digital channels.',
     ],
-    fallbackColors: ['#164e63', '#701a75', '#1e40af', '#713f12'],
   },
 };
-
-const colorCache = new Map<string, string>();
 
 function getEditorialDetails(board: string | undefined, index: number) {
   const key = (board || 'manipulations').toLowerCase();
   const meta = BOARD_EDITORIAL_META[key] || BOARD_EDITORIAL_META.manipulations;
   return {
-    lead: meta.leadPhrases[index % meta.leadPhrases.length],
-    accent: meta.accentPhrases[index % meta.accentPhrases.length],
     category: meta.categoryLabel,
     tool: meta.tools[index % meta.tools.length],
     concept: meta.concepts[index % meta.concepts.length],
     description: meta.descriptions[index % meta.descriptions.length],
-    fallbackColor: meta.fallbackColors[index % meta.fallbackColors.length],
   };
-}
-
-function sampleDominantColor(src: string, fallback: string): Promise<string> {
-  const cached = colorCache.get(src);
-  if (cached) return Promise.resolve(cached);
-
-  return new Promise((resolve) => {
-    const img = new Image();
-    img.crossOrigin = 'anonymous';
-    img.onload = () => {
-      try {
-        const canvas = document.createElement('canvas');
-        canvas.width = 16;
-        canvas.height = 16;
-        const ctx = canvas.getContext('2d');
-        if (!ctx) {
-          resolve(fallback);
-          return;
-        }
-        ctx.drawImage(img, 0, 0, 16, 16);
-        const { data } = ctx.getImageData(0, 0, 16, 16);
-        let rSum = 0;
-        let gSum = 0;
-        let bSum = 0;
-        let weightSum = 0;
-
-        for (let i = 0; i < data.length; i += 4) {
-          const r = data[i];
-          const g = data[i + 1];
-          const b = data[i + 2];
-          const max = Math.max(r, g, b);
-          const min = Math.min(r, g, b);
-          const sat = max === 0 ? 0 : (max - min) / max;
-          const weight = 0.4 + sat * 1.6;
-          rSum += r * weight;
-          gSum += g * weight;
-          bSum += b * weight;
-          weightSum += weight;
-        }
-
-        if (weightSum === 0) {
-          resolve(fallback);
-          return;
-        }
-
-        // Keep text legible on light studio canvas (clamp brightness)
-        let r = Math.round(rSum / weightSum);
-        let g = Math.round(gSum / weightSum);
-        let b = Math.round(bSum / weightSum);
-        const lum = 0.299 * r + 0.587 * g + 0.114 * b;
-        if (lum > 125) {
-          const scale = 115 / lum;
-          r = Math.round(r * scale);
-          g = Math.round(g * scale);
-          b = Math.round(b * scale);
-        }
-
-        const color = `rgb(${r}, ${g}, ${b})`;
-        colorCache.set(src, color);
-        resolve(color);
-      } catch {
-        resolve(fallback);
-      }
-    };
-    img.onerror = () => resolve(fallback);
-    img.src = src;
-  });
 }
 
 export default function InsideGalleryModal({
@@ -235,14 +108,12 @@ export default function InsideGalleryModal({
   onClose,
 }: InsideGalleryModalProps) {
   const [activeIndex, setActiveIndex] = useState(0);
-  const [visualPos, setVisualPos] = useState(0);
-  const [accentColor, setAccentColor] = useState('#1e3a5f');
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
   const [failedSrcs, setFailedSrcs] = useState<Set<string>>(() => new Set());
-  const targetPosRef = useRef(0);
-  const visualPosRef = useRef(0);
-  const snapTimerRef = useRef<number | undefined>(undefined);
+  const wheelAccumRef = useRef(0);
+  const wheelCooldownRef = useRef<number | undefined>(undefined);
   const touchStartRef = useRef<{ x: number; y: number } | null>(null);
+  const thumbRefs = useRef<Array<HTMLButtonElement | null>>([]);
   const onCloseRef = useRef(onClose);
   onCloseRef.current = onClose;
 
@@ -257,6 +128,7 @@ export default function InsideGalleryModal({
     const valid = list.filter((img) => !failedSrcs.has(img.src));
     return valid.length > 0 ? valid : list;
   }, [rawImages, failedSrcs]);
+
   const total = images.length;
   const safeIndex = total > 0 ? ((activeIndex % total) + total) % total : 0;
   const currentImage = images[safeIndex];
@@ -267,11 +139,20 @@ export default function InsideGalleryModal({
 
   useEffect(() => {
     setActiveIndex(0);
-    targetPosRef.current = 0;
-    visualPosRef.current = 0;
-    setVisualPos(0);
     setLightboxIndex(null);
+    wheelAccumRef.current = 0;
   }, [activeBoard, isOpen]);
+
+  // Keep active thumbnail centered in the bottom filmstrip
+  useEffect(() => {
+    if (!isOpen) return;
+    const activeThumb = thumbRefs.current[safeIndex];
+    activeThumb?.scrollIntoView({
+      behavior: 'smooth',
+      block: 'nearest',
+      inline: 'center',
+    });
+  }, [isOpen, safeIndex, activeBoard]);
 
   // Support browser/Android hardware back button & lock background Home scroll while gallery is open
   useEffect(() => {
@@ -300,74 +181,27 @@ export default function InsideGalleryModal({
     };
   }, [isOpen]);
 
-  // Continuous 60fps spring-lerp loop for buttery-smooth fan scrolling
-  useEffect(() => {
-    if (!isOpen || total === 0) return;
-    let rafId = 0;
-
-    const tick = () => {
-      const diff = targetPosRef.current - visualPosRef.current;
-      if (Math.abs(diff) > 0.0008) {
-        visualPosRef.current += diff * 0.14;
-        setVisualPos(visualPosRef.current);
-        const rounded = ((Math.round(visualPosRef.current) % total) + total) % total;
-        setActiveIndex((prev) => (prev !== rounded ? rounded : prev));
-      } else if (visualPosRef.current !== targetPosRef.current) {
-        visualPosRef.current = targetPosRef.current;
-        setVisualPos(visualPosRef.current);
-      }
-      rafId = window.requestAnimationFrame(tick);
-    };
-
-    rafId = window.requestAnimationFrame(tick);
-    return () => {
-      if (rafId) window.cancelAnimationFrame(rafId);
-      if (snapTimerRef.current !== undefined) {
-        window.clearTimeout(snapTimerRef.current);
-      }
-    };
-  }, [isOpen, total]);
-
-  const scheduleSnap = useCallback(() => {
-    if (snapTimerRef.current !== undefined) {
-      window.clearTimeout(snapTimerRef.current);
-    }
-    snapTimerRef.current = window.setTimeout(() => {
-      targetPosRef.current = Math.round(targetPosRef.current);
-    }, 110);
-  }, []);
-
   const stepImage = useCallback(
     (dir: 1 | -1) => {
       if (total === 0) return;
-      const curRounded = ((Math.round(targetPosRef.current) % total) + total) % total;
-      if (dir === 1 && curRounded === total - 1 && categories.length > 1) {
-        const nextCat = categories[(currentCatIdx + 1) % categories.length];
-        onSelectBoard(nextCat.board);
-        return;
-      }
-      if (dir === -1 && curRounded === 0 && categories.length > 1) {
-        const prevCat =
-          categories[(currentCatIdx - 1 + categories.length) % categories.length];
-        onSelectBoard(prevCat.board);
-        return;
-      }
-      targetPosRef.current = Math.round(targetPosRef.current) + dir;
+      setActiveIndex((prev) => {
+        const current = ((prev % total) + total) % total;
+        if (dir === 1 && current === total - 1 && categories.length > 1) {
+          const nextCat = categories[(currentCatIdx + 1) % categories.length];
+          onSelectBoard(nextCat.board);
+          return 0;
+        }
+        if (dir === -1 && current === 0 && categories.length > 1) {
+          const prevCat =
+            categories[(currentCatIdx - 1 + categories.length) % categories.length];
+          onSelectBoard(prevCat.board);
+          return 0;
+        }
+        return (current + dir + total) % total;
+      });
     },
     [total, categories, currentCatIdx, onSelectBoard]
   );
-
-  // Sample dominant color from current image so headline & accents match the photo
-  useEffect(() => {
-    if (!isOpen || !currentImage) return;
-    let cancelled = false;
-    sampleDominantColor(currentImage.src, details.fallbackColor).then((col) => {
-      if (!cancelled) setAccentColor(col);
-    });
-    return () => {
-      cancelled = true;
-    };
-  }, [isOpen, currentImage, details.fallbackColor]);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -384,7 +218,12 @@ export default function InsideGalleryModal({
       }
     };
     window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
+    return () => {
+      window.removeEventListener('keydown', onKeyDown);
+      if (wheelCooldownRef.current !== undefined) {
+        window.clearTimeout(wheelCooldownRef.current);
+      }
+    };
   }, [isOpen, lightboxIndex, stepImage, onClose]);
 
   if (!isOpen || !currentCat) return null;
@@ -392,23 +231,23 @@ export default function InsideGalleryModal({
   if (total === 0 || !currentImage) {
     return createPortal(
       <div
-        className="fan-gallery-overlay"
+        className="poster-gallery-overlay"
         data-lenis-prevent="true"
         role="dialog"
         aria-modal="true"
         aria-label={`${currentCat.title} Showcase`}
         onWheel={(e) => e.stopPropagation()}
       >
-        <header className="fan-gallery__header">
-          <span className="fan-gallery__eyebrow">SHAPE YOUR VALUES</span>
-          <nav className="fan-gallery__tabs" role="tablist" aria-label="Gallery categories">
+        <header className="poster-gallery__header">
+          <span className="poster-gallery__eyebrow">SHAPE YOUR VALUES</span>
+          <nav className="poster-gallery__tabs" role="tablist" aria-label="Gallery categories">
             {categories.map((cat) => (
               <button
                 key={cat.board}
                 type="button"
                 role="tab"
                 aria-selected={cat.board === currentCat.board}
-                className={`fan-gallery__tab ${
+                className={`poster-gallery__tab ${
                   cat.board === currentCat.board ? 'is-active' : ''
                 }`}
                 onClick={() => onSelectBoard(cat.board)}
@@ -419,16 +258,16 @@ export default function InsideGalleryModal({
           </nav>
           <button
             type="button"
-            className="fan-gallery__close"
+            className="poster-gallery__close"
             onClick={onClose}
             aria-label="Close gallery"
           >
-            <X size={15} strokeWidth={2.3} />
+            <X size={14} strokeWidth={2.2} />
             <span>Close</span>
           </button>
         </header>
-        <main className="fan-gallery__stage">
-          <p className="fan-gallery__desc">No images available in this category yet.</p>
+        <main className="poster-gallery__stage poster-gallery__stage--empty">
+          <p className="poster-gallery__quote">No images available in this category yet.</p>
         </main>
       </div>,
       document.body
@@ -438,8 +277,18 @@ export default function InsideGalleryModal({
   const handleWheel = (e: React.WheelEvent<HTMLDivElement>) => {
     e.stopPropagation();
     if (lightboxIndex !== null || total <= 1) return;
-    targetPosRef.current += e.deltaY / 260;
-    scheduleSnap();
+    const delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+    wheelAccumRef.current += delta;
+    if (Math.abs(wheelAccumRef.current) >= 90) {
+      stepImage(wheelAccumRef.current > 0 ? 1 : -1);
+      wheelAccumRef.current = 0;
+    }
+    if (wheelCooldownRef.current !== undefined) {
+      window.clearTimeout(wheelCooldownRef.current);
+    }
+    wheelCooldownRef.current = window.setTimeout(() => {
+      wheelAccumRef.current = 0;
+    }, 180);
   };
 
   const handleTouchStart = (e: React.TouchEvent<HTMLDivElement>) => {
@@ -459,7 +308,7 @@ export default function InsideGalleryModal({
 
     if (Math.abs(deltaX) >= Math.abs(deltaY) && Math.abs(deltaX) > 32) {
       stepImage(deltaX > 0 ? 1 : -1);
-    } else if (Math.abs(deltaY) > 36) {
+    } else if (Math.abs(deltaY) > 40) {
       stepImage(deltaY > 0 ? 1 : -1);
     }
   };
@@ -467,25 +316,10 @@ export default function InsideGalleryModal({
   const itemNum = String(safeIndex + 1).padStart(2, '0');
   const totalNum = String(total).padStart(2, '0');
 
-  // Continuous fractional offset around nearest rounded index for silky 60fps card glide
-  const baseIndex = Math.round(visualPos);
-  const frac = visualPos - baseIndex;
-  const maxShow = Math.min(7, total);
-  const rawOffsets: number[] = [0];
-  for (let step = 1; rawOffsets.length < maxShow; step++) {
-    if (rawOffsets.length < maxShow) rawOffsets.push(step);
-    if (rawOffsets.length < maxShow) rawOffsets.unshift(-step);
-  }
-  const fanOffsets = rawOffsets.sort(
-    (a, b) => Math.abs(b - frac) - Math.abs(a - frac)
-  );
-  const progressPct = total > 1 ? ((safeIndex + 1) / total) * 100 : 100;
-
   return createPortal(
     <div
-      className="fan-gallery-overlay"
+      className="poster-gallery-overlay"
       data-lenis-prevent="true"
-      style={{ '--fan-accent': accentColor } as React.CSSProperties}
       role="dialog"
       aria-modal="true"
       aria-label={`${currentCat.title} Showcase`}
@@ -494,17 +328,17 @@ export default function InsideGalleryModal({
       onTouchEnd={handleTouchEnd}
     >
       {/* Top Category Tabs & Close */}
-      <header className="fan-gallery__header">
-        <span className="fan-gallery__eyebrow">SHAPE YOUR VALUES</span>
+      <header className="poster-gallery__header">
+        <span className="poster-gallery__eyebrow">PRAMUDITHA.DEV · ARCHIVE</span>
 
-        <nav className="fan-gallery__tabs" role="tablist" aria-label="Gallery categories">
+        <nav className="poster-gallery__tabs" role="tablist" aria-label="Gallery categories">
           {categories.map((cat) => (
             <button
               key={cat.board}
               type="button"
               role="tab"
               aria-selected={cat.board === currentCat.board}
-              className={`fan-gallery__tab ${
+              className={`poster-gallery__tab ${
                 cat.board === currentCat.board ? 'is-active' : ''
               }`}
               onClick={() => onSelectBoard(cat.board)}
@@ -516,167 +350,135 @@ export default function InsideGalleryModal({
 
         <button
           type="button"
-          className="fan-gallery__close"
+          className="poster-gallery__close"
           onClick={onClose}
           aria-label="Close gallery"
         >
-          <X size={15} strokeWidth={2.3} />
+          <X size={14} strokeWidth={2.2} />
           <span>Close</span>
         </button>
       </header>
 
-      {/* Main Centered Fan Stage */}
-      <main className="fan-gallery__stage">
-        {/* Giant Subtle Watermark */}
-        <div className="fan-gallery__watermark" aria-hidden="true">
-          {currentCat.title.toUpperCase()}
+      {/* Atmospheric Poster Stage */}
+      <main className="poster-gallery__stage">
+        {/* Blurred Atmospheric Ambient Backdrop */}
+        <div className="poster-gallery__ambient" aria-hidden="true">
+          <img
+            key={`ambient-${currentImage.src}`}
+            src={currentImage.src}
+            alt=""
+            className="poster-gallery__ambient-img"
+          />
+          <div className="poster-gallery__vignette" />
         </div>
 
-        {/* Scroll-Synced Dynamic Title & Description (colored from active photo) */}
-        <div className="fan-gallery__copy" key={`${currentCat.board}-${safeIndex}`}>
-          <h2 className="fan-gallery__title">
-            <span>{details.lead}</span>{' '}
-            <span className="fan-gallery__title-muted">{details.accent}</span>
-          </h2>
-          <p className="fan-gallery__desc">{details.description}</p>
-        </div>
+        {/* Poetic / Editorial Caption Floating in Upper Atmosphere */}
+        <p className="poster-gallery__quote" key={`quote-${currentCat.board}-${safeIndex}`}>
+          {details.description}
+        </p>
 
-        {/* Curved 3D Fan Deck (single centered card when total <= 1) */}
-        <div className="fan-gallery__deck-wrap">
+        {/* Center Hero Artwork */}
+        <div className="poster-gallery__hero-wrap">
           {total > 1 && (
             <button
               type="button"
-              className="fan-gallery__deck-arrow fan-gallery__deck-arrow--left"
+              className="poster-gallery__arrow poster-gallery__arrow--left"
               onClick={() => stepImage(-1)}
               aria-label="Previous image"
             >
-              <ChevronLeft size={22} />
+              <ChevronLeft size={20} strokeWidth={1.75} />
             </button>
           )}
 
-          <div className="fan-gallery__deck">
-            {fanOffsets.map((slotOffset) => {
-              const idx = ((baseIndex + slotOffset) % total + total) % total;
-              const img = images[idx];
-              const contOffset = total <= 1 ? 0 : slotOffset - frac;
-              const absOffset = Math.abs(contOffset);
-              const isCenter = absOffset < 0.35;
-
-              const x = contOffset * 174;
-              const y = Math.pow(absOffset, 1.55) * 18;
-              const rot = contOffset * 8.5;
-              const scale = total <= 1 ? 1.08 : Math.max(0.5, 1.14 - absOffset * 0.24);
-              const opacity = Math.max(0.16, 1 - Math.pow(absOffset, 1.5) * 0.22);
-              const blurPx =
-                absOffset < 0.2 ? 0 : Math.pow(absOffset - 0.2, 1.45) * 3.1;
-              const zIndex = Math.round(30 - absOffset * 6);
-
-              return (
-                <button
-                  key={`${img.src}-${idx}`}
-                  type="button"
-                  className={`fan-gallery__card ${isCenter ? 'is-center' : ''}`}
-                  style={{
-                    zIndex,
-                    opacity,
-                    filter: blurPx > 0.05 ? `blur(${blurPx.toFixed(2)}px)` : 'none',
-                    transform: `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) rotate(${rot.toFixed(2)}deg) scale(${scale.toFixed(3)})`,
-                  }}
-                  onClick={() => {
-                    if (isCenter) {
-                      setLightboxIndex(idx);
-                    } else {
-                      targetPosRef.current = baseIndex + slotOffset;
-                    }
-                  }}
-                  aria-label={
-                    isCenter
-                      ? `Open image ${idx + 1} fullscreen`
-                      : `Focus image ${idx + 1}`
-                  }
-                >
-                  <img
-                    src={img.src}
-                    alt={`${details.category} ${idx + 1}`}
-                    loading="lazy"
-                    onError={() => {
-                      setFailedSrcs((prev) => {
-                        if (prev.has(img.src)) return prev;
-                        const next = new Set(prev);
-                        next.add(img.src);
-                        return next;
-                      });
-                    }}
-                  />
-                  {isCenter && (
-                    <span className="fan-gallery__card-expand" aria-hidden="true">
-                      <Expand size={14} />
-                    </span>
-                  )}
-                </button>
-              );
-            })}
-          </div>
+          <button
+            type="button"
+            className="poster-gallery__hero-frame"
+            onClick={() => setLightboxIndex(safeIndex)}
+            aria-label={`Inspect ${details.category} ${itemNum} fullscreen`}
+          >
+            <img
+              key={`hero-${currentImage.src}`}
+              src={currentImage.src}
+              alt={`${details.category} ${safeIndex + 1}`}
+              className="poster-gallery__hero-img"
+              onError={() => {
+                setFailedSrcs((prev) => {
+                  if (prev.has(currentImage.src)) return prev;
+                  const next = new Set(prev);
+                  next.add(currentImage.src);
+                  return next;
+                });
+              }}
+            />
+            <span className="poster-gallery__expand" aria-hidden="true">
+              <Expand size={14} />
+            </span>
+          </button>
 
           {total > 1 && (
             <button
               type="button"
-              className="fan-gallery__deck-arrow fan-gallery__deck-arrow--right"
+              className="poster-gallery__arrow poster-gallery__arrow--right"
               onClick={() => stepImage(1)}
               aria-label="Next image"
             >
-              <ChevronRight size={22} />
+              <ChevronRight size={20} strokeWidth={1.75} />
             </button>
           )}
         </div>
 
-        {/* Bottom Details Capsule (locked position across image changes) */}
-        <div className="fan-gallery__details-pill">
-          <span className="fan-gallery__pill-badge">{details.category}</span>
-          <span className="fan-gallery__pill-text">
-            {details.tool} &nbsp;|&nbsp; {details.concept}
-          </span>
-          <span className="fan-gallery__pill-num">{itemNum}</span>
-        </div>
-
-        {/* Clear Scroll / Explore UX Cue */}
-        <div className="fan-gallery__scroll-ux" aria-hidden="true">
-          <Mouse size={13} className="fan-gallery__mouse-icon" />
-          <span>
-            {total <= 1
-              ? 'Click card to inspect fullscreen'
-              : `Scroll wheel or click side cards to explore ${total} visuals`}
-          </span>
-          <span className="fan-gallery__progress-mini">
-            <span style={{ width: `${progressPct}%` }} />
-          </span>
+        {/* Lower-Center Wide-Tracked Title & Minimal Release Metadata */}
+        <div className="poster-gallery__title-block" key={`title-${currentCat.board}-${safeIndex}`}>
+          <h2 className="poster-gallery__title">{details.concept}</h2>
+          <div className="poster-gallery__meta">
+            <span className="poster-gallery__meta-primary">
+              {details.category} &nbsp;·&nbsp; {itemNum} / {totalNum}
+            </span>
+            <span className="poster-gallery__meta-secondary">
+              {details.tool} &nbsp;&nbsp; {currentCat.title}
+            </span>
+          </div>
         </div>
       </main>
 
-      {/* Bottom Footer */}
-      <footer className="fan-gallery__footer">
-        <span className="fan-gallery__domain">PRAMUDITHA.DEV</span>
-
-        <div className="fan-gallery__nav">
-          <button
-            type="button"
-            className="fan-gallery__arrow"
-            onClick={() => stepImage(-1)}
-            aria-label="Previous image"
-          >
-            <ArrowLeft size={15} />
-          </button>
-          <span className="fan-gallery__counter">
-            {itemNum} / {totalNum}
-          </span>
-          <button
-            type="button"
-            className="fan-gallery__arrow"
-            onClick={() => stepImage(1)}
-            aria-label="Next image"
-          >
-            <ArrowRight size={15} />
-          </button>
+      {/* Bottom Filmstrip Thumbnail Bar */}
+      <footer className="poster-gallery__filmstrip-wrap">
+        <div
+          className="poster-gallery__filmstrip"
+          role="listbox"
+          aria-label="Artwork thumbnails"
+        >
+          {images.map((img, idx) => {
+            const isActive = idx === safeIndex;
+            return (
+              <button
+                key={`${img.src}-${idx}`}
+                ref={(el) => {
+                  thumbRefs.current[idx] = el;
+                }}
+                type="button"
+                role="option"
+                aria-selected={isActive}
+                className={`poster-gallery__thumb ${isActive ? 'is-active' : ''}`}
+                onClick={() => setActiveIndex(idx)}
+                aria-label={`View ${details.category} ${idx + 1}`}
+              >
+                <img
+                  src={img.src}
+                  alt=""
+                  loading="lazy"
+                  onError={() => {
+                    setFailedSrcs((prev) => {
+                      if (prev.has(img.src)) return prev;
+                      const next = new Set(prev);
+                      next.add(img.src);
+                      return next;
+                    });
+                  }}
+                />
+              </button>
+            );
+          })}
         </div>
       </footer>
 

@@ -1,163 +1,343 @@
 /* ==========================================================================
-   Curved 3D Fan Gallery — 7-Card Faded Arc, Image-Sampled Accent & Scroll UX
+   Cinematic Dark Poster Showcase & Filmstrip Gallery
    ========================================================================== */
 
-.fan-gallery-overlay {
-  --fan-accent: #1e3a5f;
-
+.poster-gallery-overlay {
   position: fixed;
   inset: 0;
   z-index: 9994;
-  background: radial-gradient(circle at 50% 30%, #ffffff 0%, #f1f2f4 100%);
-  color: var(--fan-accent);
+  background: #060608;
+  color: #f4f4f2;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
   overflow: hidden;
-  transition: color 0.55s ease;
-  animation: fanGalleryFadeIn 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: posterGalleryFadeIn 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-@keyframes fanGalleryFadeIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
+@keyframes posterGalleryFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
 
 /* Header */
-.fan-gallery__header {
+.poster-gallery__header {
   position: relative;
-  z-index: 25;
-  padding: 0.95rem clamp(1.25rem, 4vw, 3rem);
+  z-index: 30;
+  padding: 0.85rem clamp(1rem, 3.5vw, 2.5rem);
   display: grid;
   grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  gap: 1rem;
+  gap: 0.85rem;
   flex-shrink: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(6, 6, 8, 0.92) 0%,
+    rgba(6, 6, 8, 0.55) 70%,
+    transparent 100%
+  );
 }
 
-.fan-gallery__eyebrow {
+.poster-gallery__eyebrow {
   font-family: 'JetBrains Mono', monospace;
-  font-size: 0.62rem;
+  font-size: 0.6rem;
   font-weight: 600;
   letter-spacing: 0.24em;
   text-transform: uppercase;
-  color: color-mix(in srgb, var(--fan-accent) 55%, #71717a);
+  color: rgba(244, 244, 242, 0.48);
+  white-space: nowrap;
 }
 
-.fan-gallery__tabs {
-  position: relative;
-  z-index: 2;
+.poster-gallery__tabs {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  gap: 0.35rem;
-  pointer-events: auto;
+  gap: 0.25rem;
 }
 
-.fan-gallery__tab {
-  position: relative;
-  z-index: 1;
-  pointer-events: auto;
+.poster-gallery__tab {
   appearance: none;
   border: 1px solid transparent;
   background: transparent;
-  color: #71717a;
+  color: rgba(244, 244, 242, 0.52);
   font-family: 'JetBrains Mono', monospace;
-  font-size: 0.66rem;
+  font-size: 0.64rem;
   font-weight: 600;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  padding: 0.35rem 0.78rem;
-  border-radius: 999px;
+  padding: 0.34rem 0.78rem;
+  border-radius: 4px;
   cursor: pointer;
-  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.2s ease;
+  transition: color 0.22s ease, border-color 0.22s ease, background-color 0.22s ease;
 }
 
-.fan-gallery__tab:hover {
-  color: var(--fan-accent);
-  border-color: color-mix(in srgb, var(--fan-accent) 22%, transparent);
+.poster-gallery__tab:hover {
+  color: #f4f4f2;
+  border-color: rgba(244, 244, 242, 0.18);
 }
 
-.fan-gallery__tab.is-active {
-  background: var(--fan-accent);
-  color: #ffffff;
+.poster-gallery__tab.is-active {
+  color: #0a0a0b;
+  background: #f4f4f2;
+  border-color: #f4f4f2;
 }
 
-.fan-gallery__close {
+.poster-gallery__close {
   justify-self: end;
   appearance: none;
-  height: 36px;
-  padding: 0 0.95rem;
-  border-radius: 999px;
-  border: none;
-  background: var(--fan-accent);
-  color: #ffffff;
+  height: 32px;
+  padding: 0 0.85rem;
+  border-radius: 4px;
+  border: 1px solid rgba(244, 244, 242, 0.2);
+  background: rgba(10, 10, 11, 0.72);
+  backdrop-filter: blur(8px);
+  color: #f4f4f2;
   font-family: 'JetBrains Mono', monospace;
-  font-size: 0.68rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   display: inline-flex;
   align-items: center;
-  gap: 0.38rem;
+  gap: 0.36rem;
   cursor: pointer;
-  transition: transform 0.2s ease, background-color 0.45s ease;
+  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
 }
 
-.fan-gallery__close:hover {
-  transform: scale(1.05);
+.poster-gallery__close:hover {
+  background: #c8ff00;
+  border-color: #c8ff00;
+  color: #0a0a0b;
 }
 
-/* Main Stage (Fixed vertical grid tracks so details bar never shifts) */
-.fan-gallery__stage {
+/* Main Atmospheric Poster Stage */
+.poster-gallery__stage {
   position: relative;
-  z-index: 1;
   flex: 1;
-  display: grid;
-  grid-template-rows: 156px minmax(0, 1fr) 54px auto;
-  justify-items: center;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: clamp(0.5rem, 1.4vh, 1rem);
-  padding: 0.4rem 1.5rem 0.6rem;
+  justify-content: space-between;
+  padding: 0.5rem clamp(1rem, 4vw, 3rem) 1.1rem;
   overflow: hidden;
 }
 
-/* Faint Watermark tinted by active photo */
-.fan-gallery__watermark {
-  position: absolute;
-  top: 8%;
-  left: 50%;
-  transform: translateX(-50%);
-  font-size: clamp(3.5rem, 11vw, 8.5rem);
-  font-weight: 900;
-  letter-spacing: -0.04em;
-  color: color-mix(in srgb, var(--fan-accent) 6%, transparent);
-  white-space: nowrap;
-  pointer-events: none;
-  user-select: none;
-  z-index: 0;
-  transition: color 0.55s ease;
+.poster-gallery__stage--empty {
+  justify-content: center;
 }
 
-/* Scroll-Synced Dynamic Title & Description (fixed 156px row height) */
-.fan-gallery__copy {
+/* Blurred Atmospheric Ambient Backdrop */
+.poster-gallery__ambient {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.poster-gallery__ambient-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: blur(52px) brightness(0.32) saturate(1.18);
+  transform: scale(1.18);
+  opacity: 0.92;
+  animation: posterAmbientIn 0.65s ease both;
+}
+
+@keyframes posterAmbientIn {
+  from {
+    opacity: 0.35;
+  }
+  to {
+    opacity: 0.92;
+  }
+}
+
+.poster-gallery__vignette {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(
+      ellipse 78% 68% at 50% 45%,
+      rgba(6, 6, 8, 0.12) 0%,
+      rgba(6, 6, 8, 0.72) 72%,
+      #060608 100%
+    ),
+    linear-gradient(
+      to bottom,
+      rgba(6, 6, 8, 0.78) 0%,
+      transparent 20%,
+      transparent 66%,
+      rgba(6, 6, 8, 0.94) 92%,
+      #060608 100%
+    );
+}
+
+/* Subtle Poetic Caption in Upper Atmosphere */
+.poster-gallery__quote {
+  position: relative;
+  z-index: 10;
+  margin: clamp(0.15rem, 1vh, 0.65rem) 0 0;
+  max-width: 560px;
+  text-align: center;
+  font-size: clamp(0.7rem, 1.1vw, 0.8rem);
+  font-weight: 400;
+  line-height: 1.55;
+  letter-spacing: 0.06em;
+  color: rgba(244, 244, 242, 0.64);
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.85);
+  animation: posterTextFade 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Center Hero Artwork */
+.poster-gallery__hero-wrap {
+  position: relative;
+  z-index: 8;
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem 0;
+}
+
+.poster-gallery__hero-frame {
+  position: relative;
+  appearance: none;
+  border: 1px solid rgba(244, 244, 242, 0.1);
+  padding: 0;
+  background: #0a0a0b;
+  max-width: min(82vw, 960px);
+  max-height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  overflow: hidden;
+  box-shadow:
+    0 28px 80px rgba(0, 0, 0, 0.78),
+    0 0 0 1px rgba(255, 255, 255, 0.04);
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease;
+}
+
+.poster-gallery__hero-frame:hover {
+  border-color: rgba(244, 244, 242, 0.28);
+  transform: scale(1.008);
+}
+
+.poster-gallery__hero-img {
+  display: block;
+  max-width: min(82vw, 960px);
+  max-height: clamp(220px, 54vh, 560px);
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  animation: posterHeroIn 0.42s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes posterHeroIn {
+  from {
+    opacity: 0;
+    transform: scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.poster-gallery__expand {
+  position: absolute;
+  right: 0.75rem;
+  bottom: 0.75rem;
+  width: 32px;
+  height: 32px;
+  border-radius: 4px;
+  background: rgba(10, 10, 11, 0.78);
+  border: 1px solid rgba(244, 244, 242, 0.2);
+  color: #f4f4f2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.poster-gallery__hero-frame:hover .poster-gallery__expand {
+  opacity: 1;
+}
+
+.poster-gallery__hero-frame:hover .poster-gallery__expand:hover {
+  background: #c8ff00;
+  border-color: #c8ff00;
+  color: #0a0a0b;
+}
+
+/* Side Navigation Arrows */
+.poster-gallery__arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 15;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid rgba(244, 244, 242, 0.16);
+  background: rgba(10, 10, 11, 0.65);
+  backdrop-filter: blur(8px);
+  color: rgba(244, 244, 242, 0.85);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition:
+    background-color 0.22s ease,
+    border-color 0.22s ease,
+    color 0.22s ease,
+    transform 0.22s ease;
+}
+
+.poster-gallery__arrow--left {
+  left: clamp(0.25rem, 1.8vw, 1.25rem);
+}
+
+.poster-gallery__arrow--right {
+  right: clamp(0.25rem, 1.8vw, 1.25rem);
+}
+
+.poster-gallery__arrow:hover {
+  background: #f4f4f2;
+  border-color: #f4f4f2;
+  color: #0a0a0b;
+  transform: translateY(-50%) scale(1.06);
+}
+
+/* Lower-Center Wide-Tracked Title & Minimal Release Metadata */
+.poster-gallery__title-block {
   position: relative;
   z-index: 12;
   text-align: center;
-  max-width: 660px;
-  height: 100%;
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  animation: fanCopySwap 0.48s cubic-bezier(0.16, 1, 0.3, 1) both;
+  align-items: center;
+  gap: 0.45rem;
+  flex-shrink: 0;
+  animation: posterTextFade 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
-@keyframes fanCopySwap {
+@keyframes posterTextFade {
   from {
     opacity: 0;
-    transform: translate3d(0, 4px, 0);
+    transform: translate3d(0, 6px, 0);
   }
   to {
     opacity: 1;
@@ -165,330 +345,158 @@
   }
 }
 
-.fan-gallery__title {
+.poster-gallery__title {
   margin: 0;
-  font-size: clamp(1.45rem, 3.2vw, 2.3rem);
-  font-weight: 700;
-  letter-spacing: -0.03em;
-  line-height: 1.12;
-  color: var(--fan-accent);
-  transition: color 0.55s ease;
+  font-size: clamp(1.15rem, 2.5vw, 1.9rem);
+  font-weight: 300;
+  letter-spacing: 0.38em;
+  text-indent: 0.38em;
+  text-transform: uppercase;
+  line-height: 1.2;
+  color: #f4f4f2;
+  text-shadow: 0 4px 24px rgba(0, 0, 0, 0.9);
 }
 
-.fan-gallery__title-muted {
-  color: color-mix(in srgb, var(--fan-accent) 52%, #a1a1aa);
-  font-weight: 600;
-  transition: color 0.55s ease;
+.poster-gallery__meta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.16rem;
 }
 
-.fan-gallery__desc {
-  margin: 0.5rem auto 0;
-  max-width: 520px;
-  font-size: clamp(0.8rem, 1.35vw, 0.92rem);
-  line-height: 1.5;
-  color: color-mix(in srgb, var(--fan-accent) 70%, #52525b);
-  transition: color 0.55s ease;
+.poster-gallery__meta-primary {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.66rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(244, 244, 242, 0.76);
 }
 
-/* Curved 3D Fan Deck + Side Arrows */
-.fan-gallery__deck-wrap {
+.poster-gallery__meta-secondary {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.56rem;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(244, 244, 242, 0.44);
+}
+
+/* Bottom Filmstrip Thumbnail Bar */
+.poster-gallery__filmstrip-wrap {
   position: relative;
-  z-index: 10;
+  z-index: 25;
+  flex-shrink: 0;
   width: 100%;
-  max-width: 100%;
-  height: clamp(290px, 45vh, 405px);
+  background: #060608;
+  border-top: 1px solid rgba(244, 244, 242, 0.08);
+  padding: 0.55rem clamp(0.75rem, 2.5vw, 1.75rem) 0.7rem;
+}
+
+.poster-gallery__filmstrip {
   display: flex;
   align-items: center;
-  justify-content: center;
-  overflow: visible;
+  justify-content: safe center;
+  gap: 0.45rem;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  padding: 0.15rem 0;
 }
 
-.fan-gallery__deck {
+.poster-gallery__filmstrip::-webkit-scrollbar {
+  display: none;
+}
+
+.poster-gallery__thumb {
   position: relative;
-  width: 100%;
-  height: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding-bottom: 36px;
-  overflow: visible;
-  -webkit-mask-image: radial-gradient(
-    ellipse 96% 100% at 50% 42%,
-    #000000 56%,
-    rgba(0, 0, 0, 0.45) 82%,
-    transparent 98%
-  );
-  mask-image: radial-gradient(
-    ellipse 96% 100% at 50% 42%,
-    #000000 56%,
-    rgba(0, 0, 0, 0.45) 82%,
-    transparent 98%
-  );
-}
-
-.fan-gallery__deck-arrow {
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  z-index: 18;
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  border: 1px solid color-mix(in srgb, var(--fan-accent) 20%, transparent);
-  background: rgba(255, 255, 255, 0.88);
-  backdrop-filter: blur(8px);
-  color: var(--fan-accent);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.12);
-  transition:
-    background-color 0.25s ease,
-    color 0.25s ease,
-    transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.fan-gallery__deck-arrow--left {
-  left: clamp(0.25rem, 2vw, 1.5rem);
-}
-
-.fan-gallery__deck-arrow--right {
-  right: clamp(0.25rem, 2vw, 1.5rem);
-}
-
-.fan-gallery__deck-arrow:hover {
-  background: var(--fan-accent);
-  color: #ffffff;
-  transform: translateY(-50%) scale(1.08);
-}
-
-.fan-gallery__card {
-  position: absolute;
+  flex: 0 0 auto;
   appearance: none;
-  border: none;
   padding: 0;
-  width: clamp(185px, 23vw, 280px);
-  height: clamp(235px, 37vh, 340px);
-  border-radius: 18px;
-  background: #e4e4e7;
+  width: clamp(84px, 11vw, 148px);
+  height: clamp(50px, 6.8vh, 78px);
+  background: #0e0e12;
+  border: 1px solid rgba(244, 244, 242, 0.12);
   overflow: hidden;
   cursor: pointer;
-  box-shadow: 0 22px 48px rgba(15, 23, 42, 0.16);
-  will-change: transform, opacity;
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
+  opacity: 0.52;
+  filter: brightness(0.78) saturate(0.85);
+  transition:
+    opacity 0.22s ease,
+    filter 0.22s ease,
+    border-color 0.22s ease,
+    transform 0.22s ease;
 }
 
-.fan-gallery__card.is-center {
-  box-shadow:
-    0 32px 68px rgba(15, 23, 42, 0.24),
-    0 8px 20px rgba(15, 23, 42, 0.1);
+.poster-gallery__thumb:hover {
+  opacity: 0.88;
+  filter: brightness(0.96) saturate(1);
+  border-color: rgba(244, 244, 242, 0.4);
 }
 
-.fan-gallery__card img {
+.poster-gallery__thumb.is-active {
+  opacity: 1;
+  filter: brightness(1) saturate(1.05);
+  border-color: #c8ff00;
+  box-shadow: 0 0 0 1px #c8ff00;
+}
+
+.poster-gallery__thumb img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   display: block;
 }
 
-.fan-gallery__card.is-center:hover .fan-gallery__card-expand {
-  opacity: 1;
-}
-
-.fan-gallery__card-expand {
-  position: absolute;
-  right: 0.75rem;
-  bottom: 0.75rem;
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  background: var(--fan-accent);
-  color: #ffffff;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  opacity: 0;
-  transition: opacity 0.2s ease, background-color 0.45s ease;
-}
-
-/* Bottom Details Capsule (Locked stationary position & width) */
-.fan-gallery__details-pill {
-  position: relative;
-  z-index: 12;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.65rem;
-  padding: 0.42rem 0.9rem;
-  border-radius: 11px;
-  background: color-mix(in srgb, var(--fan-accent) 7%, #eef0f3);
-  color: var(--fan-accent);
-  width: min(88vw, 520px);
-  height: 42px;
-  flex-shrink: 0;
-  transition: background-color 0.55s ease, color 0.55s ease;
-}
-
-.fan-gallery__pill-badge {
-  flex-shrink: 0;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.58rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  padding: 0.26rem 0.6rem;
-  border-radius: 7px;
-  background: var(--fan-accent);
-  color: #ffffff;
-  transition: background-color 0.55s ease;
-}
-
-.fan-gallery__pill-text {
-  flex: 1;
-  min-width: 0;
-  text-align: center;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.61rem;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: color-mix(in srgb, var(--fan-accent) 82%, #3f3f46);
-}
-
-.fan-gallery__pill-num {
-  flex-shrink: 0;
-  font-size: 1.1rem;
-  font-weight: 800;
-  line-height: 1;
-  color: color-mix(in srgb, var(--fan-accent) 32%, #d4d4d8);
-  margin-left: 0.2rem;
-}
-
-/* Clear Scroll UX Indicator */
-.fan-gallery__scroll-ux {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.58rem;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: color-mix(in srgb, var(--fan-accent) 62%, #71717a);
-}
-
-.fan-gallery__mouse-icon {
-  animation: fanMouseNudge 1.8s ease-in-out infinite;
-}
-
-@keyframes fanMouseNudge {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(3px); }
-}
-
-.fan-gallery__progress-mini {
-  width: 56px;
-  height: 3px;
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--fan-accent) 16%, transparent);
-  overflow: hidden;
-}
-
-.fan-gallery__progress-mini > span {
-  display: block;
-  height: 100%;
-  background: var(--fan-accent);
-  transition: width 0.35s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.45s ease;
-}
-
-/* Footer */
-.fan-gallery__footer {
-  position: relative;
-  z-index: 25;
-  padding: 0.85rem clamp(1.25rem, 4vw, 3rem);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-shrink: 0;
-}
-
-.fan-gallery__domain {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.62rem;
-  letter-spacing: 0.24em;
-  color: color-mix(in srgb, var(--fan-accent) 45%, #a1a1aa);
-}
-
-.fan-gallery__nav {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.55rem;
-}
-
-.fan-gallery__arrow {
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
-  border: 1px solid color-mix(in srgb, var(--fan-accent) 20%, transparent);
-  background: #ffffff;
-  color: var(--fan-accent);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
-}
-
-.fan-gallery__arrow:hover {
-  background: var(--fan-accent);
-  color: #ffffff;
-  transform: scale(1.06);
-}
-
-.fan-gallery__counter {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.72rem;
-  font-weight: 600;
-  color: color-mix(in srgb, var(--fan-accent) 75%, #52525b);
-}
-
 @media (max-width: 768px) {
-  .fan-gallery__eyebrow {
+  .poster-gallery__eyebrow {
     display: none;
   }
 
-  .fan-gallery__header {
+  .poster-gallery__header {
     grid-template-columns: 1fr auto;
+    padding: 0.7rem 0.9rem;
   }
 
-  .fan-gallery__card--pos-1 {
-    transform: translate3d(-110px, 20px, 0) rotate(-9deg) scale(0.84);
+  .poster-gallery__tabs {
+    justify-content: flex-start;
   }
 
-  .fan-gallery__card--pos1 {
-    transform: translate3d(110px, 20px, 0) rotate(9deg) scale(0.84);
+  .poster-gallery__tab {
+    font-size: 0.58rem;
+    padding: 0.28rem 0.55rem;
   }
 
-  .fan-gallery__card--pos-2,
-  .fan-gallery__card--pos2,
-  .fan-gallery__card--pos-3,
-  .fan-gallery__card--pos3 {
-    opacity: 0;
-    pointer-events: none;
+  .poster-gallery__quote {
+    font-size: 0.68rem;
+    padding: 0 0.5rem;
+  }
+
+  .poster-gallery__hero-img {
+    max-width: 92vw;
+    max-height: 46vh;
+  }
+
+  .poster-gallery__title {
+    font-size: 1rem;
+    letter-spacing: 0.26em;
+    text-indent: 0.26em;
+  }
+
+  .poster-gallery__arrow {
+    width: 34px;
+    height: 34px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .fan-gallery-overlay,
-  .fan-gallery__copy,
-  .fan-gallery__details-pill,
-  .fan-gallery__card,
-  .fan-gallery__mouse-icon {
+  .poster-gallery-overlay,
+  .poster-gallery__ambient-img,
+  .poster-gallery__hero-img,
+  .poster-gallery__quote,
+  .poster-gallery__title-block,
+  .poster-gallery__thumb {
     animation: none;
     transition: none;
   }

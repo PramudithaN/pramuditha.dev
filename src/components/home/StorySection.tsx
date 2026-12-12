@@ -49,7 +49,7 @@ export default function StorySection({ theme, onNavigate }: StorySectionProps) {
         isPlaying ? 'is-playing' : ''
       }`}
       data-theme={theme}
-      aria-label="What's The Story — Beyond Engineering"
+      aria-label="What's The Story, Beyond Engineering"
     >
       <div className="story-section__grid">
         {/* Lockup 1: WHAT'S THE STORY? + Speech-Bubble Yellow Underline */}

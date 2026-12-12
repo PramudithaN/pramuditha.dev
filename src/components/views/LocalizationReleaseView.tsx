@@ -766,7 +766,7 @@ export default function LocalizationReleaseView({
                   </div>
                   <div className="bento-topbar__item">
                     <span className="bento-topbar__k">STARS</span>
-                    <span className="bento-topbar__v">{starCount ?? '—'}</span>
+                    <span className="bento-topbar__v">{starCount ?? '-'}</span>
                   </div>
                   <div className="bento-topbar__item">
                     <span className="bento-topbar__k">LICENSE</span>
@@ -790,7 +790,7 @@ export default function LocalizationReleaseView({
                       CATCH &amp; TRANSLATE HARDCODED TEXT BEFORE IT REACHES USERS.
                     </h2>
                     <p className="bento-tile__copy" style={{ marginTop: '0.75rem', textTransform: 'none', fontSize: '0.82rem', color: 'var(--site-ink-secondary)' }}>
-                      Watches JSX, TSX, and HTML as you type—flagging untranslated UI copy and turning raw strings into clean i18n keys with GitHub Copilot AI.
+                      Watches JSX, TSX, and HTML as you type, flagging untranslated UI copy and turning raw strings into clean i18n keys with GitHub Copilot AI.
                     </p>
                   </div>
                   <div>

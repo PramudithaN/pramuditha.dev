@@ -336,7 +336,7 @@ export default function PlaygroundView({
             )}
           </h1>
           <p className="playground-subtitle">
-            That search took you off the beaten path — hang out here and play
+            That search took you off the beaten path, hang out here and play
             with a procedural synth, a reflex target game, and an interactive
             constellation canvas.
           </p>

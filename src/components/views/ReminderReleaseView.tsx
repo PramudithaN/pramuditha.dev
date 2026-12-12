@@ -598,7 +598,7 @@ export default function ReminderReleaseView({
                       COMBAT WORKSTATION FATIGUE WITH 3D COMPANIONS.
                     </h2>
                     <p className="bento-tile__copy" style={{ marginTop: '0.75rem', textTransform: 'none', fontSize: '0.82rem', color: 'var(--site-ink-secondary)' }}>
-                      Built with Electron, React 19, and React Three Fiber—enforcing the 20-20-20 eye rest rule and posture breaks across Windows and macOS.
+                      Built with Electron, React 19, and React Three Fiber, enforcing the 20-20-20 eye rest rule and posture breaks across Windows and macOS.
                     </p>
                   </div>
                   <div>

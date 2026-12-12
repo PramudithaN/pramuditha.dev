@@ -28,7 +28,7 @@ export default function HeroSection({
     return () => window.cancelAnimationFrame(rafId);
   }, []);
 
-  // Multi-layer Hero Parallax: Desktop cursor + automatic mobile gyroscope (iOS 13+ permission-safe)
+  // Multi-layer Hero Parallax: Immediate ambient drift + desktop cursor + mobile touch/gyroscope
   useEffect(() => {
     const sectionEl = sectionRef.current;
     if (!sectionEl) return;
@@ -41,11 +41,20 @@ export default function HeroSection({
     let rafId = 0;
     let baseBeta: number | null = null;
     let baseGamma: number | null = null;
+    let hasUserInput = false;
+    let hasGyroInput = false;
+    const startTime = performance.now();
 
     const clamp = (val: number, min: number, max: number) =>
       Math.max(min, Math.min(max, val));
 
-    const tick = () => {
+    const tick = (now: number) => {
+      if (!hasUserInput) {
+        const elapsed = now - startTime;
+        targetX = Math.sin(elapsed * 0.00075) * 0.35;
+        targetY = Math.cos(elapsed * 0.00055) * 0.25;
+      }
+
       currentX += (targetX - currentX) * 0.085;
       currentY += (targetY - currentY) * 0.085;
 
@@ -53,6 +62,7 @@ export default function HeroSection({
       sectionEl.style.setProperty('--hero-py', currentY.toFixed(4));
 
       if (
+        !hasUserInput ||
         Math.abs(targetX - currentX) > 0.0005 ||
         Math.abs(targetY - currentY) > 0.0005
       ) {
@@ -68,18 +78,30 @@ export default function HeroSection({
       }
     };
 
-    const handlePointerMove = (e: PointerEvent) => {
-      if (e.pointerType === 'touch') return;
+    const updateFromClientCoords = (clientX: number, clientY: number) => {
       const rect = sectionEl.getBoundingClientRect();
       if (rect.width <= 0 || rect.height <= 0) return;
-      const nx = ((e.clientX - rect.left) / rect.width) * 2 - 1;
-      const ny = ((e.clientY - rect.top) / rect.height) * 2 - 1;
+      if (rect.bottom <= 0 || rect.top >= window.innerHeight) return;
+      const nx = ((clientX - rect.left) / rect.width) * 2 - 1;
+      const ny = ((clientY - rect.top) / rect.height) * 2 - 1;
+      hasUserInput = true;
       targetX = clamp(nx, -1, 1);
       targetY = clamp(ny, -1, 1);
       scheduleTick();
     };
 
+    const handlePointerMove = (e: PointerEvent) => {
+      if (e.pointerType === 'touch' && hasGyroInput) return;
+      updateFromClientCoords(e.clientX, e.clientY);
+    };
+
+    const handleTouchMove = (e: TouchEvent) => {
+      if (hasGyroInput || e.touches.length === 0) return;
+      updateFromClientCoords(e.touches[0].clientX, e.touches[0].clientY);
+    };
+
     const handlePointerLeave = () => {
+      if (!hasUserInput) return;
       targetX = 0;
       targetY = 0;
       scheduleTick();
@@ -94,6 +116,8 @@ export default function HeroSection({
 
       const dx = clamp((gamma - baseGamma) / 22, -1, 1);
       const dy = clamp((beta - baseBeta) / 22, -1, 1);
+      hasUserInput = true;
+      hasGyroInput = true;
       targetX = dx;
       targetY = dy;
       scheduleTick();
@@ -143,17 +167,21 @@ export default function HeroSection({
       }
     };
 
-    sectionEl.addEventListener('pointermove', handlePointerMove, { passive: true });
-    sectionEl.addEventListener('pointerleave', handlePointerLeave, { passive: true });
+    window.addEventListener('pointermove', handlePointerMove, { passive: true });
+    window.addEventListener('touchmove', handleTouchMove, { passive: true });
+    document.documentElement.addEventListener('mouseleave', handlePointerLeave, { passive: true });
     if (requiresPermission) {
       window.addEventListener('touchend', requestGyroPermission, { passive: true });
       window.addEventListener('click', requestGyroPermission, { passive: true });
     }
 
+    scheduleTick();
+
     return () => {
       if (rafId) window.cancelAnimationFrame(rafId);
-      sectionEl.removeEventListener('pointermove', handlePointerMove);
-      sectionEl.removeEventListener('pointerleave', handlePointerLeave);
+      window.removeEventListener('pointermove', handlePointerMove);
+      window.removeEventListener('touchmove', handleTouchMove);
+      document.documentElement.removeEventListener('mouseleave', handlePointerLeave);
       window.removeEventListener('deviceorientation', handleOrientation, true);
       removeGestureListeners();
     };

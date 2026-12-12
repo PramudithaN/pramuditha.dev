@@ -1,8 +1,8 @@
 /* ==========================================================================
-   Developer Journey — Seamless Sculptural 3D Curved Ribbon Timeline
+   Developer Journey — Atmospheric Directional Signpost (Bottom -> Top)
    ========================================================================== */
 
-.dev-ribbon-section {
+.dev-signpost-section {
   position: relative;
   width: 100%;
   padding: clamp(3.5rem, 6.5vw, 5.5rem) clamp(1.25rem, 4vw, 3.5rem);
@@ -13,12 +13,12 @@
   border-top: 1px solid rgba(10, 10, 11, 0.08);
 }
 
-.dev-ribbon-section[data-theme='dark'] {
+.dev-signpost-section[data-theme='dark'] {
   background: linear-gradient(180deg, #f6f6f4 0%, #f0f0ec 100%);
   color: #0a0a0b;
 }
 
-.dev-ribbon__stage {
+.dev-signpost__stage {
   max-width: 1180px;
   margin: 0 auto;
   display: flex;
@@ -26,20 +26,20 @@
 }
 
 /* Top Row: Header + Focus Pills */
-.dev-ribbon__top {
+.dev-signpost__top {
   display: flex;
   flex-wrap: wrap;
   align-items: flex-start;
   justify-content: space-between;
   gap: 1.5rem 2.5rem;
-  margin-bottom: clamp(1rem, 2.5vw, 1.75rem);
+  margin-bottom: clamp(1.25rem, 2.8vw, 2rem);
 }
 
-.dev-ribbon__header {
+.dev-signpost__header {
   max-width: 480px;
 }
 
-.dev-ribbon__title {
+.dev-signpost__title {
   margin: 0 0 0.55rem;
   font-size: clamp(1.85rem, 3.3vw, 2.6rem);
   font-weight: 700;
@@ -48,14 +48,14 @@
   color: #0a0a0b;
 }
 
-.dev-ribbon__title em {
+.dev-signpost__title em {
   font-family: var(--font-serif, 'Instrument Serif', Georgia, serif);
   font-style: italic;
   font-weight: 400;
   color: #2044ff;
 }
 
-.dev-ribbon__subtitle {
+.dev-signpost__subtitle {
   margin: 0;
   font-size: 0.9rem;
   line-height: 1.55;
@@ -63,13 +63,13 @@
 }
 
 /* Focus Breakdown Pills */
-.dev-ribbon__focus-grid {
+.dev-signpost__focus-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.5rem;
 }
 
-.dev-ribbon__focus-item {
+.dev-signpost__focus-item {
   display: flex;
   align-items: center;
   gap: 0.55rem;
@@ -80,12 +80,12 @@
   border: 1px solid rgba(10, 10, 11, 0.1);
 }
 
-.dev-ribbon__focus-item.is-accent {
+.dev-signpost__focus-item.is-accent {
   background: #0a0a0b;
   border-color: #0a0a0b;
 }
 
-.dev-ribbon__focus-metric {
+.dev-signpost__focus-metric {
   padding: 0.14rem 0.42rem;
   border-radius: 3px;
   background: #0a0a0b;
@@ -96,119 +96,350 @@
   white-space: nowrap;
 }
 
-.dev-ribbon__focus-item.is-accent .dev-ribbon__focus-metric {
+.dev-signpost__focus-item.is-accent .dev-signpost__focus-metric {
   background: #c8ff00;
   color: #0a0a0b;
 }
 
-.dev-ribbon__focus-label {
+.dev-signpost__focus-label {
   font-size: 0.74rem;
   font-weight: 600;
   color: #3f3f46;
   white-space: nowrap;
 }
 
-.dev-ribbon__focus-item.is-accent .dev-ribbon__focus-label {
+.dev-signpost__focus-item.is-accent .dev-signpost__focus-label {
   color: #f4f4f2;
 }
 
-/* Desktop / Tablet Curved Ribbon SVG */
-.dev-ribbon__graphic-wrap {
+/* ==========================================================================
+   Atmospheric Sky-to-Horizon Signpost Canvas
+   ========================================================================== */
+
+.dev-signpost__canvas {
+  position: relative;
   width: 100%;
-  margin-bottom: 0.5rem;
+  border-radius: 8px;
+  overflow: hidden;
+  padding: clamp(2.4rem, 4.5vw, 3.6rem) clamp(1rem, 3vw, 2.5rem) clamp(3.2rem, 5.5vw, 4.4rem);
+  background:
+    radial-gradient(ellipse 90% 55% at 50% 0%, rgba(32, 68, 255, 0.28) 0%, transparent 70%),
+    linear-gradient(180deg, #0c1934 0%, #152e60 44%, #1f4587 76%, #182e4a 92%, #0a0a0b 100%);
+  box-shadow:
+    0 24px 60px rgba(10, 10, 11, 0.16),
+    inset 0 0 0 1px rgba(244, 244, 242, 0.12);
 }
 
-.dev-ribbon__svg {
-  width: 100%;
-  height: auto;
-  display: block;
+/* Subtle film-grain atmosphere */
+.dev-signpost__sky {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.14;
+  background-image: radial-gradient(rgba(244, 244, 242, 0.45) 0.75px, transparent 0.75px);
+  background-size: 16px 16px;
 }
 
-.dev-ribbon__bar-name {
+/* Grounded Horizon Silhouette at Bottom */
+.dev-signpost__horizon {
+  position: absolute;
+  left: -4%;
+  right: -4%;
+  bottom: -14px;
+  height: 76px;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 60% 100% at 50% 100%, #141c12 0%, #0a0a0b 74%);
+  border-top: 1px solid rgba(200, 255, 0, 0.14);
+  border-radius: 50% 50% 0 0 / 38px 38px 0 0;
+}
+
+/* Central Vertical Signpost Pole + Dotted Ghost Outline */
+.dev-signpost__pole-wrap {
+  position: absolute;
+  top: clamp(1.5rem, 3vw, 2.2rem);
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 24px;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.dev-signpost__pole {
+  position: absolute;
+  top: 18px;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 14px;
+  border-radius: 7px 7px 0 0;
+  background: linear-gradient(
+    90deg,
+    #d8d6cf 0%,
+    #f4f4f2 42%,
+    #a8a69e 78%,
+    #6c6a64 100%
+  );
+  box-shadow:
+    0 0 24px rgba(10, 10, 11, 0.45),
+    inset 0 2px 4px rgba(255, 255, 255, 0.7);
+}
+
+.dev-signpost__pole-ghost {
+  position: absolute;
+  top: 0;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 22px;
+  border-radius: 11px 11px 0 0;
+  border: 2px dotted rgba(244, 244, 242, 0.58);
+  border-bottom: none;
+}
+
+/* Chronological Direction Cue (Bottom Earlier -> Top Recent) */
+.dev-signpost__axis-cue {
+  position: absolute;
+  top: 1.5rem;
+  bottom: 3.4rem;
+  left: clamp(0.85rem, 2.2vw, 1.75rem);
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
   font-family: var(--font-mono, monospace);
-  font-size: 9px;
+  font-size: 0.58rem;
   font-weight: 700;
-  letter-spacing: 0.08em;
-  fill: rgba(244, 244, 242, 0.9);
+  letter-spacing: 0.16em;
+  color: rgba(244, 244, 242, 0.55);
+  pointer-events: none;
 }
 
-.dev-ribbon__bar-range {
-  font-family: var(--font-mono, monospace);
-  font-size: 8px;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  fill: #c8ff00;
+.dev-signpost__axis-line {
+  width: 1px;
+  flex: 1;
+  margin: 0.5rem 0;
+  background: linear-gradient(
+    to top,
+    rgba(244, 244, 242, 0.12),
+    rgba(200, 255, 0, 0.65)
+  );
 }
 
-.dev-ribbon__node {
+/* Stacked Tiers (Top = Recent, Bottom = Earlier) */
+.dev-signpost__tiers {
+  position: relative;
+  z-index: 5;
+  max-width: 920px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1rem, 2.2vw, 1.5rem);
+}
+
+.dev-signpost__tier {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 24px minmax(0, 1fr);
+  align-items: center;
+  min-height: 74px;
+}
+
+/* Place Solid Sign on Left or Right of Center Post */
+.dev-signpost__tier--right .dev-signpost__sign {
+  grid-column: 3;
+  justify-self: start;
+}
+
+.dev-signpost__tier--right .dev-signpost__ghost {
+  grid-column: 1;
+  justify-self: end;
+}
+
+.dev-signpost__tier--left .dev-signpost__sign {
+  grid-column: 1;
+  justify-self: end;
+}
+
+.dev-signpost__tier--left .dev-signpost__ghost {
+  grid-column: 3;
+  justify-self: start;
+}
+
+/* Interactive Directional Arrow Sign */
+.dev-signpost__sign {
+  position: relative;
+  appearance: none;
+  border: none;
+  background: #f4f4f2;
+  color: #0a0a0b;
   cursor: pointer;
-  outline: none;
-  pointer-events: bounding-box;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-width: min(100%, 275px);
+  max-width: 340px;
+  text-align: left;
+  transition:
+    transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 0.22s ease,
+    color 0.22s ease,
+    filter 0.22s ease;
+  filter: drop-shadow(0 12px 22px rgba(6, 10, 22, 0.42));
 }
 
-.dev-ribbon__present-badge {
+.dev-signpost__sign--right {
+  margin-left: -4px;
+  padding: 0.72rem 2.15rem 0.72rem 1rem;
+  clip-path: polygon(
+    0% 0%,
+    calc(100% - 22px) 0%,
+    100% 50%,
+    calc(100% - 22px) 100%,
+    0% 100%
+  );
+  transform: rotate(-1.2deg);
+}
+
+.dev-signpost__sign--left {
+  margin-right: -4px;
+  padding: 0.72rem 1rem 0.72rem 2.15rem;
+  flex-direction: row-reverse;
+  text-align: right;
+  clip-path: polygon(
+    22px 0%,
+    100% 0%,
+    100% 100%,
+    22px 100%,
+    0% 50%
+  );
+  transform: rotate(1.2deg);
+}
+
+.dev-signpost__sign:hover {
+  transform: rotate(0deg) scale(1.03);
+}
+
+.dev-signpost__sign.is-active {
+  background: #0a0a0b;
+  color: #f4f4f2;
+  transform: rotate(0deg) scale(1.04);
+  filter: drop-shadow(0 0 18px rgba(200, 255, 0, 0.28));
+}
+
+.dev-signpost__sign-bolt {
+  flex-shrink: 0;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(10, 10, 11, 0.28);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.4);
+}
+
+.dev-signpost__sign.is-active .dev-signpost__sign-bolt {
+  background: #c8ff00;
+  box-shadow: 0 0 8px rgba(200, 255, 0, 0.8);
+}
+
+.dev-signpost__sign-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  min-width: 0;
+}
+
+.dev-signpost__sign-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+}
+
+.dev-signpost__sign--left .dev-signpost__sign-meta {
+  justify-content: flex-end;
+}
+
+.dev-signpost__sign-year {
   font-family: var(--font-mono, monospace);
-  font-size: 9px;
+  font-size: 0.64rem;
   font-weight: 700;
-  letter-spacing: 0.08em;
-  fill: #c8ff00;
+  letter-spacing: 0.06em;
+  color: #2044ff;
 }
 
-.dev-ribbon__metric {
-  font-size: 19px;
-  font-weight: 700;
-  letter-spacing: -0.03em;
-  fill: #0a0a0b;
-  transition: fill 0.2s ease;
+.dev-signpost__sign.is-active .dev-signpost__sign-year {
+  color: #c8ff00;
 }
 
-.dev-ribbon__metric.is-present {
-  fill: #0a0a0b;
-}
-
-.dev-ribbon__node.is-active .dev-ribbon__metric,
-.dev-ribbon__node:hover .dev-ribbon__metric {
-  fill: #2044ff;
-}
-
-.dev-ribbon__year {
-  font-family: var(--font-mono, monospace);
-  font-size: 12px;
-  font-weight: 600;
-  fill: #71717a;
-  transition: fill 0.2s ease;
-}
-
-.dev-ribbon__year.is-present {
-  fill: #0a0a0b;
-  font-weight: 700;
-}
-
-.dev-ribbon__node.is-active .dev-ribbon__year {
-  fill: #2044ff;
-  font-weight: 700;
-}
-
-/* Mobile List (Hidden on Desktop) */
-.dev-ribbon__mobile-list {
-  display: none;
-}
-
-.dev-ribbon__step-present {
-  margin-left: auto;
-  padding: 0.14rem 0.44rem;
+.dev-signpost__sign-present {
+  padding: 0.08rem 0.36rem;
   border-radius: 2px;
   background: #c8ff00;
   color: #0a0a0b;
   font-family: var(--font-mono, monospace);
-  font-size: 0.58rem;
+  font-size: 0.54rem;
   font-weight: 800;
   letter-spacing: 0.08em;
 }
 
-/* Active Milestone Detail Card */
-.dev-ribbon__detail-card {
-  margin-top: 0.75rem;
+.dev-signpost__sign-role {
+  font-size: clamp(0.88rem, 1.4vw, 1.02rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+/* Dotted-Outline Ghost Arrow & Floating Poetic Label (Reference Signature) */
+.dev-signpost__ghost {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0 0.75rem;
+  pointer-events: none;
+}
+
+.dev-signpost__ghost--left {
+  flex-direction: row;
+}
+
+.dev-signpost__ghost--right {
+  flex-direction: row-reverse;
+}
+
+.dev-signpost__ghost-label {
+  font-size: clamp(0.76rem, 1.2vw, 0.92rem);
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  color: rgba(244, 244, 242, 0.82);
+  white-space: nowrap;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+}
+
+.dev-signpost__ghost-arrow {
+  width: clamp(72px, 11vw, 140px);
+  height: 36px;
+  border: 2px dotted rgba(244, 244, 242, 0.65);
+  border-radius: 4px;
+  opacity: 0.78;
+}
+
+.dev-signpost__ghost--left .dev-signpost__ghost-arrow {
+  border-radius: 18px 3px 3px 18px;
+  transform: rotate(-2deg);
+}
+
+.dev-signpost__ghost--right .dev-signpost__ghost-arrow {
+  border-radius: 3px 18px 18px 3px;
+  transform: rotate(2deg);
+}
+
+/* ==========================================================================
+   Active Milestone Detail Card
+   ========================================================================== */
+
+.dev-signpost__detail-card {
+  margin-top: 1rem;
   padding: 1.15rem 1.35rem;
   border-radius: 4px;
   background: rgba(255, 255, 255, 0.92);
@@ -216,11 +447,11 @@
   box-shadow: 0 12px 30px rgba(10, 10, 11, 0.06);
 }
 
-.dev-ribbon__detail-card.is-present {
+.dev-signpost__detail-card.is-present {
   border-left: 4px solid #c8ff00;
 }
 
-.dev-ribbon__detail-head {
+.dev-signpost__detail-head {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -228,7 +459,7 @@
   margin-bottom: 0.45rem;
 }
 
-.dev-ribbon__detail-year {
+.dev-signpost__detail-year {
   padding: 0.16rem 0.55rem;
   border-radius: 2px;
   background: #0a0a0b;
@@ -238,7 +469,7 @@
   font-weight: 700;
 }
 
-.dev-ribbon__detail-present {
+.dev-signpost__detail-present {
   padding: 0.16rem 0.5rem;
   border-radius: 2px;
   background: #c8ff00;
@@ -249,149 +480,96 @@
   letter-spacing: 0.06em;
 }
 
-.dev-ribbon__detail-role {
-  font-size: 0.96rem;
+.dev-signpost__detail-role {
+  font-size: 1rem;
   font-weight: 700;
   color: #0a0a0b;
 }
 
-.dev-ribbon__detail-org {
-  font-size: 0.8rem;
+.dev-signpost__detail-org {
+  font-size: 0.82rem;
+  font-weight: 500;
   color: #2044ff;
-  font-weight: 600;
 }
 
-.dev-ribbon__detail-desc {
-  margin: 0 0 0.7rem;
-  font-size: 0.85rem;
+.dev-signpost__detail-desc {
+  margin: 0 0 0.75rem;
+  font-size: 0.86rem;
   line-height: 1.55;
   color: #3f3f46;
 }
 
-.dev-ribbon__detail-stack {
+.dev-signpost__detail-stack {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.35rem;
+  gap: 0.4rem;
 }
 
-.dev-ribbon__detail-chip {
-  padding: 0.18rem 0.55rem;
+.dev-signpost__detail-chip {
+  padding: 0.2rem 0.55rem;
   border-radius: 2px;
   background: rgba(10, 10, 11, 0.06);
+  border: 1px solid rgba(10, 10, 11, 0.1);
   font-family: var(--font-mono, monospace);
-  font-size: 0.7rem;
+  font-size: 0.68rem;
   font-weight: 600;
   color: #18181b;
 }
 
+/* ==========================================================================
+   Responsive
+   ========================================================================== */
+
 @media (max-width: 768px) {
-  .dev-ribbon-section {
-    padding: 2.25rem 1rem;
+  .dev-signpost__focus-grid {
+    width: 100%;
   }
 
-  .dev-ribbon__top {
-    gap: 1rem;
-    margin-bottom: 1rem;
-  }
-
-  .dev-ribbon__graphic-wrap {
+  .dev-signpost__axis-cue {
     display: none;
   }
 
-  .dev-ribbon__focus-grid {
-    width: 100%;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.4rem;
+  .dev-signpost__pole-wrap {
+    left: 20px;
+    transform: none;
   }
 
-  .dev-ribbon__focus-item {
-    padding: 0.38rem 0.52rem;
-    gap: 0.4rem;
-  }
-
-  .dev-ribbon__focus-metric {
-    font-size: 0.62rem;
-    padding: 0.12rem 0.34rem;
-  }
-
-  .dev-ribbon__focus-label {
-    font-size: 0.68rem;
-    white-space: normal;
-    overflow-wrap: anywhere;
-  }
-
-  .dev-ribbon__mobile-list {
-    display: grid;
-    grid-template-columns: 1fr;
+  .dev-signpost__tier {
+    grid-template-columns: 24px minmax(0, 1fr);
     gap: 0.5rem;
-    margin: 0.4rem 0 0.65rem;
+    min-height: 64px;
   }
 
-  .dev-ribbon__mobile-item {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 0.5rem 0.65rem;
-    min-height: 44px;
-    padding: 0.7rem 0.85rem;
-    border-radius: 4px;
-    border: 1px solid rgba(10, 10, 11, 0.12);
-    background: #ffffff;
-    color: #0a0a0b;
-    cursor: pointer;
+  .dev-signpost__ghost {
+    display: none;
+  }
+
+  .dev-signpost__tier--left .dev-signpost__sign,
+  .dev-signpost__tier--right .dev-signpost__sign {
+    grid-column: 2;
+    justify-self: stretch;
+    margin: 0;
+    max-width: none;
+    flex-direction: row;
     text-align: left;
+    padding: 0.65rem 1.75rem 0.65rem 0.9rem;
+    clip-path: polygon(
+      0% 0%,
+      calc(100% - 18px) 0%,
+      100% 50%,
+      calc(100% - 18px) 100%,
+      0% 100%
+    );
+    transform: none;
   }
 
-  .dev-ribbon__mobile-item.is-present {
-    border-left: 3px solid #c8ff00;
-  }
-
-  .dev-ribbon__mobile-item.is-active {
-    background: #0a0a0b;
-    color: #f4f4f2;
-    border-color: #0a0a0b;
-  }
-
-  .dev-ribbon__mobile-year {
-    font-family: var(--font-mono, monospace);
-    font-size: 0.68rem;
-    font-weight: 700;
-    color: #2044ff;
-    flex-shrink: 0;
-  }
-
-  .dev-ribbon__mobile-item.is-active .dev-ribbon__mobile-year {
-    color: #c8ff00;
-  }
-
-  .dev-ribbon__mobile-metric {
-    font-size: 0.84rem;
-    font-weight: 700;
-    flex: 1;
-    min-width: 0;
-    overflow-wrap: break-word;
-  }
-
-  .dev-ribbon__detail-card {
-    padding: 0.9rem 1rem;
-    margin-top: 0.5rem;
-  }
-
-  .dev-ribbon__detail-role {
-    font-size: 0.9rem;
-  }
-
-  .dev-ribbon__detail-org {
-    font-size: 0.76rem;
-  }
-
-  .dev-ribbon__detail-desc {
-    font-size: 0.82rem;
+  .dev-signpost__sign--left .dev-signpost__sign-meta {
+    justify-content: flex-start;
   }
 }
 
-@media (max-width: 359px) {
-  .dev-ribbon__focus-grid {
-    grid-template-columns: 1fr;
+@media (prefers-reduced-motion: reduce) {
+  .dev-signpost__sign {
+    transition: none;
   }
 }

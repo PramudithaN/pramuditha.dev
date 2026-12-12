@@ -12,14 +12,13 @@ interface ContributionApiResponse {
   contributions: ContributionDay[];
 }
 
+const CURRENT_YEAR = String(new Date().getFullYear());
+
 const YEAR_OPTIONS = [
+  { key: CURRENT_YEAR, label: CURRENT_YEAR },
+  ...(['2025', '2024', '2023', '2022'] as const).map((y) => ({ key: y, label: y })),
   { key: 'last', label: 'Last Year' },
-  { key: '2026', label: '2026' },
-  { key: '2025', label: '2025' },
-  { key: '2024', label: '2024' },
-  { key: '2023', label: '2023' },
-  { key: '2022', label: '2022' },
-] as const;
+].filter((item, index, arr) => arr.findIndex((x) => x.key === item.key) === index);
 
 const MONTH_NAMES = [
   'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
@@ -27,7 +26,7 @@ const MONTH_NAMES = [
 ] as const;
 
 export default function GitHubContributionGraph() {
-  const [selectedYear, setSelectedYear] = useState<string>('last');
+  const [selectedYear, setSelectedYear] = useState<string>(CURRENT_YEAR);
   const [data, setData] = useState<ContributionApiResponse | null>(null);
   const [isLoading, setIsLoading] = useState<boolean>(true);
   const [hoveredDay, setHoveredDay] = useState<ContributionDay | null>(null);

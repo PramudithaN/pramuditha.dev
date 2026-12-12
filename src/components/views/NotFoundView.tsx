@@ -197,7 +197,7 @@ export default function NotFoundView({ onNavigate }: NotFoundViewProps) {
         <div className="not-found-page__meta">
           <div className="not-found-page__eyebrow">
             <span className="not-found-page__code-pill">404</span>
-            <span>NO U-TURN // ROUTE DETOUR</span>
+            <span>NO U-TURN · ROUTE DETOUR</span>
           </div>
 
           <h1 id="not-found-heading" className="not-found-page__title">
@@ -207,7 +207,7 @@ export default function NotFoundView({ onNavigate }: NotFoundViewProps) {
           </h1>
 
           <p className="not-found-page__caption">
-            The route you requested does not exist on this map. No turning back required — jump back
+            The route you requested does not exist on this map. No turning back required, jump back
             home or pick a section below.
           </p>
 

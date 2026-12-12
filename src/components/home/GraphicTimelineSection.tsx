@@ -90,7 +90,7 @@ const CREATIVE_MILESTONES: readonly CreativeMilestone[] = [
     title: 'Freelance Designer',
     role: 'Independent · Brand & Visual Design',
     description:
-      'Independent visual designer from 2020 to present — crafting brand identities, social campaigns, posters, and custom digital artwork.',
+      'Independent visual designer from 2020 to present, crafting brand identities, social campaigns, posters, and custom digital artwork.',
     thumb: '/images/timeline/freelance-designer.avif',
     collage: [
       '/images/timeline/freelance-designer.avif',

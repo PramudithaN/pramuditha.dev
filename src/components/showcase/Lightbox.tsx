@@ -171,17 +171,9 @@ export default function Lightbox({ images, startIndex, onClose }: LightboxProps)
           <X size={16} />
         </button>
 
-        <div className="gfx-lightbox-media">
+        <div className={`gfx-lightbox-media ${!imgLoaded ? 'is-loading' : ''}`}>
           {!imgLoaded && (
-            <div
-              style={{
-                position: 'absolute',
-                inset: 0,
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-              }}
-            >
+            <div className="gfx-lightbox-loader">
               <ReactingGridLoader size="md" />
             </div>
           )}
@@ -197,7 +189,7 @@ export default function Lightbox({ images, startIndex, onClose }: LightboxProps)
           />
         </div>
 
-        {/* Bottom Glass Overlay matching Reference */}
+        {/* Bottom Glass Footer */}
         <div className="gfx-lightbox-overlay">
           {images.length > 1 && (
             <div className="gfx-lightbox-dots" aria-hidden="true">
