@@ -174,6 +174,24 @@ export default function HomeView({
       const secondTop = getHeroTransitionTarget();
       if (secondTop <= 0) return false;
 
+      // Settled on 2nd section (Developer Journey): each scroll steps through roles
+      // from earliest -> latest before releasing to the next section (or back to Hero).
+      if (Math.abs(current - secondTop) <= 8) {
+        if (deltaY < 0 && canBottomFaceScrollUp()) {
+          return false;
+        }
+        const stepEvent = new CustomEvent<{ direction: 1 | -1; handled: boolean }>(
+          'dev-journey:step',
+          { detail: { direction: deltaY > 0 ? 1 : -1, handled: false } }
+        );
+        window.dispatchEvent(stepEvent);
+        if (stepEvent.detail.handled) {
+          event.preventDefault();
+          event.stopPropagation();
+          return true;
+        }
+      }
+
       // Scrolling down from Hero or mid-transition -> smoothly settle on 2nd section
       if (deltaY > 0 && current < secondTop - 2) {
         event.preventDefault();

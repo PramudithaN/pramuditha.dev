@@ -1,575 +1,660 @@
 /* ==========================================================================
-   Developer Journey — Atmospheric Directional Signpost (Bottom -> Top)
+   Developer Journey — VS Code Project Explorer + Stepped Scroll Rail
    ========================================================================== */
 
-.dev-signpost-section {
+.dev-journey-section {
   position: relative;
   width: 100%;
-  padding: clamp(3.5rem, 6.5vw, 5.5rem) clamp(1.25rem, 4vw, 3.5rem);
-  background: linear-gradient(180deg, #fafaf8 0%, #f4f4f2 55%, #ecece8 100%);
-  color: #0a0a0b;
+  min-height: 100%;
+  display: flex;
+  align-items: center;
+  padding: clamp(2rem, 4.5vw, 3.75rem) clamp(1rem, 4vw, 3.25rem);
+  background: #0a0a0b;
+  color: #e4e4e7;
   font-family: var(--font-display, 'Plus Jakarta Sans', system-ui, sans-serif);
   overflow: hidden;
-  border-top: 1px solid rgba(10, 10, 11, 0.08);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
 }
 
-.dev-signpost-section[data-theme='dark'] {
-  background: linear-gradient(180deg, #f6f6f4 0%, #f0f0ec 100%);
-  color: #0a0a0b;
-}
-
-.dev-signpost__stage {
+.dev-journey__stage {
+  width: 100%;
   max-width: 1180px;
   margin: 0 auto;
   display: flex;
   flex-direction: column;
 }
 
-/* Top Row: Header + Focus Pills */
-.dev-signpost__top {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 1.5rem 2.5rem;
-  margin-bottom: clamp(1.25rem, 2.8vw, 2rem);
+/* ==========================================================================
+   VS Code Window Shell
+   ========================================================================== */
+
+.vsc-window {
+  width: 100%;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #0d0e11;
+  color: #e4e4e7;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow:
+    0 24px 64px rgba(10, 10, 11, 0.24),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
 }
 
-.dev-signpost__header {
-  max-width: 480px;
-}
-
-.dev-signpost__title {
-  margin: 0 0 0.55rem;
-  font-size: clamp(1.85rem, 3.3vw, 2.6rem);
-  font-weight: 700;
-  letter-spacing: -0.04em;
-  line-height: 1.05;
-  color: #0a0a0b;
-}
-
-.dev-signpost__title em {
-  font-family: var(--font-serif, 'Instrument Serif', Georgia, serif);
-  font-style: italic;
-  font-weight: 400;
-  color: #2044ff;
-}
-
-.dev-signpost__subtitle {
-  margin: 0;
-  font-size: 0.9rem;
-  line-height: 1.55;
-  color: #4b4b52;
-}
-
-/* Focus Breakdown Pills */
-.dev-signpost__focus-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.5rem;
-}
-
-.dev-signpost__focus-item {
+/* Title Bar */
+.vsc-titlebar {
   display: flex;
   align-items: center;
-  gap: 0.55rem;
-  min-width: 0;
-  padding: 0.45rem 0.75rem;
-  border-radius: 4px;
-  background: rgba(255, 255, 255, 0.85);
-  border: 1px solid rgba(10, 10, 11, 0.1);
-}
-
-.dev-signpost__focus-item.is-accent {
-  background: #0a0a0b;
-  border-color: #0a0a0b;
-}
-
-.dev-signpost__focus-metric {
-  padding: 0.14rem 0.42rem;
-  border-radius: 3px;
-  background: #0a0a0b;
-  color: #f4f4f2;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.65rem 1rem;
+  background: #14151a;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
   font-family: var(--font-mono, monospace);
+  font-size: 0.72rem;
+}
+
+.vsc-titlebar__dots {
+  display: flex;
+  align-items: center;
+  gap: 0.42rem;
+  flex-shrink: 0;
+}
+
+.vsc-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.vsc-dot--close {
+  background: #ff5f57;
+}
+.vsc-dot--min {
+  background: #febc2e;
+}
+.vsc-dot--max {
+  background: #28c840;
+}
+
+.vsc-titlebar__title {
+  color: #9c9ca6;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-align: center;
+}
+
+.vsc-titlebar__meta {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+
+.vsc-branch-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.16rem 0.48rem;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.06);
+  color: #d4d4d8;
   font-size: 0.68rem;
+}
+
+.vsc-step-pill {
+  padding: 0.16rem 0.5rem;
+  border-radius: 4px;
+  background: rgba(200, 255, 0, 0.14);
+  color: #c8ff00;
+  border: 1px solid rgba(200, 255, 0, 0.28);
+  font-size: 0.66rem;
   font-weight: 700;
-  white-space: nowrap;
 }
 
-.dev-signpost__focus-item.is-accent .dev-signpost__focus-metric {
+/* Mobile Quick Stepper (Hidden on Desktop) */
+.vsc-mobile-stepper {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  background: #111217;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  font-family: var(--font-mono, monospace);
+}
+
+.vsc-mobile-stepper__edge {
+  font-size: 0.6rem;
+  letter-spacing: 0.06em;
+  color: #71717a;
+  flex-shrink: 0;
+}
+
+.vsc-mobile-stepper__dots {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.vsc-mobile-stepper__btn {
+  padding: 0.24rem 0.52rem;
+  border-radius: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.04);
+  color: #9c9ca6;
+  font-family: var(--font-mono, monospace);
+  font-size: 0.66rem;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.vsc-mobile-stepper__btn.is-visited {
+  border-color: rgba(255, 255, 255, 0.28);
+  color: #e4e4e7;
+}
+
+.vsc-mobile-stepper__btn.is-active {
   background: #c8ff00;
+  border-color: #c8ff00;
   color: #0a0a0b;
+  font-weight: 700;
 }
 
-.dev-signpost__focus-label {
-  font-size: 0.74rem;
-  font-weight: 600;
-  color: #3f3f46;
-  white-space: nowrap;
-}
-
-.dev-signpost__focus-item.is-accent .dev-signpost__focus-label {
-  color: #f4f4f2;
+/* Split Workspace */
+.vsc-workspace {
+  display: grid;
+  grid-template-columns: minmax(280px, 360px) minmax(0, 1fr);
+  height: clamp(470px, 66dvh, 560px);
 }
 
 /* ==========================================================================
-   Atmospheric Sky-to-Horizon Signpost Canvas
+   Left Sidebar: Explorer + Stepped SVG Rail (Video Style)
    ========================================================================== */
 
-.dev-signpost__canvas {
+.vsc-explorer {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.16) transparent;
+  background: #111216;
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.vsc-explorer__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.6rem 0.9rem;
+  font-family: var(--font-mono, monospace);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #8f8f99;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.vsc-explorer__hint {
+  color: #c8ff00;
+  font-weight: 600;
+  font-size: 0.62rem;
+}
+
+.vsc-tree {
   position: relative;
-  width: 100%;
-  border-radius: 8px;
-  overflow: hidden;
-  padding: clamp(2.4rem, 4.5vw, 3.6rem) clamp(1rem, 3vw, 2.5rem) clamp(3.2rem, 5.5vw, 4.4rem);
-  background:
-    radial-gradient(ellipse 90% 55% at 50% 0%, rgba(32, 68, 255, 0.28) 0%, transparent 70%),
-    linear-gradient(180deg, #0c1934 0%, #152e60 44%, #1f4587 76%, #182e4a 92%, #0a0a0b 100%);
-  box-shadow:
-    0 24px 60px rgba(10, 10, 11, 0.16),
-    inset 0 0 0 1px rgba(244, 244, 242, 0.12);
+  padding: 0.45rem 0.5rem 0.75rem 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
 }
 
-/* Subtle film-grain atmosphere */
-.dev-signpost__sky {
+/* Stepped SVG Path Overlay */
+.vsc-tree__rail-svg {
   position: absolute;
-  inset: 0;
-  pointer-events: none;
-  opacity: 0.14;
-  background-image: radial-gradient(rgba(244, 244, 242, 0.45) 0.75px, transparent 0.75px);
-  background-size: 16px 16px;
-}
-
-/* Grounded Horizon Silhouette at Bottom */
-.dev-signpost__horizon {
-  position: absolute;
-  left: -4%;
-  right: -4%;
-  bottom: -14px;
-  height: 76px;
-  pointer-events: none;
-  background:
-    radial-gradient(ellipse 60% 100% at 50% 100%, #141c12 0%, #0a0a0b 74%);
-  border-top: 1px solid rgba(200, 255, 0, 0.14);
-  border-radius: 50% 50% 0 0 / 38px 38px 0 0;
-}
-
-/* Central Vertical Signpost Pole + Dotted Ghost Outline */
-.dev-signpost__pole-wrap {
-  position: absolute;
-  top: clamp(1.5rem, 3vw, 2.2rem);
-  bottom: 0;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 24px;
+  top: 0;
+  left: 0;
+  width: 56px;
+  height: 100%;
   pointer-events: none;
   z-index: 2;
 }
 
-.dev-signpost__pole {
-  position: absolute;
-  top: 18px;
-  bottom: 0;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 14px;
-  border-radius: 7px 7px 0 0;
-  background: linear-gradient(
-    90deg,
-    #d8d6cf 0%,
-    #f4f4f2 42%,
-    #a8a69e 78%,
-    #6c6a64 100%
-  );
-  box-shadow:
-    0 0 24px rgba(10, 10, 11, 0.45),
-    inset 0 2px 4px rgba(255, 255, 255, 0.7);
+.vsc-rail__upcoming {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.2);
+  stroke-width: 1.5;
+  stroke-dasharray: 4 4;
+  stroke-linecap: round;
 }
 
-.dev-signpost__pole-ghost {
-  position: absolute;
-  top: 0;
-  bottom: 10px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 22px;
-  border-radius: 11px 11px 0 0;
-  border: 2px dotted rgba(244, 244, 242, 0.58);
-  border-bottom: none;
+.vsc-rail__visited {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.78);
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
-/* Chronological Direction Cue (Bottom Earlier -> Top Recent) */
-.dev-signpost__axis-cue {
-  position: absolute;
-  top: 1.5rem;
-  bottom: 3.4rem;
-  left: clamp(0.85rem, 2.2vw, 1.75rem);
-  z-index: 4;
+.vsc-rail__node {
+  fill: #111216;
+  stroke: rgba(255, 255, 255, 0.34);
+  stroke-width: 1.5;
+  transition: all 0.2s ease;
+}
+
+.vsc-rail__node.is-visited {
+  fill: rgba(255, 255, 255, 0.78);
+  stroke: #ffffff;
+}
+
+.vsc-rail__cursor path {
+  fill: #ffffff;
+  filter: drop-shadow(0 0 6px rgba(200, 255, 0, 0.85));
+}
+
+/* Tree Rows */
+.vsc-tree__branch {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: space-between;
-  font-family: var(--font-mono, monospace);
-  font-size: 0.58rem;
-  font-weight: 700;
-  letter-spacing: 0.16em;
-  color: rgba(244, 244, 242, 0.55);
-  pointer-events: none;
+  gap: 2px;
 }
 
-.dev-signpost__axis-line {
-  width: 1px;
-  flex: 1;
-  margin: 0.5rem 0;
-  background: linear-gradient(
-    to top,
-    rgba(244, 244, 242, 0.12),
-    rgba(200, 255, 0, 0.65)
-  );
-}
-
-/* Stacked Tiers (Top = Recent, Bottom = Earlier) */
-.dev-signpost__tiers {
-  position: relative;
-  z-index: 5;
-  max-width: 920px;
-  margin: 0 auto;
+.vsc-tree__children {
   display: flex;
   flex-direction: column;
-  gap: clamp(1rem, 2.2vw, 1.5rem);
+  gap: 2px;
+  animation: vscExpandFade 0.18s ease-out;
 }
 
-.dev-signpost__tier {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 24px minmax(0, 1fr);
-  align-items: center;
-  min-height: 74px;
+@keyframes vscExpandFade {
+  from {
+    opacity: 0;
+    transform: translateY(-3px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
-/* Place Solid Sign on Left or Right of Center Post */
-.dev-signpost__tier--right .dev-signpost__sign {
-  grid-column: 3;
-  justify-self: start;
-}
-
-.dev-signpost__tier--right .dev-signpost__ghost {
-  grid-column: 1;
-  justify-self: end;
-}
-
-.dev-signpost__tier--left .dev-signpost__sign {
-  grid-column: 1;
-  justify-self: end;
-}
-
-.dev-signpost__tier--left .dev-signpost__ghost {
-  grid-column: 3;
-  justify-self: start;
-}
-
-/* Interactive Directional Arrow Sign */
-.dev-signpost__sign {
+.vsc-tree__row {
   position: relative;
-  appearance: none;
+  display: flex;
+  align-items: center;
+  gap: 0.42rem;
+  width: 100%;
+  min-height: 34px;
   border: none;
-  background: #f4f4f2;
-  color: #0a0a0b;
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.65rem;
-  min-width: min(100%, 275px);
-  max-width: 340px;
-  text-align: left;
-  transition:
-    transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
-    background-color 0.22s ease,
-    color 0.22s ease,
-    filter 0.22s ease;
-  filter: drop-shadow(0 12px 22px rgba(6, 10, 22, 0.42));
-}
-
-.dev-signpost__sign--right {
-  margin-left: -4px;
-  padding: 0.72rem 2.15rem 0.72rem 1rem;
-  clip-path: polygon(
-    0% 0%,
-    calc(100% - 22px) 0%,
-    100% 50%,
-    calc(100% - 22px) 100%,
-    0% 100%
-  );
-  transform: rotate(-1.2deg);
-}
-
-.dev-signpost__sign--left {
-  margin-right: -4px;
-  padding: 0.72rem 1rem 0.72rem 2.15rem;
-  flex-direction: row-reverse;
-  text-align: right;
-  clip-path: polygon(
-    22px 0%,
-    100% 0%,
-    100% 100%,
-    22px 100%,
-    0% 50%
-  );
-  transform: rotate(1.2deg);
-}
-
-.dev-signpost__sign:hover {
-  transform: rotate(0deg) scale(1.03);
-}
-
-.dev-signpost__sign.is-active {
-  background: #0a0a0b;
-  color: #f4f4f2;
-  transform: rotate(0deg) scale(1.04);
-  filter: drop-shadow(0 0 18px rgba(200, 255, 0, 0.28));
-}
-
-.dev-signpost__sign-bolt {
-  flex-shrink: 0;
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: rgba(10, 10, 11, 0.28);
-  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.4);
-}
-
-.dev-signpost__sign.is-active .dev-signpost__sign-bolt {
-  background: #c8ff00;
-  box-shadow: 0 0 8px rgba(200, 255, 0, 0.8);
-}
-
-.dev-signpost__sign-body {
-  display: flex;
-  flex-direction: column;
-  gap: 0.2rem;
-  min-width: 0;
-}
-
-.dev-signpost__sign-meta {
-  display: flex;
-  align-items: center;
-  gap: 0.45rem;
-  flex-wrap: wrap;
-}
-
-.dev-signpost__sign--left .dev-signpost__sign-meta {
-  justify-content: flex-end;
-}
-
-.dev-signpost__sign-year {
+  border-radius: 5px;
+  background: transparent;
+  color: #8b8b96;
   font-family: var(--font-mono, monospace);
-  font-size: 0.64rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  color: #2044ff;
+  font-size: 0.76rem;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.16s ease, color 0.16s ease;
 }
 
-.dev-signpost__sign.is-active .dev-signpost__sign-year {
+.vsc-tree__row--root {
+  padding: 0.36rem 0.65rem 0.36rem 26px;
+  color: #d4d4d8;
+  font-weight: 700;
+}
+
+.vsc-tree__row--folder {
+  padding: 0.36rem 0.65rem 0.36rem 38px;
+}
+
+.vsc-tree__row--file {
+  padding: 0.3rem 0.65rem 0.3rem 52px;
+  min-height: 30px;
+  font-size: 0.73rem;
+}
+
+.vsc-tree__row:hover {
+  background: rgba(255, 255, 255, 0.05);
+  color: #e4e4e7;
+}
+
+.vsc-tree__row.is-visited {
+  color: #b8b8c2;
+}
+
+.vsc-tree__row.is-active {
+  background: rgba(255, 255, 255, 0.09);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.vsc-tree__name {
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.vsc-tree__badge {
+  font-size: 0.6rem;
+  padding: 0.1rem 0.38rem;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #a1a1aa;
+  flex-shrink: 0;
+}
+
+.vsc-tree__year {
+  font-size: 0.64rem;
+  color: #71717a;
+  flex-shrink: 0;
+}
+
+.vsc-tree__year.is-present {
+  color: #c8ff00;
+  font-weight: 700;
+}
+
+.vsc-chevron {
+  flex-shrink: 0;
+  color: #71717a;
+  transition: transform 0.16s ease;
+}
+
+.vsc-chevron.is-open {
+  transform: rotate(90deg);
+  color: #d4d4d8;
+}
+
+.vsc-folder-icon {
+  flex-shrink: 0;
+  color: #60a5fa;
+}
+
+.vsc-folder-icon.is-root {
   color: #c8ff00;
 }
 
-.dev-signpost__sign-present {
-  padding: 0.08rem 0.36rem;
-  border-radius: 2px;
-  background: #c8ff00;
-  color: #0a0a0b;
-  font-family: var(--font-mono, monospace);
-  font-size: 0.54rem;
-  font-weight: 800;
-  letter-spacing: 0.08em;
+.vsc-folder-icon.is-open {
+  color: #93c5fd;
 }
 
-.dev-signpost__sign-role {
-  font-size: clamp(0.88rem, 1.4vw, 1.02rem);
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  line-height: 1.2;
+.vsc-icon {
+  flex-shrink: 0;
 }
 
-/* Dotted-Outline Ghost Arrow & Floating Poetic Label (Reference Signature) */
-.dev-signpost__ghost {
-  display: flex;
-  align-items: center;
-  gap: 0.85rem;
-  padding: 0 0.75rem;
-  pointer-events: none;
+.vsc-icon--md {
+  color: #60a5fa;
 }
 
-.dev-signpost__ghost--left {
-  flex-direction: row;
+.vsc-icon--json {
+  color: #facc15;
 }
 
-.dev-signpost__ghost--right {
-  flex-direction: row-reverse;
-}
-
-.dev-signpost__ghost-label {
-  font-size: clamp(0.76rem, 1.2vw, 0.92rem);
-  font-weight: 400;
-  letter-spacing: 0.02em;
-  color: rgba(244, 244, 242, 0.82);
-  white-space: nowrap;
-  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
-}
-
-.dev-signpost__ghost-arrow {
-  width: clamp(72px, 11vw, 140px);
-  height: 36px;
-  border: 2px dotted rgba(244, 244, 242, 0.65);
-  border-radius: 4px;
-  opacity: 0.78;
-}
-
-.dev-signpost__ghost--left .dev-signpost__ghost-arrow {
-  border-radius: 18px 3px 3px 18px;
-  transform: rotate(-2deg);
-}
-
-.dev-signpost__ghost--right .dev-signpost__ghost-arrow {
-  border-radius: 3px 18px 18px 3px;
-  transform: rotate(2deg);
+.vsc-icon--ts {
+  color: #38bdf8;
 }
 
 /* ==========================================================================
-   Active Milestone Detail Card
+   Right Pane: VS Code Editor
    ========================================================================== */
 
-.dev-signpost__detail-card {
-  margin-top: 1rem;
-  padding: 1.15rem 1.35rem;
-  border-radius: 4px;
-  background: rgba(255, 255, 255, 0.92);
-  border: 1px solid rgba(10, 10, 11, 0.12);
-  box-shadow: 0 12px 30px rgba(10, 10, 11, 0.06);
+.vsc-editor {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  background: #0d0e11;
 }
 
-.dev-signpost__detail-card.is-present {
-  border-left: 4px solid #c8ff00;
+.vsc-tabs {
+  display: flex;
+  align-items: stretch;
+  overflow-x: auto;
+  scrollbar-width: none;
+  background: #14151a;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
-.dev-signpost__detail-head {
+.vsc-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.58rem 0.95rem;
+  border: none;
+  border-right: 1px solid rgba(255, 255, 255, 0.07);
+  background: transparent;
+  color: #8b8b96;
+  font-family: var(--font-mono, monospace);
+  font-size: 0.74rem;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.vsc-tab:hover {
+  background: rgba(255, 255, 255, 0.04);
+  color: #e4e4e7;
+}
+
+.vsc-tab.is-active {
+  background: #0d0e11;
+  color: #ffffff;
+  box-shadow: inset 0 2px 0 #c8ff00;
+}
+
+.vsc-breadcrumbs {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.5rem 0.75rem;
-  margin-bottom: 0.45rem;
-}
-
-.dev-signpost__detail-year {
-  padding: 0.16rem 0.55rem;
-  border-radius: 2px;
-  background: #0a0a0b;
-  color: #c8ff00;
+  gap: 0.25rem 0.35rem;
+  padding: 0.45rem 1.15rem;
   font-family: var(--font-mono, monospace);
-  font-size: 0.7rem;
-  font-weight: 700;
+  font-size: 0.68rem;
+  color: #71717a;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
 }
 
-.dev-signpost__detail-present {
-  padding: 0.16rem 0.5rem;
-  border-radius: 2px;
+.vsc-breadcrumbs__folder {
+  color: #93c5fd;
+}
+
+.vsc-breadcrumbs__file {
+  color: #e4e4e7;
+}
+
+.vsc-code-area {
+  flex: 1;
+  min-height: 0;
+  padding: clamp(1rem, 2.2vw, 1.45rem) clamp(1rem, 2.4vw, 1.65rem);
+  overflow-x: auto;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.16) transparent;
+}
+
+/* README View inside VS Code */
+.vsc-readme {
+  animation: vscReadmeFade 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes vscReadmeFade {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.vsc-readme__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+  margin-bottom: 0.65rem;
+}
+
+.vsc-readme__year {
+  font-family: var(--font-mono, monospace);
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: #c8ff00;
+}
+
+.vsc-readme__present {
+  padding: 0.14rem 0.48rem;
+  border-radius: 3px;
   background: #c8ff00;
   color: #0a0a0b;
   font-family: var(--font-mono, monospace);
-  font-size: 0.66rem;
+  font-size: 0.62rem;
   font-weight: 800;
   letter-spacing: 0.06em;
 }
 
-.dev-signpost__detail-role {
-  font-size: 1rem;
+.vsc-readme__role {
+  margin: 0 0 0.25rem;
+  font-size: clamp(1.15rem, 2vw, 1.45rem);
   font-weight: 700;
-  color: #0a0a0b;
+  letter-spacing: -0.02em;
+  color: #ffffff;
 }
 
-.dev-signpost__detail-org {
-  font-size: 0.82rem;
-  font-weight: 500;
-  color: #2044ff;
+.vsc-readme__org {
+  margin: 0 0 0.8rem;
+  font-family: var(--font-mono, monospace);
+  font-size: 0.76rem;
+  color: #93c5fd;
 }
 
-.dev-signpost__detail-desc {
-  margin: 0 0 0.75rem;
-  font-size: 0.86rem;
-  line-height: 1.55;
-  color: #3f3f46;
+.vsc-readme__desc {
+  margin: 0 0 1rem;
+  font-size: 0.88rem;
+  line-height: 1.6;
+  color: #c4c4cc;
+  max-width: 66ch;
 }
 
-.dev-signpost__detail-stack {
+.vsc-readme__section-label {
+  margin: 0.9rem 0 0.45rem;
+  font-family: var(--font-mono, monospace);
+  font-size: 0.7rem;
+  color: #6a9955;
+}
+
+.vsc-readme__stack {
   display: flex;
   flex-wrap: wrap;
   gap: 0.4rem;
 }
 
-.dev-signpost__detail-chip {
-  padding: 0.2rem 0.55rem;
-  border-radius: 2px;
-  background: rgba(10, 10, 11, 0.06);
-  border: 1px solid rgba(10, 10, 11, 0.1);
+.vsc-chip {
+  padding: 0.24rem 0.56rem;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
   font-family: var(--font-mono, monospace);
-  font-size: 0.68rem;
-  font-weight: 600;
-  color: #18181b;
+  font-size: 0.7rem;
+  color: #e4e4e7;
+}
+
+.vsc-readme__list {
+  margin: 0;
+  padding-left: 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: #b4b4be;
+}
+
+/* Bottom Status Bar */
+.vsc-statusbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.36rem 0.9rem;
+  background: #171923;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  font-family: var(--font-mono, monospace);
+  font-size: 0.66rem;
+  color: #9c9ca6;
+}
+
+.vsc-statusbar__left,
+.vsc-statusbar__right {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  min-width: 0;
+}
+
+.vsc-status-remote {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  color: #c8ff00;
+  font-weight: 700;
 }
 
 /* ==========================================================================
-   Responsive
+   Responsive Breakpoints (Tablet & Mobile)
    ========================================================================== */
 
-@media (max-width: 768px) {
-  .dev-signpost__focus-grid {
-    width: 100%;
+@media (max-width: 860px) {
+  .vsc-workspace {
+    grid-template-columns: 1fr;
+    height: auto;
+    min-height: 0;
   }
 
-  .dev-signpost__axis-cue {
+  .vsc-explorer {
+    max-height: 260px;
+    border-right: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .vsc-code-area {
+    min-height: 320px;
+    max-height: 46dvh;
+  }
+
+  .vsc-mobile-stepper {
+    display: flex;
+  }
+
+  .vsc-titlebar__title {
     display: none;
-  }
-
-  .dev-signpost__pole-wrap {
-    left: 20px;
-    transform: none;
-  }
-
-  .dev-signpost__tier {
-    grid-template-columns: 24px minmax(0, 1fr);
-    gap: 0.5rem;
-    min-height: 64px;
-  }
-
-  .dev-signpost__ghost {
-    display: none;
-  }
-
-  .dev-signpost__tier--left .dev-signpost__sign,
-  .dev-signpost__tier--right .dev-signpost__sign {
-    grid-column: 2;
-    justify-self: stretch;
-    margin: 0;
-    max-width: none;
-    flex-direction: row;
-    text-align: left;
-    padding: 0.65rem 1.75rem 0.65rem 0.9rem;
-    clip-path: polygon(
-      0% 0%,
-      calc(100% - 18px) 0%,
-      100% 50%,
-      calc(100% - 18px) 100%,
-      0% 100%
-    );
-    transform: none;
-  }
-
-  .dev-signpost__sign--left .dev-signpost__sign-meta {
-    justify-content: flex-start;
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .dev-signpost__sign {
-    transition: none;
+@media (max-width: 560px) {
+  .dev-journey-section {
+    padding: 1.25rem 0.75rem;
+  }
+
+  .vsc-tree__row {
+    min-height: 40px;
+  }
+
+  .vsc-tree__row--file {
+    min-height: 36px;
+  }
+
+  .vsc-statusbar__right {
+    display: none;
+  }
+
+  .vsc-code-area {
+    padding: 0.9rem;
   }
 }

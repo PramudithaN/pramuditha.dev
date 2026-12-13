@@ -72,21 +72,21 @@
 
 .hero-cube-face--bottom {
   transform: rotateX(-90deg) translateZ(50dvh);
-  background: #f4f4f2;
+  background: #0a0a0b;
   display: flex;
   align-items: center;
   overflow-y: auto;
 }
 
-.hero-cube-face--bottom .dev-ribbon-section {
+.hero-cube-face--bottom .dev-journey-section {
   min-height: 100%;
   display: flex;
   align-items: center;
-  padding-top: clamp(2rem, 4vw, 3.25rem);
-  padding-bottom: clamp(2rem, 4vw, 3.25rem);
+  padding-top: clamp(1.75rem, 3.5vw, 2.75rem);
+  padding-bottom: clamp(1.75rem, 3.5vw, 2.75rem);
 }
 
-.hero-cube-face--bottom .dev-ribbon__stage {
+.hero-cube-face--bottom .dev-journey__stage {
   width: 100%;
 }
 
@@ -95,9 +95,9 @@
     align-items: flex-start;
   }
 
-  .hero-cube-face--bottom .dev-ribbon-section {
-    padding-top: 2.5rem;
-    padding-bottom: 2.5rem;
+  .hero-cube-face--bottom .dev-journey-section {
+    padding-top: 1.5rem;
+    padding-bottom: 1.5rem;
   }
 }
 

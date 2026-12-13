@@ -1,4 +1,18 @@
-import { useMemo, useState } from 'react';
+import {
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+} from 'react';
+import {
+  ChevronRight,
+  FileText,
+  Folder,
+  FolderOpen,
+  GitBranch,
+} from 'lucide-react';
 import type { ExperienceItem, ThemeMode } from '../../types';
 import './developer-timeline.css';
 
@@ -7,94 +21,118 @@ export interface DeveloperTimelineSectionProps {
   experiences?: ExperienceItem[];
 }
 
-interface SignpostMilestone {
+interface JourneyMilestone {
   id: string;
+  folderName: string;
   year: string;
   shortTitle: string;
   role: string;
   org: string;
   description: string;
+  accomplishments: readonly string[];
   stack: readonly string[];
   isPresent: boolean;
-  poeticLabel: string;
 }
 
-const DEFAULT_MILESTONES: readonly SignpostMilestone[] = [
+interface TreeRowDescriptor {
+  key: string;
+  milestoneId: string;
+  depth: 0 | 1 | 2;
+  kind: 'root' | 'folder' | 'file';
+}
+
+const DEFAULT_MILESTONES: readonly JourneyMilestone[] = [
   {
     id: 'freelance-2022',
+    folderName: '2022-freelance-dev',
     year: '2022 - Present',
     shortTitle: 'Freelance Developer',
     role: 'Freelance Developer',
     org: 'Self-Employed · Independent Full-Stack Developer',
     description:
       'Architected and delivered end-to-end full-stack applications for diverse freelance clients, transforming requirements into production-ready software solutions.',
+    accomplishments: [
+      'Architected and delivered end-to-end full-stack applications for diverse freelance clients.',
+      'Developed high-performance web applications utilizing React, Next.js, Spring Boot, and Node.js.',
+      'Designed and integrated CI/CD pipelines and deployment automation setups.',
+    ],
     stack: ['React', 'Next.js', 'Spring Boot', 'Node.js', 'Tailwind CSS'],
     isPresent: true,
-    poeticLabel: 'Different Paths',
   },
   {
     id: 'trainee-2022',
+    folderName: '2022-trainee-se',
     year: 'Mar 2022 - Oct 2023',
     shortTitle: 'Trainee Software Engineer',
     role: 'Trainee Software Engineer',
     org: 'LOLC Technologies · Fusion',
     description:
       'Joined LOLC Technologies (Fusion Team) as a Trainee Software Engineer, building React & TypeScript UI components, Java modules, Oracle Forms, and Jasper Reports.',
-    stack: ['Java', 'React', 'TypeScript', 'Oracle'],
+    accomplishments: [
+      'Created Figma designs and improved user experience as part of the UI/UX team.',
+      'Gained hands-on frontend experience using React, TypeScript, and responsive layouts.',
+      'Worked with Java, Oracle Forms, and Jasper Reports for backend and reporting modules.',
+    ],
+    stack: ['Java', 'React', 'TypeScript', 'Oracle', 'Figma'],
     isPresent: false,
-    poeticLabel: 'Same Sky',
   },
   {
     id: 'associate-2023',
+    folderName: '2023-associate-se',
     year: '2023 - 2024',
     shortTitle: 'Associate Software Engineer',
     role: 'Associate Software Engineer',
     org: 'LOLC Technologies · Fusion X',
     description:
       'Promoted to Associate Software Engineer on the Fusion X Team, delivering modular enterprise banking interfaces with React, Redux, and Ant Design alongside Jenkins CI/CD.',
-    stack: ['React', 'Redux', 'Ant Design', 'Jenkins'],
+    accomplishments: [
+      'Mastered React, TypeScript, Hooks, Forms, and Redux state management.',
+      'Built modular enterprise banking UI components with Ant Design (AntD).',
+      'Handled QA, UAT, and Prod deployments via Jenkins and ArgoCD CI/CD pipelines.',
+    ],
+    stack: ['React', 'Redux', 'Ant Design', 'Spring Boot', 'Jenkins'],
     isPresent: false,
-    poeticLabel: 'Growth',
   },
   {
     id: 'se-2024',
+    folderName: '2024-software-engineer',
     year: '2024 - Present',
     shortTitle: 'Software Engineer',
     role: 'Software Engineer',
     org: 'LOLC Technologies · Fusion X',
     description:
       'Engineering resilient core banking and enterprise lending systems across React, TypeScript, Spring Boot APIs, RBAC security, and ArgoCD deployments.',
+    accomplishments: [
+      'Engineering resilient core banking and enterprise lending systems across React, TypeScript, and Spring Boot.',
+      'Architecting modular frontend workflows with Redux, React Hooks, and Ant Design.',
+      'Enforcing RBAC security, screen permissions, and parameterized API hardening.',
+    ],
     stack: ['Spring Boot', 'React', 'TypeScript', 'RBAC', 'ArgoCD'],
     isPresent: true,
-    poeticLabel: 'New Possibilities',
   },
 ];
 
-const POETIC_LABELS = [
-  'Different Paths',
-  'Same Sky',
-  'Growth',
-  'New Possibilities',
-  'A Brighter You',
-] as const;
-
-const FOCUS_PILLS = [
-  { metric: '4+ yrs', label: 'Enterprise FinTech', accent: true },
-  { metric: '2 Active', label: 'Current Roles', accent: false },
-  { metric: 'Full-Stack', label: 'React · Spring Boot', accent: false },
-  { metric: 'Freelance', label: 'Web · AI · Design', accent: false },
-];
+function slugifyFolderName(duration: string, title: string): string {
+  const yearMatch = duration.match(/\d{4}/);
+  const yearPrefix = yearMatch ? `${yearMatch[0]}-` : '';
+  const slug = title
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+  return `${yearPrefix}${slug}`;
+}
 
 function mapExperiencesToMilestones(
   experiences?: ExperienceItem[]
-): readonly SignpostMilestone[] {
+): readonly JourneyMilestone[] {
   const visible = (experiences ?? []).filter((e) => !e.hidden);
   if (visible.length === 0) return DEFAULT_MILESTONES;
 
-  // Order oldest -> newest chronologically
+  // Order oldest -> newest chronologically (Start -> Present)
   const chronological = [...visible].reverse();
-  return chronological.map((exp, idx) => ({
+  return chronological.map((exp) => ({
     id: exp.id,
+    folderName: slugifyFolderName(exp.duration, exp.title),
     year: exp.duration,
     shortTitle: exp.title,
     role: exp.title,
@@ -102,158 +140,588 @@ function mapExperiencesToMilestones(
     description:
       exp.accomplishments[0] ||
       `${exp.title} at ${exp.company} (${exp.role}).`,
-    stack: exp.tech.slice(0, 5),
+    accomplishments:
+      exp.accomplishments.length > 0
+        ? exp.accomplishments
+        : [`${exp.title} at ${exp.company}`],
+    stack: exp.tech.slice(0, 6),
     isPresent: /present/i.test(exp.duration),
-    poeticLabel: POETIC_LABELS[idx % POETIC_LABELS.length],
   }));
+}
+
+interface Point {
+  x: number;
+  y: number;
+}
+
+/**
+ * Builds an SVG path string with 45-degree diagonal transitions between
+ * changing indentation levels, matching the stepped tree rail aesthetic.
+ */
+function buildSteppedPath(points: readonly Point[]): string {
+  if (points.length === 0) return '';
+  let d = `M ${points[0].x} ${points[0].y}`;
+  for (let i = 1; i < points.length; i += 1) {
+    const prev = points[i - 1];
+    const curr = points[i];
+    if (Math.abs(curr.x - prev.x) < 0.5) {
+      d += ` L ${curr.x} ${curr.y}`;
+    } else {
+      const dx = Math.abs(curr.x - prev.x);
+      const dy = Math.max(0, curr.y - prev.y);
+      const diagY = Math.min(dx, dy * 0.65);
+      const midY = prev.y + (dy - diagY) * 0.35;
+      d += ` L ${prev.x} ${midY} L ${curr.x} ${midY + diagY} L ${curr.x} ${curr.y}`;
+    }
+  }
+  return d;
+}
+
+/**
+ * Computes a point along the stepped polyline at normalized progress t in [0, 1].
+ */
+function interpolateAlongPoints(points: readonly Point[], t: number): Point {
+  if (points.length === 0) return { x: 16, y: 16 };
+  if (points.length === 1) return points[0];
+
+  const clamped = Math.max(0, Math.min(1, t));
+  const scaled = clamped * (points.length - 1);
+  const idx = Math.min(points.length - 2, Math.floor(scaled));
+  const localT = scaled - idx;
+  const p0 = points[idx];
+  const p1 = points[idx + 1];
+
+  return {
+    x: p0.x + (p1.x - p0.x) * localT,
+    y: p0.y + (p1.y - p0.y) * localT,
+  };
+}
+
+function ReadmeFileIcon() {
+  return <FileText size={14} className="vsc-icon vsc-icon--md" aria-hidden="true" />;
 }
 
 export default function DeveloperTimelineSection({
   theme,
   experiences,
 }: DeveloperTimelineSectionProps) {
-  const chronological = useMemo(
+  const milestones = useMemo(
     () => mapExperiencesToMilestones(experiences),
     [experiences]
   );
 
-  // Display top-to-bottom as newest -> oldest so earlier stages sit below and recent stages rise to the top
-  const topToBottom = useMemo(
-    () => [...chronological].reverse(),
-    [chronological]
-  );
+  const sectionRef = useRef<HTMLElement>(null);
+  const treeListRef = useRef<HTMLDivElement>(null);
+  const rowRefs = useRef<Record<string, HTMLButtonElement | null>>({});
+  const lastStepTimeRef = useRef<number>(0);
 
-  const [activeId, setActiveId] = useState<string>(
-    () => chronological[chronological.length - 1]?.id ?? 'se-2024'
-  );
-  const activeMilestone =
-    chronological.find((m) => m.id === activeId) ??
-    chronological[chronological.length - 1];
+  // Discrete step index: 0 = earliest role, milestones.length - 1 = present role
+  const [activeStepIndex, setActiveStepIndex] = useState(0);
+  const [animatedProgress, setAnimatedProgress] = useState(0);
+  const springStateRef = useRef({ value: 0, velocity: 0 });
+  const targetProgressRef = useRef(0);
+
+  const [isRootExpanded, setIsRootExpanded] = useState(true);
+  const [expandedIds, setExpandedIds] = useState<Record<string, boolean>>({});
+
+  const activeIndex =
+    milestones.length > 0
+      ? Math.min(milestones.length - 1, Math.max(0, activeStepIndex))
+      : 0;
+
+  // Build flat list of visible tree rows for SVG stepped-rail geometry
+  const visibleRows = useMemo<TreeRowDescriptor[]>(() => {
+    const rows: TreeRowDescriptor[] = [
+      { key: 'root', milestoneId: milestones[0]?.id ?? '', depth: 0, kind: 'root' },
+    ];
+    if (!isRootExpanded) return rows;
+    for (const m of milestones) {
+      rows.push({
+        key: `folder-${m.id}`,
+        milestoneId: m.id,
+        depth: 1,
+        kind: 'folder',
+      });
+      if (expandedIds[m.id]) {
+        rows.push({
+          key: `file-${m.id}-readme`,
+          milestoneId: m.id,
+          depth: 2,
+          kind: 'file',
+        });
+      }
+    }
+    return rows;
+  }, [milestones, expandedIds, isRootExpanded]);
+
+  const [railGeometry, setRailGeometry] = useState<{
+    height: number;
+    points: Point[];
+    folderIndices: number[];
+  }>({ height: 240, points: [], folderIndices: [] });
+
+  const measureRail = useCallback(() => {
+    const container = treeListRef.current;
+    if (!container) return;
+
+    const points: Point[] = [];
+    const folderIndices: number[] = [];
+
+    visibleRows.forEach((row) => {
+      const el = rowRefs.current[row.key];
+      if (!el) return;
+      // Use layout offsetTop rather than getBoundingClientRect() so CSS 3D cube transforms never squish coordinates
+      let top = 0;
+      let curr: HTMLElement | null = el;
+      while (curr && curr !== container) {
+        top += curr.offsetTop;
+        curr = curr.offsetParent as HTMLElement | null;
+      }
+      const y = top + el.offsetHeight / 2;
+      const x = row.depth === 0 ? 10 : row.depth === 1 ? 22 : 36;
+      if (row.kind === 'folder') {
+        folderIndices.push(points.length);
+      }
+      points.push({ x, y });
+    });
+
+    setRailGeometry({
+      height: Math.max(container.scrollHeight, 80),
+      points,
+      folderIndices,
+    });
+  }, [visibleRows]);
+
+  useLayoutEffect(() => {
+    measureRail();
+  }, [measureRail]);
+
+  useEffect(() => {
+    window.addEventListener('resize', measureRail, { passive: true });
+    return () => window.removeEventListener('resize', measureRail);
+  }, [measureRail]);
+
+  // Continuously spring-interpolate the stepped-rail cursor between role steps
+  const targetProgress =
+    milestones.length > 1 ? activeIndex / (milestones.length - 1) : 0;
+
+  useEffect(() => {
+    targetProgressRef.current = targetProgress;
+    let rafId = 0;
+    let lastTime = performance.now();
+    const stiffness = 140;
+    const damping = 22;
+
+    const tick = (now: number) => {
+      const dt = Math.min(0.032, Math.max(0.001, (now - lastTime) / 1000));
+      lastTime = now;
+
+      const state = springStateRef.current;
+      const target = targetProgressRef.current;
+      const displacement = state.value - target;
+      const force = -stiffness * displacement - damping * state.velocity;
+
+      state.velocity += force * dt;
+      state.value += state.velocity * dt;
+
+      if (Math.abs(displacement) < 0.0004 && Math.abs(state.velocity) < 0.0004) {
+        state.value = target;
+        state.velocity = 0;
+        setAnimatedProgress(target);
+        rafId = 0;
+        return;
+      }
+
+      setAnimatedProgress(state.value);
+      rafId = window.requestAnimationFrame(tick);
+    };
+
+    rafId = window.requestAnimationFrame(tick);
+    return () => {
+      if (rafId) window.cancelAnimationFrame(rafId);
+    };
+  }, [targetProgress]);
+
+  // Listen for discrete scroll-per-role step events from HomeView
+  useEffect(() => {
+    const onStep = (e: Event) => {
+      const custom = e as CustomEvent<{ direction: 1 | -1; handled: boolean }>;
+      if (!custom.detail || milestones.length <= 1) return;
+
+      const { direction } = custom.detail;
+      const now = performance.now();
+
+      // Absorb trailing wheel momentum within 320ms cooldown while still in range
+      const canMoveForward = direction === 1 && activeIndex < milestones.length - 1;
+      const canMoveBackward = direction === -1 && activeIndex > 0;
+      if (!canMoveForward && !canMoveBackward) {
+        if (now - lastStepTimeRef.current < 320) {
+          custom.detail.handled = true;
+        }
+        return;
+      }
+
+      custom.detail.handled = true;
+      if (now - lastStepTimeRef.current < 320) return;
+
+      lastStepTimeRef.current = now;
+      setActiveStepIndex((prev) =>
+        Math.min(milestones.length - 1, Math.max(0, prev + direction))
+      );
+    };
+
+    window.addEventListener('dev-journey:step', onStep);
+    return () => window.removeEventListener('dev-journey:step', onStep);
+  }, [activeIndex, milestones.length]);
+
+  const activeMilestone = milestones[activeIndex] ?? milestones[0];
+  const effectiveProgress = animatedProgress;
+
+  // Map effectiveProgress [0, 1] onto the folder points along the tree rail
+  const indicatorState = useMemo(() => {
+    const pts = railGeometry.points;
+    if (pts.length === 0) {
+      return {
+        fullPath: '',
+        visitedPath: '',
+        marker: { x: 24, y: 40 },
+        visitedUpToPointIndex: 0,
+      };
+    }
+
+    const firstFolderIdx = railGeometry.folderIndices[0] ?? 0;
+    const lastFolderIdx =
+      railGeometry.folderIndices[railGeometry.folderIndices.length - 1] ??
+      pts.length - 1;
+    const span = Math.max(1, lastFolderIdx - firstFolderIdx);
+    const floatPointIdx = firstFolderIdx + effectiveProgress * span;
+    const visitedCount = Math.max(1, Math.floor(floatPointIdx) + 1);
+
+    const fullPath = buildSteppedPath(pts);
+    const visitedSlice = pts.slice(0, visitedCount);
+    const marker = interpolateAlongPoints(
+      pts.slice(firstFolderIdx, lastFolderIdx + 1),
+      effectiveProgress
+    );
+    const visitedPath = buildSteppedPath([...visitedSlice, marker]);
+
+    return {
+      fullPath,
+      visitedPath,
+      marker,
+      visitedUpToPointIndex: floatPointIdx,
+    };
+  }, [railGeometry, effectiveProgress]);
+
+  const handleFolderClick = (milestoneId: string) => {
+    const idx = milestones.findIndex((m) => m.id === milestoneId);
+    if (idx !== -1) setActiveStepIndex(idx);
+    setExpandedIds((prev) => ({
+      ...prev,
+      [milestoneId]: !prev[milestoneId],
+    }));
+  };
+
+  const handleFileClick = (milestoneId: string) => {
+    const idx = milestones.findIndex((m) => m.id === milestoneId);
+    if (idx !== -1) setActiveStepIndex(idx);
+  };
+
+  const handleTimelineJump = (index: number) => {
+    const target = milestones[index];
+    if (!target) return;
+    setActiveStepIndex(index);
+    setExpandedIds((prev) => ({ ...prev, [target.id]: true }));
+  };
 
   return (
     <section
-      className="dev-signpost-section"
+      ref={sectionRef}
+      className="dev-journey-section"
       data-theme={theme}
-      aria-label="Developer Journey Signpost"
+      aria-label="Developer Journey Project Explorer"
     >
-      <div className="dev-signpost__stage">
-        {/* Top Row: Editorial Header + Responsive Focus Pills */}
-        <header className="dev-signpost__top">
-          <div className="dev-signpost__header">
-            <h2 className="dev-signpost__title">
-              Developer <em>Journey</em>
-            </h2>
-            <p className="dev-signpost__subtitle">
-              From early foundations below to recent engineering milestones at the
-              top, every turn along the signpost.
-            </p>
+      <div className="dev-journey__stage">
+        {/* VS Code Workspace Shell */}
+        <div className="vsc-window">
+          {/* VS Code Title Bar */}
+          <div className="vsc-titlebar">
+            <div className="vsc-titlebar__dots" aria-hidden="true">
+              <span className="vsc-dot vsc-dot--close" />
+              <span className="vsc-dot vsc-dot--min" />
+              <span className="vsc-dot vsc-dot--max" />
+            </div>
+            <div className="vsc-titlebar__title">
+              developer-journey — Visual Studio Code
+            </div>
+            <div className="vsc-titlebar__meta">
+              <span className="vsc-branch-pill">
+                <GitBranch size={12} aria-hidden="true" />
+                main
+              </span>
+              <span className="vsc-step-pill">
+                {activeIndex + 1}/{milestones.length} ·{' '}
+                {activeMilestone?.isPresent ? 'PRESENT' : activeMilestone?.year}
+              </span>
+            </div>
           </div>
 
-          <div className="dev-signpost__focus-grid" aria-label="Core engineering focus">
-            {FOCUS_PILLS.map((item) => (
-              <div
-                key={item.metric}
-                className={`dev-signpost__focus-item ${item.accent ? 'is-accent' : ''}`}
-              >
-                <span className="dev-signpost__focus-metric">{item.metric}</span>
-                <span className="dev-signpost__focus-label">{item.label}</span>
-              </div>
-            ))}
-          </div>
-        </header>
-
-        {/* Atmospheric Directional Signpost Canvas */}
-        <div className="dev-signpost__canvas">
-          {/* Subtle Sky-to-Horizon Atmospheric Backdrop */}
-          <div className="dev-signpost__sky" aria-hidden="true" />
-          <div className="dev-signpost__horizon" aria-hidden="true" />
-
-          {/* Central Vertical Signpost Pole + Dotted Ghost Outline */}
-          <div className="dev-signpost__pole-wrap" aria-hidden="true">
-            <div className="dev-signpost__pole-ghost" />
-            <div className="dev-signpost__pole" />
-          </div>
-
-          {/* Progression Direction Cue */}
-          <div className="dev-signpost__axis-cue" aria-hidden="true">
-            <span>RECENT</span>
-            <span className="dev-signpost__axis-line" />
-            <span>EARLIER</span>
-          </div>
-
-          {/* Stacked Directional Arrow Signs (Top = Most Recent, Bottom = Earliest) */}
-          <div className="dev-signpost__tiers" role="list" aria-label="Career milestones from recent at top to earlier below">
-            {topToBottom.map((m, idx) => {
-              const isActive = m.id === activeMilestone.id;
-              const side: 'left' | 'right' = idx % 2 === 0 ? 'right' : 'left';
-              const ghostSide: 'left' | 'right' = side === 'right' ? 'left' : 'right';
-
-              return (
-                <div
+          {/* Mobile Quick Step Bar (Start -> Present) */}
+          <div className="vsc-mobile-stepper" aria-label="Journey timeline quick selector">
+            <span className="vsc-mobile-stepper__edge">START</span>
+            <div className="vsc-mobile-stepper__dots">
+              {milestones.map((m, i) => (
+                <button
                   key={m.id}
-                  role="listitem"
-                  className={`dev-signpost__tier dev-signpost__tier--${side}`}
+                  type="button"
+                  className={`vsc-mobile-stepper__btn ${
+                    m.id === activeMilestone?.id ? 'is-active' : ''
+                  } ${i <= activeIndex ? 'is-visited' : ''}`}
+                  onClick={() => handleTimelineJump(i)}
+                  aria-label={`Jump to ${m.year}: ${m.shortTitle}`}
                 >
-                  {/* Dotted-Outline Ghost Arrow on Opposite Side (Reference Motif) */}
-                  <div
-                    className={`dev-signpost__ghost dev-signpost__ghost--${ghostSide}`}
+                  {m.year.match(/\d{4}/)?.[0] ?? i + 1}
+                </button>
+              ))}
+            </div>
+            <span className="vsc-mobile-stepper__edge">PRESENT</span>
+          </div>
+
+          {/* Main Split Workspace: Explorer Sidebar + Editor Area */}
+          <div className="vsc-workspace">
+            {/* Left Sidebar: Project Folder Explorer with Stepped Scroll Path */}
+            <aside className="vsc-explorer" aria-label="Project folder structure">
+              <div className="vsc-explorer__header">
+                <span>EXPLORER</span>
+                <span className="vsc-explorer__hint">START → PRESENT</span>
+              </div>
+
+              <div ref={treeListRef} className="vsc-tree" role="tree">
+                {/* Stepped SVG Path Overlay (Video Motif) */}
+                {isRootExpanded && railGeometry.points.length > 1 && (
+                  <svg
+                    className="vsc-tree__rail-svg"
+                    viewBox={`0 0 56 ${railGeometry.height}`}
+                    preserveAspectRatio="none"
                     aria-hidden="true"
                   >
-                    <span className="dev-signpost__ghost-label">{m.poeticLabel}</span>
-                    <div className="dev-signpost__ghost-arrow" />
-                  </div>
+                    {indicatorState.fullPath && (
+                      <path
+                        d={indicatorState.fullPath}
+                        className="vsc-rail__upcoming"
+                      />
+                    )}
+                    {indicatorState.visitedPath && (
+                      <path
+                        d={indicatorState.visitedPath}
+                        className="vsc-rail__visited"
+                      />
+                    )}
+                    {railGeometry.points.map((pt, idx) => {
+                      const isVisited = idx <= indicatorState.visitedUpToPointIndex;
+                      return (
+                        <circle
+                          key={`node-${idx}`}
+                          cx={pt.x}
+                          cy={pt.y}
+                          r={3.2}
+                          className={
+                            isVisited ? 'vsc-rail__node is-visited' : 'vsc-rail__node'
+                          }
+                        />
+                      );
+                    })}
+                    {/* Moving Journey Cursor / Plane-Style Indicator */}
+                    <g
+                      transform={`translate(${indicatorState.marker.x}, ${indicatorState.marker.y})`}
+                      className="vsc-rail__cursor"
+                    >
+                      <path
+                        d="M0 -6 L5.5 4 L1.5 2.5 L0 6.5 L-1.5 2.5 L-5.5 4 Z"
+                        transform="rotate(180)"
+                      />
+                    </g>
+                  </svg>
+                )}
 
-                  {/* Interactive Solid Directional Arrow Sign */}
-                  <button
-                    type="button"
-                    className={`dev-signpost__sign dev-signpost__sign--${side} ${
-                      isActive ? 'is-active' : ''
-                    } ${m.isPresent ? 'is-present' : ''}`}
-                    onClick={() => setActiveId(m.id)}
-                    onMouseEnter={() => setActiveId(m.id)}
-                    aria-pressed={isActive}
-                    aria-label={`${m.year}: ${m.role} at ${m.org}`}
-                  >
-                    <span className="dev-signpost__sign-bolt" aria-hidden="true" />
-                    <span className="dev-signpost__sign-body">
-                      <span className="dev-signpost__sign-meta">
-                        <span className="dev-signpost__sign-year">{m.year}</span>
-                        {m.isPresent && (
-                          <span className="dev-signpost__sign-present">PRESENT</span>
+                {/* Root Folder Row */}
+                <button
+                  ref={(el) => {
+                    rowRefs.current.root = el;
+                  }}
+                  type="button"
+                  role="treeitem"
+                  aria-expanded={isRootExpanded}
+                  className="vsc-tree__row vsc-tree__row--root"
+                  onClick={() => setIsRootExpanded((prev) => !prev)}
+                >
+                  <ChevronRight
+                    size={14}
+                    className={`vsc-chevron ${isRootExpanded ? 'is-open' : ''}`}
+                    aria-hidden="true"
+                  />
+                  {isRootExpanded ? (
+                    <FolderOpen size={15} className="vsc-folder-icon is-root" aria-hidden="true" />
+                  ) : (
+                    <Folder size={15} className="vsc-folder-icon is-root" aria-hidden="true" />
+                  )}
+                  <span className="vsc-tree__name">developer-journey</span>
+                  <span className="vsc-tree__badge">2022–NOW</span>
+                </button>
+
+                {/* Chronological Milestone Folders */}
+                {isRootExpanded &&
+                  milestones.map((m, idx) => {
+                  const isExpanded = Boolean(expandedIds[m.id]);
+                  const isActive = m.id === activeMilestone?.id;
+                  const isVisited = idx <= activeIndex;
+
+                  return (
+                    <div key={m.id} className="vsc-tree__branch">
+                      <button
+                        ref={(el) => {
+                          rowRefs.current[`folder-${m.id}`] = el;
+                        }}
+                        type="button"
+                        role="treeitem"
+                        aria-expanded={isExpanded}
+                        aria-selected={isActive}
+                        className={`vsc-tree__row vsc-tree__row--folder ${
+                          isActive ? 'is-active' : ''
+                        } ${isVisited ? 'is-visited' : ''}`}
+                        onClick={() => handleFolderClick(m.id)}
+                      >
+                        <ChevronRight
+                          size={14}
+                          className={`vsc-chevron ${isExpanded ? 'is-open' : ''}`}
+                          aria-hidden="true"
+                        />
+                        {isExpanded ? (
+                          <FolderOpen
+                            size={15}
+                            className="vsc-folder-icon is-open"
+                            aria-hidden="true"
+                          />
+                        ) : (
+                          <Folder size={15} className="vsc-folder-icon" aria-hidden="true" />
                         )}
-                      </span>
-                      <span className="dev-signpost__sign-role">{m.shortTitle}</span>
-                    </span>
-                  </button>
-                </div>
-              );
-            })}
-          </div>
-        </div>
+                        <span className="vsc-tree__name">{m.folderName}/</span>
+                        <span
+                          className={`vsc-tree__year ${m.isPresent ? 'is-present' : ''}`}
+                        >
+                          {m.isPresent ? 'NOW' : m.year.match(/\d{4}/)?.[0] ?? m.year}
+                        </span>
+                      </button>
 
-        {/* Active Milestone Detail Bar */}
-        <div
-          className={`dev-signpost__detail-card ${
-            activeMilestone.isPresent ? 'is-present' : ''
-          }`}
-          aria-live="polite"
-        >
-          <div className="dev-signpost__detail-head">
-            <span className="dev-signpost__detail-year">{activeMilestone.year}</span>
-            {activeMilestone.isPresent && (
-              <span className="dev-signpost__detail-present">PRESENT ROLE</span>
-            )}
-            <strong className="dev-signpost__detail-role">{activeMilestone.role}</strong>
-            <span className="dev-signpost__detail-org">{activeMilestone.org}</span>
+                      {/* Expanded Project File Inside Folder */}
+                      {isExpanded && (
+                        <div className="vsc-tree__children" role="group">
+                          <button
+                            ref={(el) => {
+                              rowRefs.current[`file-${m.id}-readme`] = el;
+                            }}
+                            type="button"
+                            role="treeitem"
+                            aria-selected={isActive}
+                            className={`vsc-tree__row vsc-tree__row--file ${
+                              isActive ? 'is-active' : ''
+                            }`}
+                            onClick={() => handleFileClick(m.id)}
+                          >
+                            <ReadmeFileIcon />
+                            <span className="vsc-tree__name">README.md</span>
+                          </button>
+                        </div>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
+            </aside>
+
+            {/* Right Pane: VS Code Editor Showing Active Folder Details */}
+            <div className="vsc-editor" aria-live="polite">
+              {/* Editor File Tab */}
+              <div className="vsc-tabs" role="tablist" aria-label="Project folder file">
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={true}
+                  className="vsc-tab is-active"
+                >
+                  <ReadmeFileIcon />
+                  <span>README.md</span>
+                </button>
+              </div>
+
+              {/* Breadcrumbs */}
+              <div className="vsc-breadcrumbs">
+                <span>developer-journey</span>
+                <ChevronRight size={12} aria-hidden="true" />
+                <span className="vsc-breadcrumbs__folder">
+                  {activeMilestone?.folderName}
+                </span>
+                <ChevronRight size={12} aria-hidden="true" />
+                <span className="vsc-breadcrumbs__file">README.md</span>
+              </div>
+
+              {/* Editor Details Canvas */}
+              {activeMilestone && (
+                <div className="vsc-code-area">
+                  <div key={activeMilestone.id} className="vsc-readme">
+                    <div className="vsc-readme__top">
+                      <span className="vsc-readme__year">{activeMilestone.year}</span>
+                      {activeMilestone.isPresent && (
+                        <span className="vsc-readme__present">PRESENT ROLE</span>
+                      )}
+                    </div>
+
+                    <h3 className="vsc-readme__role">{activeMilestone.role}</h3>
+                    <p className="vsc-readme__org">{activeMilestone.org}</p>
+                    <p className="vsc-readme__desc">{activeMilestone.description}</p>
+
+                    <div className="vsc-readme__section-label">// Tech Stack</div>
+                    <div className="vsc-readme__stack">
+                      {activeMilestone.stack.map((tech) => (
+                        <span key={tech} className="vsc-chip">
+                          {tech}
+                        </span>
+                      ))}
+                    </div>
+
+                    <div className="vsc-readme__section-label">
+                      // Key Deliverables ({activeMilestone.accomplishments.length})
+                    </div>
+                    <ul className="vsc-readme__list">
+                      {activeMilestone.accomplishments.map((item, idx) => (
+                        <li key={idx}>{item}</li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+              )}
+            </div>
           </div>
-          <p className="dev-signpost__detail-desc">{activeMilestone.description}</p>
-          <div className="dev-signpost__detail-stack">
-            {activeMilestone.stack.map((tech) => (
-              <span key={tech} className="dev-signpost__detail-chip">
-                {tech}
+
+          {/* VS Code Bottom Status Bar */}
+          <footer className="vsc-statusbar">
+            <div className="vsc-statusbar__left">
+              <span className="vsc-status-remote">
+                <GitBranch size={12} aria-hidden="true" />
+                main*
               </span>
-            ))}
-          </div>
+              <span>
+                {expandedIds[activeMilestone?.id ?? '']
+                  ? `Expanded: ${activeMilestone?.folderName}`
+                  : 'Click a folder to expand'}
+              </span>
+            </div>
+            <div className="vsc-statusbar__right">
+              <span>{activeMilestone?.stack.slice(0, 2).join(' · ')}</span>
+              <span>UTF-8</span>
+              <span>TypeScript</span>
+            </div>
+          </footer>
         </div>
       </div>
     </section>
