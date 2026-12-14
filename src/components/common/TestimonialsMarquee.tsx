@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from 'react';
+import { useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { AnimatePresence, LayoutGroup, motion } from 'motion/react';
 import { Plus, X } from 'lucide-react';
 import type { TestimonialItem } from '../../types';
@@ -122,8 +122,42 @@ export default function TestimonialsMarquee({
   testimonials,
 }: TestimonialsMarqueeProps) {
   const [activeIdx, setActiveIdx] = useState<number | null>(null);
+  const sizerGridRef = useRef<HTMLDivElement>(null);
+  const [lockedHeights, setLockedHeights] = useState<{
+    stage: number;
+    card: number;
+  } | null>(null);
 
   const total = testimonials?.length ?? 0;
+
+  useLayoutEffect(() => {
+    const el = sizerGridRef.current;
+    if (!el || total === 0) return;
+
+    const measure = () => {
+      if (window.innerWidth <= 768) {
+        setLockedHeights(null);
+        return;
+      }
+      const cards = el.querySelectorAll<HTMLElement>('.cluster-focused__card');
+      let maxCard = 0;
+      cards.forEach((c) => {
+        maxCard = Math.max(maxCard, c.offsetHeight);
+      });
+      const focusedHeight = el.offsetHeight;
+      const stageHeight = Math.max(240, focusedHeight + 24);
+      setLockedHeights({ stage: stageHeight, card: maxCard });
+    };
+
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(el);
+    window.addEventListener('resize', measure, { passive: true });
+    return () => {
+      ro.disconnect();
+      window.removeEventListener('resize', measure);
+    };
+  }, [testimonials, total]);
 
   if (!testimonials || total === 0) return null;
 
@@ -153,7 +187,38 @@ export default function TestimonialsMarquee({
         role="region"
         aria-label="Colleague and client testimonials"
       >
-        <div className="cluster-testimonials__stage">
+        <div
+          className="cluster-testimonials__stage"
+          style={
+            lockedHeights
+              ? { minHeight: `${lockedHeights.stage}px` }
+              : undefined
+          }
+        >
+          {/* Off-flow sizer matching exact .cluster-focused geometry so height never changes */}
+          <div ref={sizerGridRef} className="cluster-sizer" aria-hidden="true">
+            <div className="cluster-focused">
+              <div className="cluster-focused__left">
+                <div className="cluster-orbit-hub" />
+              </div>
+              <div className="cluster-sizer__cards">
+                {testimonials.map((t, idx) => (
+                  <div
+                    key={`sizer-${t.id || idx}`}
+                    className="cluster-focused__card cluster-sizer__card"
+                  >
+                    <p className="cluster-node__popover-quote">
+                      &ldquo;{renderHighlightedQuote(t.text, t.highlights)}&rdquo;
+                    </p>
+                    <div className="cluster-node__popover-author">
+                      <strong>{t.name}</strong>
+                      <span>{t.role}</span>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
           <span className="cluster-spark cluster-spark--1" aria-hidden="true">+</span>
           <span className="cluster-spark cluster-spark--2" aria-hidden="true">&#10022;</span>
           <span className="cluster-spark cluster-spark--3" aria-hidden="true">+</span>
@@ -208,7 +273,19 @@ export default function TestimonialsMarquee({
             </div>
           ) : (
             /* Focused State: Main Big Bubble + Small Circles Hugging Bottom-Left Arc */
-            <div className="cluster-focused">
+            <div
+              className="cluster-focused"
+              onClick={(e) => {
+                const target = e.target as HTMLElement;
+                if (
+                  !target.closest('.cluster-focused__card') &&
+                  !target.closest('.cluster-main-bubble') &&
+                  !target.closest('.cluster-sub-bubble')
+                ) {
+                  setActiveIdx(null);
+                }
+              }}
+            >
               {/* Left Column: Main Big Bubble + Small Circles Hugging Bottom-Left Arc */}
               <div className="cluster-focused__left">
                 <div className="cluster-orbit-hub">

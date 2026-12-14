@@ -28,7 +28,14 @@ export default function TestimonialsEditorialSection({
       aria-label="Peer Testimonials"
     >
       <div className="testimonials-speak__inner">
+        <span className="testimonials-speak__eyebrow">
+          <span className="testimonials-speak__eyebrow-dot" aria-hidden="true" />
+          Peer Perspectives
+        </span>
         <h2 className="testimonials-speak__heading">Colleagues speak</h2>
+        <p className="testimonials-speak__sub">
+          Select a colleague below to read their full story.
+        </p>
         <TestimonialsMarquee testimonials={items} />
       </div>
     </section>

@@ -6,7 +6,7 @@
   --orbit-radius: 112px;
   position: relative;
   width: 100%;
-  padding: 1.5rem 0 2.5rem;
+  padding: 0.5rem 0 0.75rem;
   background: transparent;
   border: 0;
   font-family: var(--font-display, 'Plus Jakarta Sans', system-ui, sans-serif);
@@ -15,12 +15,29 @@
 .cluster-testimonials__stage {
   position: relative;
   width: min(1040px, 100%);
-  min-height: 360px;
   margin: 0 auto;
-  padding: 1.5rem 1rem;
+  padding: 0.75rem 1rem;
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   justify-content: center;
+}
+
+.cluster-sizer {
+  position: absolute;
+  top: 0.75rem;
+  left: 1rem;
+  right: 1rem;
+  visibility: hidden;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.cluster-sizer__cards {
+  display: grid;
+}
+
+.cluster-sizer__card {
+  grid-area: 1 / 1;
 }
 
 /* Subtle Floating Sparkles */
@@ -301,6 +318,9 @@
 /* Highlighted Editorial Content Card Beside the Main Bubble */
 .cluster-focused__card {
   position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
   padding: 1.35rem 1.65rem;
   border-radius: 22px;
   background: linear-gradient(145deg, #ffffff 0%, #f8f8f5 100%);
@@ -391,8 +411,23 @@
   }
 
   .cluster-testimonials__stage {
-    min-height: auto;
-    padding: 0.5rem 0;
+    min-height: 0;
+    height: auto;
+    align-items: center;
+    padding: 0.5rem 0 1rem;
+  }
+
+  .cluster-focused__left {
+    padding: 0.5rem 0 2.5rem;
+    justify-content: center;
+  }
+
+  .cluster-orbit-hub {
+    margin: 0 auto;
+  }
+
+  .cluster-sizer {
+    display: none;
   }
 
   .cluster-default-row {
@@ -405,13 +440,22 @@
   }
 
   .cluster-focused {
+    position: fixed;
+    inset: 0;
+    z-index: 1300;
     grid-template-columns: 1fr;
-    gap: 1rem;
+    align-content: center;
+    gap: 0.85rem;
+    padding: 1.25rem 1rem;
+    background: rgba(10, 10, 11, 0.72);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    overflow-y: auto;
   }
 
   .cluster-orbit-hub {
-    width: 204px;
-    height: 196px;
+    width: 190px;
+    height: 168px;
   }
 
   .cluster-main-bubble__circle {
@@ -429,7 +473,9 @@
   }
 
   .cluster-focused__card {
-    padding: 1rem 1.05rem;
+    min-height: 0;
+    height: auto;
+    padding: 1.1rem 1.15rem;
   }
 
   .cluster-node__popover-quote {

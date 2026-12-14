@@ -12,14 +12,18 @@ import {
   Folder,
   FolderOpen,
   GitBranch,
+  Image as ImageIcon,
 } from 'lucide-react';
 import type { ExperienceItem, ThemeMode } from '../../types';
+import PixelPortraitCanvas from './PixelPortraitCanvas';
 import './developer-timeline.css';
 
 export interface DeveloperTimelineSectionProps {
   theme: ThemeMode;
   experiences?: ExperienceItem[];
 }
+
+type EditorViewMode = 'pixel' | 'readme';
 
 interface JourneyMilestone {
   id: string;
@@ -223,6 +227,7 @@ export default function DeveloperTimelineSection({
 
   const [isRootExpanded, setIsRootExpanded] = useState(true);
   const [expandedIds, setExpandedIds] = useState<Record<string, boolean>>({});
+  const [editorMode, setEditorMode] = useState<EditorViewMode>('pixel');
 
   const activeIndex =
     milestones.length > 0
@@ -422,16 +427,10 @@ export default function DeveloperTimelineSection({
     }));
   };
 
-  const handleFileClick = (milestoneId: string) => {
+  const handleFileClick = (milestoneId: string, mode: EditorViewMode) => {
     const idx = milestones.findIndex((m) => m.id === milestoneId);
     if (idx !== -1) setActiveStepIndex(idx);
-  };
-
-  const handleTimelineJump = (index: number) => {
-    const target = milestones[index];
-    if (!target) return;
-    setActiveStepIndex(index);
-    setExpandedIds((prev) => ({ ...prev, [target.id]: true }));
+    setEditorMode(mode);
   };
 
   return (
@@ -464,27 +463,6 @@ export default function DeveloperTimelineSection({
                 {activeMilestone?.isPresent ? 'PRESENT' : activeMilestone?.year}
               </span>
             </div>
-          </div>
-
-          {/* Mobile Quick Step Bar (Start -> Present) */}
-          <div className="vsc-mobile-stepper" aria-label="Journey timeline quick selector">
-            <span className="vsc-mobile-stepper__edge">START</span>
-            <div className="vsc-mobile-stepper__dots">
-              {milestones.map((m, i) => (
-                <button
-                  key={m.id}
-                  type="button"
-                  className={`vsc-mobile-stepper__btn ${
-                    m.id === activeMilestone?.id ? 'is-active' : ''
-                  } ${i <= activeIndex ? 'is-visited' : ''}`}
-                  onClick={() => handleTimelineJump(i)}
-                  aria-label={`Jump to ${m.year}: ${m.shortTitle}`}
-                >
-                  {m.year.match(/\d{4}/)?.[0] ?? i + 1}
-                </button>
-              ))}
-            </div>
-            <span className="vsc-mobile-stepper__edge">PRESENT</span>
           </div>
 
           {/* Main Split Workspace: Explorer Sidebar + Editor Area */}
@@ -622,11 +600,11 @@ export default function DeveloperTimelineSection({
                             }}
                             type="button"
                             role="treeitem"
-                            aria-selected={isActive}
+                            aria-selected={isActive && editorMode === 'readme'}
                             className={`vsc-tree__row vsc-tree__row--file ${
-                              isActive ? 'is-active' : ''
+                              isActive && editorMode === 'readme' ? 'is-active' : ''
                             }`}
-                            onClick={() => handleFileClick(m.id)}
+                            onClick={() => handleFileClick(m.id, 'readme')}
                           >
                             <ReadmeFileIcon />
                             <span className="vsc-tree__name">README.md</span>
@@ -639,15 +617,26 @@ export default function DeveloperTimelineSection({
               </div>
             </aside>
 
-            {/* Right Pane: VS Code Editor Showing Active Folder Details */}
+            {/* Right Pane: VS Code Editor Showing Pixel Scene by Default + Optional README.md */}
             <div className="vsc-editor" aria-live="polite">
-              {/* Editor File Tab */}
-              <div className="vsc-tabs" role="tablist" aria-label="Project folder file">
+              {/* Editor File Tabs */}
+              <div className="vsc-tabs" role="tablist" aria-label="Role view mode">
                 <button
                   type="button"
                   role="tab"
-                  aria-selected={true}
-                  className="vsc-tab is-active"
+                  aria-selected={editorMode === 'pixel'}
+                  className={`vsc-tab ${editorMode === 'pixel' ? 'is-active' : ''}`}
+                  onClick={() => setEditorMode('pixel')}
+                >
+                  <ImageIcon size={14} className="vsc-icon vsc-icon--px" aria-hidden="true" />
+                  <span>preview.px</span>
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={editorMode === 'readme'}
+                  className={`vsc-tab ${editorMode === 'readme' ? 'is-active' : ''}`}
+                  onClick={() => setEditorMode('readme')}
                 >
                   <ReadmeFileIcon />
                   <span>README.md</span>
@@ -662,42 +651,70 @@ export default function DeveloperTimelineSection({
                   {activeMilestone?.folderName}
                 </span>
                 <ChevronRight size={12} aria-hidden="true" />
-                <span className="vsc-breadcrumbs__file">README.md</span>
+                <span className="vsc-breadcrumbs__file">
+                  {editorMode === 'pixel' ? 'preview.px' : 'README.md'}
+                </span>
               </div>
 
               {/* Editor Details Canvas */}
               {activeMilestone && (
                 <div className="vsc-code-area">
-                  <div key={activeMilestone.id} className="vsc-readme">
-                    <div className="vsc-readme__top">
-                      <span className="vsc-readme__year">{activeMilestone.year}</span>
-                      {activeMilestone.isPresent && (
-                        <span className="vsc-readme__present">PRESENT ROLE</span>
-                      )}
-                    </div>
+                  {editorMode === 'pixel' ? (
+                    <div className="vsc-pixel-view">
+                      <div className="vsc-pixel-frame">
+                        <PixelPortraitCanvas
+                          progress={effectiveProgress}
+                          label={`Progressive pixel reveal for ${activeMilestone.role}`}
+                        />
+                      </div>
 
-                    <h3 className="vsc-readme__role">{activeMilestone.role}</h3>
-                    <p className="vsc-readme__org">{activeMilestone.org}</p>
-                    <p className="vsc-readme__desc">{activeMilestone.description}</p>
-
-                    <div className="vsc-readme__section-label">// Tech Stack</div>
-                    <div className="vsc-readme__stack">
-                      {activeMilestone.stack.map((tech) => (
-                        <span key={tech} className="vsc-chip">
-                          {tech}
-                        </span>
-                      ))}
+                      <div key={activeMilestone.id} className="vsc-pixel-caption">
+                        <div className="vsc-readme__top">
+                          <span className="vsc-readme__year">{activeMilestone.year}</span>
+                          {activeMilestone.isPresent && (
+                            <span className="vsc-readme__present">PRESENT ROLE</span>
+                          )}
+                        </div>
+                        <h3 className="vsc-readme__role">{activeMilestone.role}</h3>
+                        <p className="vsc-readme__org">{activeMilestone.org}</p>
+                      </div>
                     </div>
+                  ) : (
+                    <div key={activeMilestone.id} className="vsc-readme">
+                      <div className="vsc-readme__top">
+                        <span className="vsc-readme__year">{activeMilestone.year}</span>
+                        {activeMilestone.isPresent && (
+                          <span className="vsc-readme__present">PRESENT ROLE</span>
+                        )}
+                      </div>
 
-                    <div className="vsc-readme__section-label">
-                      // Key Deliverables ({activeMilestone.accomplishments.length})
+                      <h3 className="vsc-readme__role">{activeMilestone.role}</h3>
+                      <p className="vsc-readme__org">{activeMilestone.org}</p>
+                      <p className="vsc-readme__desc">{activeMilestone.description}</p>
+
+                      <div className="vsc-readme__section-label">// Tech Stack</div>
+                      <div className="vsc-readme__stack">
+                        {activeMilestone.stack.map((tech) => (
+                          <span key={tech} className="vsc-chip">
+                            {tech}
+                          </span>
+                        ))}
+                      </div>
+
+                      <div className="vsc-readme__section-label">
+                        // Key Deliverables
+                      </div>
+                      <ul className="vsc-readme__list">
+                        {(activeMilestone.accomplishments[0] === activeMilestone.description &&
+                        activeMilestone.accomplishments.length > 1
+                          ? activeMilestone.accomplishments.slice(1)
+                          : activeMilestone.accomplishments
+                        ).map((item, idx) => (
+                          <li key={idx}>{item}</li>
+                        ))}
+                      </ul>
                     </div>
-                    <ul className="vsc-readme__list">
-                      {activeMilestone.accomplishments.map((item, idx) => (
-                        <li key={idx}>{item}</li>
-                      ))}
-                    </ul>
-                  </div>
+                  )}
                 </div>
               )}
             </div>

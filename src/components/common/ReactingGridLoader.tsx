@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useId } from 'react';
 import './reacting-grid-loader.css';
 
 export interface ReactingGridLoaderProps {
@@ -8,88 +8,124 @@ export interface ReactingGridLoaderProps {
   className?: string;
 }
 
-const GRID_SIZE = 10;
-const CELL_COUNT = GRID_SIZE * GRID_SIZE;
-
 export default function ReactingGridLoader({
   size = 'md',
   label,
   fullscreen = false,
   className = '',
 }: ReactingGridLoaderProps) {
-  const cellRefs = useRef<(HTMLSpanElement | null)[]>([]);
+  const uid = useId().replace(/:/g, '');
+  const gradLimeCyan = `obl-lime-cyan-${uid}`;
+  const gradBlueViolet = `obl-blue-violet-${uid}`;
+  const gradCoralGold = `obl-coral-gold-${uid}`;
 
-  useEffect(() => {
-    const prefersReduced =
-      typeof window !== 'undefined' &&
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReduced) return;
-
-    let rafId = 0;
-    const start = performance.now();
-
-    const animate = (now: number) => {
-      const t = (now - start) * 0.001; // seconds
-
-      // Organic roaming focal point sweeping across 0..9 grid
-      const focusX = 4.5 + Math.sin(t * 1.15) * 3.6 + Math.cos(t * 0.65) * 0.9;
-      const focusY = 4.5 + Math.cos(t * 0.95) * 3.6 + Math.sin(t * 0.55) * 0.9;
-
-      // Breathing influence radius + periodic full-grid climax pulse every ~5.5s
-      const cycle = (t % 5.5) / 5.5;
-      const pulseBoost = cycle > 0.82 ? Math.sin(((cycle - 0.82) / 0.18) * Math.PI) : 0;
-      const radius = 2.6 + Math.sin(t * 1.6) * 0.8 + pulseBoost * 12;
-
-      for (let i = 0; i < CELL_COUNT; i++) {
-        const el = cellRefs.current[i];
-        if (!el) continue;
-
-        const row = Math.floor(i / GRID_SIZE);
-        const col = i % GRID_SIZE;
-        const dx = col - focusX;
-        const dy = row - focusY;
-        const dist = Math.sqrt(dx * dx + dy * dy);
-
-        const influence = Math.max(0, 1 - dist / radius);
-        const eased = influence * influence * (3 - 2 * influence);
-        const scale = 0.22 + eased * 0.62;
-
-        el.style.transform = `scale(${scale.toFixed(3)})`;
-        el.style.backgroundColor =
-          eased > 0.55 ? '#c8ff00' : eased > 0.25 ? '#e4f79a' : '#f4f4f2';
-      }
-
-      rafId = window.requestAnimationFrame(animate);
-    };
-
-    rafId = window.requestAnimationFrame(animate);
-    return () => window.cancelAnimationFrame(rafId);
-  }, []);
-
-  const gridEl = (
+  const loaderEl = (
     <div
       className={`rgl-loader rgl-loader--${size} ${className}`}
       role="status"
       aria-label={label || 'Loading'}
     >
-      <div className="rgl-grid" aria-hidden="true">
-        {Array.from({ length: CELL_COUNT }, (_, idx) => (
-          <span
-            key={idx}
-            ref={(el) => {
-              cellRefs.current[idx] = el;
-            }}
-            className="rgl-cell"
-          />
-        ))}
+      <div className="obl-stage" aria-hidden="true">
+        <svg className="obl-svg" viewBox="0 0 120 120">
+          <defs>
+            <linearGradient id={gradLimeCyan} x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stopColor="#c8ff00" />
+              <stop offset="55%" stopColor="#34d399" />
+              <stop offset="100%" stopColor="#38bdf8" />
+            </linearGradient>
+            <linearGradient id={gradBlueViolet} x1="100%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stopColor="#60a5fa" />
+              <stop offset="55%" stopColor="#818cf8" />
+              <stop offset="100%" stopColor="#a855f7" />
+            </linearGradient>
+            <linearGradient id={gradCoralGold} x1="0%" y1="100%" x2="100%" y2="0%">
+              <stop offset="0%" stopColor="#f43f5e" />
+              <stop offset="55%" stopColor="#fb923c" />
+              <stop offset="100%" stopColor="#c8ff00" />
+            </linearGradient>
+          </defs>
+
+          {/* Back Orbital Ribbons */}
+          <g className="obl-ribbons-back">
+            <ellipse
+              cx="60"
+              cy="60"
+              rx="46"
+              ry="19"
+              transform="rotate(-28 60 60)"
+              className="obl-ribbon obl-ribbon--1"
+              stroke={`url(#${gradBlueViolet})`}
+            />
+            <ellipse
+              cx="60"
+              cy="60"
+              rx="44"
+              ry="17"
+              transform="rotate(34 60 60)"
+              className="obl-ribbon obl-ribbon--2"
+              stroke={`url(#${gradCoralGold})`}
+            />
+          </g>
+
+          {/* Expressive Morphing Obsidian Blob */}
+          <g className="obl-body-group">
+            <circle cx="60" cy="60" r="34" className="obl-blob" />
+
+            {/* Pill-Shaped Expressive Eyes */}
+            <g className="obl-eyes">
+              <rect
+                x="63"
+                y="43"
+                width="6.5"
+                height="13.5"
+                rx="3.25"
+                transform="rotate(-14 66.25 49.75)"
+                className="obl-eye"
+              />
+              <rect
+                x="74.5"
+                y="40.5"
+                width="5.8"
+                height="12.5"
+                rx="2.9"
+                transform="rotate(-14 77.4 46.75)"
+                className="obl-eye"
+              />
+            </g>
+          </g>
+
+          {/* Front Whipping Gradient Ribbon */}
+          <g className="obl-ribbons-front">
+            <ellipse
+              cx="60"
+              cy="60"
+              rx="47"
+              ry="20"
+              transform="rotate(14 60 60)"
+              className="obl-ribbon obl-ribbon--3"
+              stroke={`url(#${gradLimeCyan})`}
+            />
+          </g>
+
+          {/* Compressed-Phase Orbiting Satellites */}
+          <g className="obl-satellites">
+            <circle cx="60" cy="24" r="3.4" fill="#c8ff00" className="obl-sat obl-sat--1" />
+            <circle cx="93" cy="68" r="2.8" fill="#38bdf8" className="obl-sat obl-sat--2" />
+            <circle cx="31" cy="74" r="3.1" fill="#a855f7" className="obl-sat obl-sat--3" />
+          </g>
+        </svg>
       </div>
       {label && <span className="rgl-label">{label}</span>}
     </div>
   );
 
   if (fullscreen) {
-    return <div className="rgl-fullscreen">{gridEl}</div>;
+    return (
+      <div className="rgl-fullscreen" role="presentation">
+        {loaderEl}
+      </div>
+    );
   }
 
-  return gridEl;
+  return loaderEl;
 }

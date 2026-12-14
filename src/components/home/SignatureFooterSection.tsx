@@ -1,5 +1,4 @@
 import { Icon } from '@iconify/react';
-import { ArrowUp } from 'lucide-react';
 import type { PageType, ThemeMode } from '../../types';
 import { EXTERNAL_LINKS } from '../../constants/links';
 import './signature-footer.css';
@@ -9,73 +8,16 @@ export interface SignatureFooterSectionProps {
   onNavigate?: (page: PageType) => void;
 }
 
-const FAN_SKILLS = [
-  { label: 'UI/UX', className: 'profile-footer__skill-pill--1' },
-  { label: 'Animation', className: 'profile-footer__skill-pill--2' },
-  { label: 'Web design', className: 'profile-footer__skill-pill--3' },
-  { label: 'Development', className: 'profile-footer__skill-pill--4' },
-  { label: 'React & TypeScript', className: 'profile-footer__skill-pill--5' },
-] as const;
-
 export default function SignatureFooterSection({
   theme,
   onNavigate,
 }: SignatureFooterSectionProps) {
-  const scrollToTop = () => {
-    const scrollContainer = document.querySelector<HTMLElement>('.scroll-container');
-    if (scrollContainer) {
-      scrollContainer.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
-
   return (
     <footer
       className="profile-footer"
       data-theme={theme}
       aria-label="Portfolio Profile Footer"
     >
-      {/* Top White Editorial Banner */}
-      <div className="profile-footer__banner">
-        <div className="profile-footer__grid-frame">
-          <div className="profile-footer__fan" aria-hidden="true">
-            {FAN_SKILLS.map((skill) => (
-              <span
-                key={skill.label}
-                className={`profile-footer__skill-pill ${skill.className}`}
-              >
-                {skill.label}
-              </span>
-            ))}
-          </div>
-
-          <div className="profile-footer__cta-block">
-            <span className="profile-footer__badge-mark" aria-hidden="true">
-              <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
-                <path
-                  d="M2.5 8.5L6.5 3.5M5.5 8.5L9.5 3.5"
-                  stroke="currentColor"
-                  strokeWidth="1.8"
-                  strokeLinecap="round"
-                />
-              </svg>
-            </span>
-
-            <h2 className="profile-footer__headline">
-              Where Clean Code Meets
-              <span>Intentional Design.</span>
-            </h2>
-
-            <a
-              href={EXTERNAL_LINKS.EMAIL}
-              className="profile-footer__orange-btn"
-            >
-              Book a chat now
-            </a>
-          </div>
-        </div>
-      </div>
-
       {/* Bottom Dark X-Style Profile Bar */}
       <div className="profile-footer__bottom">
         <div className="profile-footer__top-row">
@@ -224,14 +166,6 @@ export default function SignatureFooterSection({
             >
               GitHub
             </a>
-            <button
-              type="button"
-              className="profile-footer__nav-btn"
-              onClick={scrollToTop}
-              aria-label="Scroll back to top"
-            >
-              <ArrowUp size={13} style={{ verticalAlign: 'middle' }} /> Top
-            </button>
           </nav>
         </div>
       </div>
