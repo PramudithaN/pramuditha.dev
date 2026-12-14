@@ -2,7 +2,10 @@ import { useMemo, useState } from 'react';
 import { ArrowRight, ArrowUpRight, Star } from 'lucide-react';
 import { useGitHubRepos } from '../../hooks/useGitHubRepos';
 import type { GitHubRepo, PageType, ThemeMode } from '../../types';
-import AllProjectsModal, { type AllProjectsRepoEntry } from './AllProjectsModal';
+import AllProjectsModal, {
+  getProjectTriptych,
+  type AllProjectsRepoEntry,
+} from './AllProjectsModal';
 import './projects-editorial.css';
 
 export interface ProjectsEditorialSectionProps {
@@ -84,7 +87,7 @@ export default function ProjectsEditorialSection({
         <div className="proj-dark__meta">
           <span className="proj-dark__dot" aria-hidden="true" />
           <span className="proj-dark__count">
-            {String(allRepos.length).padStart(2, '0')}
+            {String(allRepos.length).padStart(2, '0')} REPOS
           </span>
         </div>
 
@@ -112,81 +115,120 @@ export default function ProjectsEditorialSection({
           </div>
         </header>
 
-        {/* 3-Column Dark Folder Cards */}
+        {/* 3-Column Slanted Folder Cards with Fanned Hover Previews */}
         <div className="proj-dark__grid">
-          {topRepos.map((repo, idx) => (
-            <div
-              key={repo.name}
-              className={`proj-card-folder proj-card-folder--${idx + 1}`}
-            >
-              {/* Back Glow Pocket + Peeking Document Sheet */}
-              <div className="proj-card-folder__back" aria-hidden="true">
-                <div className="proj-card-folder__sheet" />
-              </div>
+          {topRepos.map((repo, idx) => {
+            const triptych = getProjectTriptych(repo.name);
+            const primaryImg = triptych[0];
+            const leftImg = triptych[1] ?? primaryImg;
+            const rightImg = triptych[2] ?? primaryImg;
+            const cardNum = String(idx + 1).padStart(2, '0');
 
-              {/* Front Notched Folder Body */}
-              <div
-                role="button"
-                tabIndex={0}
-                className="proj-card-folder__front"
-                onClick={() => openRepoByName(repo.name)}
-                onKeyDown={(e) => {
-                  if (e.key === 'Enter' || e.key === ' ') {
-                    e.preventDefault();
-                    openRepoByName(repo.name);
-                  }
-                }}
-                aria-label={`Inspect project ${repo.name}`}
+            return (
+              <article
+                key={repo.name}
+                className={`proj-memo-card proj-memo-card--${idx + 1}`}
               >
-                <div className="proj-card-folder__top">
-                  <div className="proj-card-folder__badges">
-                    <span
-                      className={`proj-card-folder__origin ${
-                        repo.isContribution ? 'is-contrib' : 'is-owner'
-                      }`}
-                    >
-                      {repo.isContribution ? 'Contribution' : 'My Project'}
-                    </span>
-                    <span className="proj-card-folder__stars" title={`${repo.stargazers_count} stars`}>
-                      <Star size={11} />
-                      <span>{repo.stargazers_count}</span>
+                <div
+                  role="button"
+                  tabIndex={0}
+                  className="proj-memo-card__trigger"
+                  onClick={() => openRepoByName(repo.name)}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault();
+                      openRepoByName(repo.name);
+                    }
+                  }}
+                  aria-label={`Inspect project ${repo.name}`}
+                >
+                  {/* Back Folder Shell + Ambient Theme Glow + Top Preview */}
+                  <div className="proj-memo-card__back" aria-hidden="true">
+                    {primaryImg && (
+                      <img
+                        src={primaryImg}
+                        alt=""
+                        className="proj-memo-card__back-img"
+                        loading="lazy"
+                      />
+                    )}
+                    <div className="proj-memo-card__back-scrim" />
+                    <span className="proj-memo-card__back-tag">
+                      {repo.isContribution ? 'Contribution' : 'Featured Build'}
                     </span>
                   </div>
-                  <a
-                    href={repo.html_url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="proj-card-folder__ext"
-                    onClick={(e) => e.stopPropagation()}
-                    aria-label={`Open ${repo.name} on GitHub`}
-                    title="Open on GitHub"
-                  >
-                    <ArrowUpRight size={14} />
-                  </a>
-                </div>
 
-                <h3 className="proj-card-folder__title">{repo.name}</h3>
-                <p className="proj-card-folder__desc">
-                  {repo.description ||
-                    'Production engineering project and modular system architecture.'}
-                </p>
+                  {/* Fanned 3-Card Triptych (Reveals Outward on Hover) */}
+                  <div className="proj-memo-card__fan" aria-hidden="true">
+                    <div className="proj-memo-card__shot proj-memo-card__shot--left">
+                      {leftImg && <img src={leftImg} alt="" loading="lazy" />}
+                    </div>
+                    <div className="proj-memo-card__shot proj-memo-card__shot--center">
+                      {primaryImg && <img src={primaryImg} alt="" loading="lazy" />}
+                    </div>
+                    <div className="proj-memo-card__shot proj-memo-card__shot--right">
+                      {rightImg && <img src={rightImg} alt="" loading="lazy" />}
+                    </div>
+                  </div>
 
-                <div className="proj-card-folder__langs">
-                  <span className="proj-card-folder__lang">
-                    {repo.language || 'TypeScript'}
-                  </span>
-                  {(repo.topics ?? [])
-                    .filter((t) => t.toLowerCase() !== (repo.language || '').toLowerCase())
-                    .slice(0, 2)
-                    .map((topic) => (
-                      <span key={topic} className="proj-card-folder__topic">
-                        {topic}
-                      </span>
-                    ))}
+                  {/* Front Slanted Folder Pocket */}
+                  <div className="proj-memo-card__pocket">
+                    <svg
+                      className="proj-memo-card__pocket-svg"
+                      viewBox="0 0 360 190"
+                      preserveAspectRatio="none"
+                      aria-hidden="true"
+                    >
+                      <path
+                        d="M0 18 Q0 0 18 0 L122 0 Q138 0 148 12 L166 30 Q174 38 188 38 L342 38 Q360 38 360 56 L360 172 Q360 190 342 190 L18 190 Q0 190 0 172 Z"
+                        className="proj-memo-card__pocket-fill"
+                      />
+                    </svg>
+
+                    <div className="proj-memo-card__pocket-content">
+                      <div className="proj-memo-card__head">
+                        <h3 className="proj-memo-card__name">{repo.name}</h3>
+                        <p className="proj-memo-card__tagline">
+                          {repo.description ||
+                            'Production-grade software engineering project.'}
+                        </p>
+                      </div>
+
+                      <div className="proj-memo-card__foot">
+                        <div className="proj-memo-card__metric">
+                          <span className="proj-memo-card__num">{cardNum}</span>
+                          <span className="proj-memo-card__lang">
+                            {repo.language || 'Code'}
+                          </span>
+                        </div>
+
+                        <div className="proj-memo-card__actions">
+                          <span
+                            className="proj-memo-card__stars"
+                            title={`${repo.stargazers_count} stars`}
+                          >
+                            <Star size={11} />
+                            <span>{repo.stargazers_count}</span>
+                          </span>
+                          <a
+                            href={repo.html_url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="proj-memo-card__ext"
+                            onClick={(e) => e.stopPropagation()}
+                            aria-label={`Open ${repo.name} on GitHub`}
+                            title="Open on GitHub"
+                          >
+                            <ArrowUpRight size={14} />
+                          </a>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
                 </div>
-              </div>
-            </div>
-          ))}
+              </article>
+            );
+          })}
         </div>
       </div>
 

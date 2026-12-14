@@ -49,7 +49,7 @@ export default function AboutView({
           {/* Revamped Editorial About Me Section */}
           <AboutScrapbookSection onNavigate={onNavigate} />
 
-          <SignatureFooterSection theme={theme} onNavigate={onNavigate} />
+          <SignatureFooterSection theme={theme} onNavigate={onNavigate} showBanner />
         </div>
       </div>
 

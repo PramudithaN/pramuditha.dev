@@ -64,6 +64,14 @@ function PortfolioApp() {
 
   // Buy Me a Coffee Widget
   useEffect(() => {
+    // Prevent duplicate stacked #bmc-wbtn buttons (e.g. StrictMode / HMR)
+    if (
+      document.getElementById('bmc-wbtn') ||
+      document.querySelector('script[data-name="BMC-Widget"]')
+    ) {
+      return;
+    }
+
     const script = document.createElement('script');
     script.setAttribute('data-name', 'BMC-Widget');
     script.setAttribute('data-cfasync', 'false');
@@ -94,10 +102,7 @@ function PortfolioApp() {
       if (document.body.contains(script)) {
         document.body.removeChild(script);
       }
-      const bmcBtn = document.getElementById('bmc-wbtn');
-      if (bmcBtn) {
-        bmcBtn.remove();
-      }
+      document.querySelectorAll('#bmc-wbtn').forEach((el) => el.remove());
       document.querySelectorAll('iframe').forEach(iframe => {
         if (iframe.src.includes('buymeacoffee')) {
           const parent = iframe.parentElement;

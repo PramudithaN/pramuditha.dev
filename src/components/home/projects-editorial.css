@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Featured Projects — 3-Column Dark Folder Cards (Theme-Aligned)
+   Featured Projects — Slanted Folder Pocket Cards + Fanned Hover Previews
    ========================================================================== */
 
 .proj-folder-section {
@@ -22,7 +22,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 2rem;
+  margin-bottom: 1.75rem;
 }
 
 .proj-dark__dot {
@@ -35,7 +35,7 @@
 .proj-dark__count {
   font-family: var(--font-mono, monospace);
   font-size: 0.72rem;
-  color: rgba(244, 244, 242, 0.45);
+  color: rgba(244, 244, 242, 0.48);
 }
 
 .proj-dark__header {
@@ -67,7 +67,7 @@
   margin: 0;
   font-size: 0.84rem;
   line-height: 1.6;
-  color: rgba(244, 244, 242, 0.58);
+  color: rgba(244, 244, 242, 0.62);
 }
 
 .proj-dark__all-btn {
@@ -75,7 +75,7 @@
   align-items: center;
   gap: 0.45rem;
   padding: 0.48rem 0.95rem;
-  border-radius: 2px;
+  border-radius: 4px;
   border: 1px solid rgba(200, 255, 0, 0.45);
   background: rgba(200, 255, 0, 0.08);
   color: #c8ff00;
@@ -91,220 +91,324 @@
   color: #0a0a0b;
 }
 
-/* 3-Column Folder Grid */
+/* ==========================================================================
+   3-Column Slanted Folder Cards
+   ========================================================================== */
+
 .proj-dark__grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1.5rem;
+  gap: clamp(1.35rem, 2.5vw, 2rem);
 }
 
-.proj-card-folder {
+.proj-memo-card {
   position: relative;
-  padding-top: 38px;
+  padding-top: 24px;
 }
 
-/* Back Pocket with Subtle Theme Glow */
-.proj-card-folder__back {
+.proj-memo-card__trigger {
+  position: relative;
+  width: 100%;
+  height: 310px;
+  border-radius: 22px;
+  background: #08090b;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 24px 52px rgba(0, 0, 0, 0.55);
+  cursor: pointer;
+  outline: none;
+  transition: border-color 0.28s ease, transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.proj-memo-card__trigger:hover,
+.proj-memo-card__trigger:focus-visible {
+  border-color: rgba(200, 255, 0, 0.48);
+  transform: translateY(-4px);
+}
+
+/* Top Peeking Preview Shell */
+.proj-memo-card__back {
   position: absolute;
-  top: 0;
-  left: 10px;
-  right: 10px;
-  height: 76px;
-  border-radius: 10px 10px 0 0;
-  background: linear-gradient(
-    135deg,
-    rgba(255, 255, 255, 0.06) 0%,
-    rgba(200, 255, 0, 0.22) 100%
-  );
-  border: 1px solid rgba(244, 244, 242, 0.12);
-  border-bottom: 0;
+  inset: 0 0 auto 0;
+  height: 175px;
+  border-radius: 21px 21px 0 0;
   overflow: hidden;
+  background:
+    radial-gradient(circle at 30% 35%, rgba(200, 255, 0, 0.22), transparent 65%),
+    radial-gradient(circle at 80% 25%, rgba(32, 68, 255, 0.28), transparent 65%),
+    #111318;
   z-index: 1;
 }
 
-.proj-card-folder__sheet {
+.proj-memo-card__back-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.72;
+  filter: saturate(0.85) contrast(1.06);
+  transition: opacity 0.3s ease, transform 0.4s ease;
+}
+
+.proj-memo-card__trigger:hover .proj-memo-card__back-img {
+  opacity: 0.35;
+  transform: scale(1.04);
+}
+
+.proj-memo-card__back-scrim {
   position: absolute;
-  left: 12px;
-  right: 36px;
-  top: 14px;
-  height: 64px;
-  border-radius: 7px 7px 0 0;
-  background: #d9dad7;
-  box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.25);
-  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(8, 9, 11, 0.18) 0%,
+    rgba(8, 9, 11, 0.85) 100%
+  );
 }
 
-.proj-card-folder--2 .proj-card-folder__sheet {
-  transform: rotate(-3.2deg) translateY(3px);
+.proj-memo-card__back-tag {
+  position: absolute;
+  top: 0.85rem;
+  right: 1rem;
+  font-family: var(--font-mono, monospace);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: rgba(244, 244, 242, 0.88);
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.65);
 }
 
-.proj-card-folder:hover .proj-card-folder__sheet {
-  transform: translateY(-7px) rotate(0deg);
+/* Fanned 3-Card Triptych Inside Folder */
+.proj-memo-card__fan {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 22px;
+  height: 145px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 2;
 }
 
-/* Front Folder Pocket with Notched Top-Left Tab */
-.proj-card-folder__front {
+.proj-memo-card__shot {
+  position: absolute;
+  width: 44%;
+  aspect-ratio: 4 / 3;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #14151a;
+  border: 2.5px solid #f4f4f2;
+  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.55);
+  opacity: 0;
+  transform: translateY(34px) scale(0.84) rotate(0deg);
+  transition:
+    transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.25s ease;
+}
+
+.proj-memo-card__shot img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.proj-memo-card__shot--center {
+  z-index: 3;
+  width: 48%;
+  border-color: #c8ff00;
+}
+
+.proj-memo-card__shot--left {
+  z-index: 2;
+}
+
+.proj-memo-card__shot--right {
+  z-index: 1;
+}
+
+.proj-memo-card__trigger:hover .proj-memo-card__shot--center,
+.proj-memo-card__trigger:focus-visible .proj-memo-card__shot--center {
+  opacity: 1;
+  transform: translateY(-28px) scale(1) rotate(0deg);
+}
+
+.proj-memo-card__trigger:hover .proj-memo-card__shot--left,
+.proj-memo-card__trigger:focus-visible .proj-memo-card__shot--left {
+  opacity: 1;
+  transform: translate(-54%, -16px) scale(0.95) rotate(-11deg);
+}
+
+.proj-memo-card__trigger:hover .proj-memo-card__shot--right,
+.proj-memo-card__trigger:focus-visible .proj-memo-card__shot--right {
+  opacity: 1;
+  transform: translate(54%, -16px) scale(0.95) rotate(11deg);
+}
+
+/* Front Slanted Folder Pocket */
+.proj-memo-card__pocket {
+  position: absolute;
+  left: -1px;
+  right: -1px;
+  bottom: -1px;
+  height: 184px;
+  z-index: 4;
+  transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+  transform-origin: bottom center;
+}
+
+.proj-memo-card__trigger:hover .proj-memo-card__pocket,
+.proj-memo-card__trigger:focus-visible .proj-memo-card__pocket {
+  transform: translateY(4px) scale(1.015);
+}
+
+.proj-memo-card__pocket-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 -8px 20px rgba(0, 0, 0, 0.55));
+}
+
+.proj-memo-card__pocket-fill {
+  fill: #202126;
+  stroke: rgba(255, 255, 255, 0.14);
+  stroke-width: 1;
+  transition: fill 0.25s ease, stroke 0.25s ease;
+}
+
+.proj-memo-card__trigger:hover .proj-memo-card__pocket-fill {
+  fill: #24262c;
+  stroke: rgba(200, 255, 0, 0.35);
+}
+
+.proj-memo-card__pocket-content {
   position: relative;
   z-index: 2;
-  min-height: 210px;
-  padding: 1.75rem 1.4rem 1.5rem;
-  border-radius: 0 12px 12px 12px;
-  background: #17181c;
-  border: 1px solid rgba(244, 244, 242, 0.14);
-  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
-  cursor: pointer;
+  height: 100%;
+  padding: 1.05rem 1.25rem 1.15rem;
   display: flex;
   flex-direction: column;
-  transition: border-color 0.22s ease, transform 0.22s ease;
-}
-
-.proj-card-folder__front::before {
-  content: '';
-  position: absolute;
-  top: -15px;
-  left: -1px;
-  width: 44%;
-  height: 15px;
-  border-radius: 9px 9px 0 0;
-  background: #17181c;
-  border: 1px solid rgba(244, 244, 242, 0.14);
-  border-bottom: 0;
-}
-
-.proj-card-folder:hover .proj-card-folder__front {
-  border-color: rgba(200, 255, 0, 0.65);
-  transform: translateY(-3px);
-}
-
-.proj-card-folder__top {
-  display: flex;
-  align-items: center;
   justify-content: space-between;
-  gap: 0.5rem;
-  margin-bottom: 0.75rem;
 }
 
-.proj-card-folder__badges {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  flex-wrap: wrap;
+.proj-memo-card__head {
+  max-width: 82%;
 }
 
-.proj-card-folder__origin {
-  font-family: var(--font-mono, monospace);
-  font-size: 0.6rem;
+.proj-memo-card__name {
+  margin: 0 0 0.25rem;
+  font-size: 1.05rem;
   font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  padding: 0.16rem 0.48rem;
-  border-radius: 2px;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
-.proj-card-folder__origin.is-owner {
-  background: rgba(200, 255, 0, 0.14);
-  border: 1px solid rgba(200, 255, 0, 0.42);
+.proj-memo-card__tagline {
+  margin: 0;
+  font-size: 0.74rem;
+  line-height: 1.42;
+  color: rgba(244, 244, 242, 0.62);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.proj-memo-card__foot {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.proj-memo-card__metric {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.4rem;
+}
+
+.proj-memo-card__num {
+  font-family: var(--font-display, 'Plus Jakarta Sans', system-ui, sans-serif);
+  font-size: 1.65rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: #f4f4f2;
+}
+
+.proj-memo-card__lang {
+  font-family: var(--font-mono, monospace);
+  font-size: 0.68rem;
+  font-weight: 600;
   color: #c8ff00;
 }
 
-.proj-card-folder__origin.is-contrib {
-  background: rgba(32, 68, 255, 0.22);
-  border: 1px solid rgba(32, 68, 255, 0.55);
-  color: #9bb4ff;
+.proj-memo-card__actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
 }
 
-.proj-card-folder__stars {
+.proj-memo-card__stars {
   display: inline-flex;
   align-items: center;
   gap: 0.25rem;
   font-family: var(--font-mono, monospace);
-  font-size: 0.64rem;
-  font-weight: 700;
-  color: #f4f4f2;
-  padding: 0.14rem 0.42rem;
-  border-radius: 2px;
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  font-size: 0.68rem;
+  color: rgba(244, 244, 242, 0.65);
 }
 
-.proj-card-folder__langs {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 0.35rem;
-  margin-top: auto;
-  padding-top: 0.85rem;
-  border-top: 1px solid rgba(244, 244, 242, 0.08);
-}
-
-.proj-card-folder__topic {
-  font-family: var(--font-mono, monospace);
-  font-size: 0.6rem;
-  font-weight: 600;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  color: rgba(244, 244, 242, 0.62);
-  padding: 0.12rem 0.4rem;
-  border-radius: 2px;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(244, 244, 242, 0.1);
-}
-
-.proj-card-folder__lang {
-  font-family: var(--font-mono, monospace);
-  font-size: 0.66rem;
-  font-weight: 700;
-  color: #c8ff00;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
-
-.proj-card-folder__ext {
-  width: 26px;
-  height: 26px;
+.proj-memo-card__ext {
+  width: 28px;
+  height: 28px;
   border-radius: 50%;
-  border: 1px solid rgba(244, 244, 242, 0.18);
-  color: rgba(244, 244, 242, 0.75);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.05);
+  color: #f4f4f2;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   text-decoration: none;
-  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 }
 
-.proj-card-folder__ext:hover {
+.proj-memo-card__ext:hover {
   background: #c8ff00;
   border-color: #c8ff00;
   color: #0a0a0b;
 }
 
-.proj-card-folder__title {
-  margin: 0 0 0.55rem;
-  font-size: 1.05rem;
-  font-weight: 600;
-  color: #f4f4f2;
-}
-
-.proj-card-folder__desc {
-  margin: 0;
-  font-size: 0.8rem;
-  line-height: 1.58;
-  color: rgba(244, 244, 242, 0.58);
-  display: -webkit-box;
-  -webkit-line-clamp: 4;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
+/* ==========================================================================
+   Responsive Breakpoints
+   ========================================================================== */
 
 @media (max-width: 960px) {
+  .proj-dark__header {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
   .proj-dark__grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: 1fr;
+    max-width: 430px;
+    margin: 0 auto;
+    gap: 2.25rem;
   }
 }
 
-@media (max-width: 680px) {
-  .proj-dark__header,
-  .proj-dark__grid {
-    grid-template-columns: 1fr;
+@media (max-width: 540px) {
+  .proj-folder-section {
+    padding: 2.75rem 1rem;
+  }
+
+  .proj-memo-card {
+    padding-top: 28px;
+  }
+
+  .proj-memo-card__trigger {
+    height: 295px;
   }
 }

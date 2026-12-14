@@ -1,10 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { Icon } from '@iconify/react';
 import {
   ArrowLeft,
   ArrowRight,
   ArrowUpRight,
   Code2,
+  Expand,
   GitFork,
   GitPullRequest,
   Globe,
@@ -210,7 +212,7 @@ const PROJECT_GALLERY_MAP: Record<string, readonly string[]> = {
   ],
 };
 
-function getProjectTriptych(repoName: string): readonly (string | null)[] {
+export function getProjectTriptych(repoName: string): readonly (string | null)[] {
   const key = repoName.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
   const images = PROJECT_GALLERY_MAP[key];
   if (images && images.length > 0) {
@@ -224,6 +226,25 @@ function getRepoSlug(repo: AllProjectsRepoEntry): string {
   return `${GITHUB_USERNAME}/${repo.name}`;
 }
 
+function WireframeGlobe() {
+  return (
+    <svg
+      className="all-projects__globe"
+      viewBox="0 0 64 64"
+      fill="none"
+      aria-hidden="true"
+    >
+      <circle cx="32" cy="32" r="28" stroke="currentColor" strokeWidth="1.25" />
+      <ellipse cx="32" cy="32" rx="18" ry="28" stroke="currentColor" strokeWidth="1.15" />
+      <ellipse cx="32" cy="32" rx="8.5" ry="28" stroke="currentColor" strokeWidth="1.15" />
+      <line x1="32" y1="4" x2="32" y2="60" stroke="currentColor" strokeWidth="1.15" />
+      <line x1="4" y1="32" x2="60" y2="32" stroke="currentColor" strokeWidth="1.15" />
+      <path d="M7.5 19.5C15 22.5 23.2 24 32 24C40.8 24 49 22.5 56.5 19.5" stroke="currentColor" strokeWidth="1.15" />
+      <path d="M7.5 44.5C15 41.5 23.2 40 32 40C40.8 40 49 41.5 56.5 44.5" stroke="currentColor" strokeWidth="1.15" />
+    </svg>
+  );
+}
+
 export default function AllProjectsModal({
   isOpen,
   repos,
@@ -233,12 +254,14 @@ export default function AllProjectsModal({
   const [activeIndex, setActiveIndex] = useState(initialIndex);
   const [slideDir, setSlideDir] = useState<'next' | 'prev'>('next');
   const [details, setDetails] = useState<RepoLiveDetails | null>(null);
+  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
   const pointerStartX = useRef<number | null>(null);
 
   useEffect(() => {
     if (isOpen) {
       setActiveIndex(initialIndex);
       setSlideDir('next');
+      setLightboxIndex(null);
     }
   }, [isOpen, initialIndex]);
 
@@ -266,16 +289,18 @@ export default function AllProjectsModal({
   const total = repos.length;
   const safeIndex = total > 0 ? ((activeIndex % total) + total) % total : 0;
   const currentRepo = repos[safeIndex];
-  const slideTheme: 'dark' | 'light' = safeIndex % 2 === 0 ? 'dark' : 'light';
+  const slideTheme: 'light' | 'dark' = safeIndex % 2 === 0 ? 'light' : 'dark';
 
   const handleNext = () => {
     if (total === 0) return;
+    setLightboxIndex(null);
     setSlideDir('next');
     setActiveIndex((prev) => (prev + 1) % total);
   };
 
   const handlePrev = () => {
     if (total === 0) return;
+    setLightboxIndex(null);
     setSlideDir('prev');
     setActiveIndex((prev) => (prev - 1 + total) % total);
   };
@@ -284,6 +309,17 @@ export default function AllProjectsModal({
   useEffect(() => {
     if (!isOpen) return;
     const onKeyDown = (e: KeyboardEvent) => {
+      if (lightboxIndex !== null) {
+        if (e.key === 'Escape') {
+          setLightboxIndex(null);
+        } else if (e.key === 'ArrowRight') {
+          setLightboxIndex((prev) => (prev === null ? 0 : (prev + 1) % 3));
+        } else if (e.key === 'ArrowLeft') {
+          setLightboxIndex((prev) => (prev === null ? 0 : (prev + 2) % 3));
+        }
+        return;
+      }
+
       if (e.key === 'Escape') {
         onClose();
       } else if (e.key === 'ArrowRight') {
@@ -296,7 +332,7 @@ export default function AllProjectsModal({
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [isOpen, total, onClose]);
+  }, [isOpen, total, onClose, lightboxIndex]);
 
   // Preload adjacent project triptych images for seamless swipe transitions
   useEffect(() => {
@@ -395,22 +431,26 @@ export default function AllProjectsModal({
       : null;
 
   const contributionLabel = currentRepo.isContribution
-    ? 'Open-Source Contribution'
-    : 'Original Build';
+    ? 'OPEN-SOURCE CONTRIBUTION'
+    : 'ORIGINAL BUILD';
 
-  const contributionAmountText =
+  const commitText =
     details?.contributions !== null && details?.contributions !== undefined
-      ? `${details.contributions} commits by @${GITHUB_USERNAME}`
+      ? `${details.contributions} COMMITS`
       : currentRepo.isContribution
-        ? 'External Repo PRs & Commits'
-        : `Built by @${GITHUB_USERNAME}`;
+        ? 'EXTERNAL PR'
+        : `@${GITHUB_USERNAME.toUpperCase()}`;
+
+  const taglineText = `${contributionLabel} · ${commitText}`;
+  const repoYear = new Date(currentRepo.updated_at).getFullYear() || new Date().getFullYear();
 
   const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (lightboxIndex !== null) return;
     pointerStartX.current = e.clientX;
   };
 
   const handlePointerUp = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (pointerStartX.current === null) return;
+    if (lightboxIndex !== null || pointerStartX.current === null) return;
     const deltaX = e.clientX - pointerStartX.current;
     pointerStartX.current = null;
     if (Math.abs(deltaX) > 48) {
@@ -420,119 +460,114 @@ export default function AllProjectsModal({
   };
 
   const indexLabel = String(safeIndex + 1).padStart(2, '0');
+  const images = getProjectTriptych(currentRepo.name);
+  const activeLightboxSrc =
+    lightboxIndex !== null ? images[lightboxIndex] ?? null : null;
 
-  return (
-    <div
-      className="all-projects-overlay"
-      data-slide-theme={slideTheme}
-      role="dialog"
-      aria-modal="true"
-      aria-label="All GitHub Projects"
-      onPointerDown={handlePointerDown}
-      onPointerUp={handlePointerUp}
-    >
-      {/* Prominent Floating Close Button */}
-      <button
-        type="button"
-        className="all-projects__close-btn"
-        onClick={onClose}
-        aria-label="Close all projects folder"
-        title="Close (Esc)"
-      >
-        <X size={16} strokeWidth={2.4} />
-        <span>Close</span>
-      </button>
-
-      {/* Top 3-Column Project Preview Triptych */}
+  const modalContent = (
+    <>
       <div
-        key={`triptych-${currentRepo.name}`}
-        className={`all-projects__triptych all-projects__triptych--${slideDir}`}
-        aria-hidden="true"
+        className="all-projects-overlay"
+        data-slide-theme={slideTheme}
+        role="dialog"
+        aria-modal="true"
+        aria-label="All GitHub Projects"
+        onPointerDown={handlePointerDown}
+        onPointerUp={handlePointerUp}
       >
-        {getProjectTriptych(currentRepo.name).map((imgSrc, idx) => (
-          <div
-            key={`${currentRepo.name}-${idx}`}
-            className={`all-projects__triptych-frame ${imgSrc ? 'has-image' : ''}`}
-          >
-            {imgSrc ? (
-              <img
-                src={imgSrc}
-                alt={`${currentRepo.name} preview ${idx + 1}`}
-                className="all-projects__triptych-img"
-                decoding="async"
-              />
-            ) : (
-              <div className="all-projects__placeholder-inner">
-                <ImageIcon size={22} strokeWidth={1.5} />
-                <span>Preview 0{idx + 1}</span>
-              </div>
-            )}
-          </div>
-        ))}
-      </div>
-
-      {/* Sub-header Bar: Index & Role Tag */}
-      <header className="all-projects__subbar">
+      {/* Top Utility Bar */}
+      <header className="all-projects__topbar">
         <span className="all-projects__esc-hint">ESC TO EXIT</span>
 
-        <span className="all-projects__bracket-index">[ {indexLabel} ]</span>
-
-        <span className="all-projects__italic-tag">
-          {currentRepo.isContribution ? 'open-source contrib' : 'original build'}
+        <span className="all-projects__bracket-index">
+          [ {indexLabel} / {String(total).padStart(2, '0')} ]
         </span>
+
+        <button
+          type="button"
+          className="all-projects__close-btn"
+          onClick={onClose}
+          aria-label="Close all projects folder"
+          title="Close (Esc)"
+        >
+          <X size={15} strokeWidth={2.3} />
+          <span>Close</span>
+        </button>
       </header>
 
-      {/* Main Editorial Content */}
+      {/* Main Editorial Poster Body */}
       <main
         className={`all-projects__body all-projects__body--${slideDir}`}
         key={currentRepo.name}
       >
-        <div className="all-projects__role-row">
+        {/* Prominent Original vs Contributed Badge */}
+        <div className="all-projects__origin-row">
           <span
-            className={`all-projects__role-pill ${
+            className={`all-projects__origin-badge ${
               currentRepo.isContribution
-                ? 'all-projects__role-pill--contrib'
-                : 'all-projects__role-pill--build'
+                ? 'all-projects__origin-badge--contrib'
+                : 'all-projects__origin-badge--original'
             }`}
           >
             {currentRepo.isContribution ? (
-              <GitPullRequest size={13} />
+              <GitPullRequest size={13} strokeWidth={2.4} />
             ) : (
-              <Code2 size={13} />
+              <Code2 size={13} strokeWidth={2.4} />
             )}
-            <span>{contributionLabel}</span>
+            <span>
+              {currentRepo.isContribution
+                ? 'OPEN-SOURCE CONTRIBUTION'
+                : 'ORIGINAL BUILD'}
+            </span>
           </span>
-
-          <span className="all-projects__commit-pill">{contributionAmountText}</span>
         </div>
 
+        {/* Centered Bold Display Title */}
         <h2 className="all-projects__title">
           {currentRepo.name.toUpperCase()}
         </h2>
 
-        <p className="all-projects__desc">
-          {currentRepo.description ||
-            'Open-source repository engineered and maintained on GitHub.'}
-        </p>
+        {/* Centered Uppercase Tagline */}
+        <p className="all-projects__tagline">{taglineText}</p>
 
-        {/* Offset Second Block: Stats, Language Logos & Action Links */}
-        <div className="all-projects__offset-block">
-          <div className="all-projects__stats-row">
+        {/* 3-Column Editorial Metadata Row (TYPE — Centered Description — YEAR) */}
+        <div className="all-projects__poster-meta">
+          <span className="all-projects__poster-side all-projects__poster-side--left">
+            {currentRepo.isContribution ? 'CONTRIB' : 'BUILT'}
+          </span>
+
+          <p className="all-projects__desc">
+            {(
+              currentRepo.description ||
+              'Open-source repository engineered and maintained on GitHub.'
+            ).toUpperCase()}
+          </p>
+
+          <span className="all-projects__poster-side all-projects__poster-side--right">
+            {repoYear}
+          </span>
+        </div>
+
+        {/* Wireframe Globe Divider */}
+        <div className="all-projects__globe-wrap">
+          <WireframeGlobe />
+        </div>
+
+        {/* Stats, Languages & Action Buttons */}
+        <div className="all-projects__controls-block">
+          <div className="all-projects__meta-chips">
             <span className="all-projects__stat-chip">
-              <Star size={13} />
-              {currentRepo.stargazers_count} Stars
+              <Star size={12} />
+              {currentRepo.stargazers_count} STARS
             </span>
             <span className="all-projects__stat-chip">
-              <GitFork size={13} />
-              {currentRepo.forks_count} Forks
+              <GitFork size={12} />
+              {currentRepo.forks_count} FORKS
             </span>
-          </div>
-
-          <div className="all-projects__languages">
             {languagesList.map((lang) => (
               <span key={lang} className="all-projects__lang-badge" title={lang}>
-                <Icon icon={getLanguageIcon(lang)} width={15} height={15} />
-                <span>{lang}</span>
+                <Icon icon={getLanguageIcon(lang)} width={14} height={14} />
+                <span>{lang.toUpperCase()}</span>
               </span>
             ))}
           </div>
@@ -562,6 +597,55 @@ export default function AllProjectsModal({
             </a>
           </div>
         </div>
+
+        {/* Editorial 3-Column Image Grid */}
+        <section
+          className="all-projects__gallery"
+          aria-label={`${currentRepo.name} screenshots`}
+        >
+          <div className="all-projects__gallery-head">
+            <span>VISUAL ARCHIVE</span>
+            <span>03 FRAMES</span>
+          </div>
+
+          <div className="all-projects__gallery-grid">
+            {images.map((imgSrc, idx) => (
+              <figure
+                key={`${currentRepo.name}-grid-${idx}`}
+                className={`all-projects__grid-card ${imgSrc ? 'has-image' : ''}`}
+              >
+                {imgSrc ? (
+                  <button
+                    type="button"
+                    className="all-projects__grid-trigger"
+                    onClick={() => setLightboxIndex(idx)}
+                    aria-label={`View ${currentRepo.name} screenshot ${idx + 1}`}
+                  >
+                    <img
+                      src={imgSrc}
+                      alt={`${currentRepo.name} preview ${idx + 1}`}
+                      className="all-projects__grid-img"
+                      decoding="async"
+                    />
+                    <span className="all-projects__grid-zoom" aria-hidden="true">
+                      <Expand size={13} />
+                      <span>VIEW</span>
+                    </span>
+                  </button>
+                ) : (
+                  <div className="all-projects__placeholder-inner">
+                    <ImageIcon size={22} strokeWidth={1.5} />
+                    <span>FRAME 0{idx + 1}</span>
+                  </div>
+                )}
+                <figcaption className="all-projects__grid-caption">
+                  <span>FIG. 0{idx + 1}</span>
+                  <span>{currentRepo.name.toUpperCase()}</span>
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        </section>
       </main>
 
       {/* Large Side Arrow Controls on Desktop */}
@@ -572,7 +656,7 @@ export default function AllProjectsModal({
         aria-label="Previous project"
         title="Previous project"
       >
-        <ArrowLeft size={24} strokeWidth={2.2} />
+        <ArrowLeft size={22} strokeWidth={2} />
       </button>
       <button
         type="button"
@@ -581,7 +665,7 @@ export default function AllProjectsModal({
         aria-label="Next project"
         title="Next project"
       >
-        <ArrowRight size={24} strokeWidth={2.2} />
+        <ArrowRight size={22} strokeWidth={2} />
       </button>
 
       {/* Bottom Source & Counter */}
@@ -592,7 +676,8 @@ export default function AllProjectsModal({
           rel="noopener noreferrer"
           className="all-projects__source"
         >
-          Source: github.com/{getRepoSlug(currentRepo)} <ArrowUpRight size={13} />
+          SOURCE: GITHUB.COM/{getRepoSlug(currentRepo).toUpperCase()}{' '}
+          <ArrowUpRight size={13} />
         </a>
 
         <span className="all-projects__nav-count">
@@ -600,5 +685,69 @@ export default function AllProjectsModal({
         </span>
       </footer>
     </div>
+
+    {/* Fullscreen Image Lightbox */}
+    {activeLightboxSrc && lightboxIndex !== null && (
+      <div
+        className="all-projects__lightbox"
+        role="dialog"
+        aria-modal="true"
+        aria-label={`${currentRepo.name} image ${lightboxIndex + 1}`}
+        onClick={() => setLightboxIndex(null)}
+      >
+        <div
+          className="all-projects__lightbox-inner"
+          onClick={(e) => e.stopPropagation()}
+        >
+          <div className="all-projects__lightbox-bar">
+            <span>
+              {currentRepo.name.toUpperCase()} · FIG. 0{lightboxIndex + 1} / 03
+            </span>
+            <button
+              type="button"
+              className="all-projects__lightbox-close"
+              onClick={() => setLightboxIndex(null)}
+              aria-label="Close image preview"
+            >
+              <X size={16} />
+              <span>CLOSE</span>
+            </button>
+          </div>
+
+          <div className="all-projects__lightbox-stage">
+            <button
+              type="button"
+              className="all-projects__lightbox-nav all-projects__lightbox-nav--prev"
+              onClick={() => setLightboxIndex((lightboxIndex + 2) % 3)}
+              aria-label="Previous image"
+            >
+              <ArrowLeft size={20} />
+            </button>
+
+            <img
+              src={activeLightboxSrc}
+              alt={`${currentRepo.name} full preview ${lightboxIndex + 1}`}
+              className="all-projects__lightbox-img"
+            />
+
+            <button
+              type="button"
+              className="all-projects__lightbox-nav all-projects__lightbox-nav--next"
+              onClick={() => setLightboxIndex((lightboxIndex + 1) % 3)}
+              aria-label="Next image"
+            >
+              <ArrowRight size={20} />
+            </button>
+          </div>
+        </div>
+      </div>
+    )}
+    </>
   );
+
+  if (typeof document === 'undefined') {
+    return modalContent;
+  }
+
+  return createPortal(modalContent, document.body);
 }

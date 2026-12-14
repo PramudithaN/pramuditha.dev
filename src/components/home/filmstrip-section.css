@@ -29,7 +29,7 @@
   font-size: 0.68rem;
   font-weight: 700;
   letter-spacing: 0.16em;
-  color: #c8ff00;
+  color: #eb5939;
   margin-bottom: 0.45rem;
 }
 
@@ -45,7 +45,7 @@
   font-family: var(--font-serif, 'Instrument Serif', Georgia, serif);
   font-style: italic;
   font-weight: 400;
-  color: #c8ff00;
+  color: #eb5939;
 }
 
 .filmstrip-section__note {
@@ -146,7 +146,7 @@
 }
 
 .filmstrip-frame:hover {
-  border-color: #c8ff00;
+  border-color: #eb5939;
   transform: scale(1.03);
 }
 
@@ -181,7 +181,7 @@
 }
 
 .filmstrip-frame__meta span:first-child {
-  color: #c8ff00;
+  color: #eb5939;
   font-weight: 700;
   flex-shrink: 0;
 }

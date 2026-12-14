@@ -54,7 +54,7 @@
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: #c8ff00;
+  background: var(--site-primary, #c8ff00);
   box-shadow: 0 0 0 2px rgba(10, 10, 11, 0.12);
 }
 

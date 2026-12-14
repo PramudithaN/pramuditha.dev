@@ -111,9 +111,9 @@
 }
 
 .poster-gallery__close:hover {
-  background: #c8ff00;
-  border-color: #c8ff00;
-  color: #0a0a0b;
+  background: #eb5939;
+  border-color: #eb5939;
+  color: #ffffff;
 }
 
 /* Main Atmospheric Poster Stage */
@@ -277,9 +277,9 @@
 }
 
 .poster-gallery__hero-frame:hover .poster-gallery__expand:hover {
-  background: #c8ff00;
-  border-color: #c8ff00;
-  color: #0a0a0b;
+  background: #eb5939;
+  border-color: #eb5939;
+  color: #ffffff;
 }
 
 /* Side Navigation Arrows */
@@ -438,8 +438,8 @@
 .poster-gallery__thumb.is-active {
   opacity: 1;
   filter: brightness(1) saturate(1.05);
-  border-color: #c8ff00;
-  box-shadow: 0 0 0 1px #c8ff00;
+  border-color: #eb5939;
+  box-shadow: 0 0 0 1px #eb5939;
 }
 
 .poster-gallery__thumb img {

@@ -217,14 +217,11 @@
   line-height: 1.5;
   color: #9c9ca4;
   opacity: 0;
-  max-height: 0;
-  overflow: hidden;
-  transition: opacity 0.25s ease, max-height 0.25s ease;
+  transition: opacity 0.25s ease;
 }
 
 .designer-curve__item.is-active .designer-curve__item-desc {
   opacity: 1;
-  max-height: 140px;
 }
 
 /* ==========================================================================
