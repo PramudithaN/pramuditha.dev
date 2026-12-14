@@ -1260,21 +1260,9 @@
     font-family: var(--font-mono, monospace);
     font-size: 0.74rem;
     font-weight: 700;
-    cursor: pointer;
+    cursor: default;
+    user-select: none;
     flex-shrink: 0;
-    transition: transform 0.16s ease;
-  }
-
-  .header-mobile-current-pill:active {
-    transform: scale(0.95);
-  }
-
-  .header-mobile-current-chevron {
-    transition: transform 0.2s ease;
-  }
-
-  .header-mobile-current-chevron.is-open {
-    transform: rotate(180deg);
   }
 
   .header-back-text-full {
@@ -1295,7 +1283,6 @@
   }
 
   .theme-mode-toggle-btn,
-  .header-music-btn,
   .header-search-btn,
   .header-back-btn,
   .header-hamburger-btn {
@@ -1315,7 +1302,6 @@
   }
 
   .theme-mode-toggle-btn:active,
-  .header-music-btn:active,
   .header-search-btn:active,
   .header-hamburger-btn:active {
     transform: scale(0.92);

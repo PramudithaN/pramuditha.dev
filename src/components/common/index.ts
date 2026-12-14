@@ -5,6 +5,5 @@ export { default as ScrollToTopButton } from './ScrollToTopButton';
 export { default as PageTransitionOverlay } from './PageTransitionOverlay';
 export { default as TestimonialsMarquee } from './TestimonialsMarquee';
 export { default as GitHubContributionGraph } from '../showcase/GitHubContributionGraph';
-export { default as MusicButton } from './MusicButton';
 export { default as SearchButton } from './SearchButton';
 export { default as CommandPalette } from './CommandPalette';

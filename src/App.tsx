@@ -64,55 +64,88 @@ function PortfolioApp() {
 
   // Buy Me a Coffee Widget
   useEffect(() => {
-    // Prevent duplicate stacked #bmc-wbtn buttons (e.g. StrictMode / HMR)
-    if (
-      document.getElementById('bmc-wbtn') ||
-      document.querySelector('script[data-name="BMC-Widget"]')
-    ) {
-      return;
-    }
-
-    const script = document.createElement('script');
-    script.setAttribute('data-name', 'BMC-Widget');
-    script.setAttribute('data-cfasync', 'false');
-    script.src = 'https://cdnjs.buymeacoffee.com/1.0.0/widget.prod.min.js';
-    script.setAttribute('data-id', 'PramudithaN');
-    script.setAttribute('data-description', 'Support me on Buy me a coffee!');
-    script.setAttribute('data-message', '');
-    script.setAttribute('data-color', '#c8ff00');
-    script.setAttribute('data-position', 'Right');
-    script.setAttribute('data-x_margin', '18');
-    script.setAttribute('data-y_margin', '18');
-    script.crossOrigin = 'anonymous';
-    script.referrerPolicy = 'strict-origin-when-cross-origin';
-    script.async = true;
-    script.onload = function () {
-      try {
-        const evt = document.createEvent('Event');
-        evt.initEvent('DOMContentLoaded', false, false);
-        window.dispatchEvent(evt);
-      } catch (err) {
-        console.warn('BMC Widget init handled:', err);
+    const deduplicateBmcButtons = () => {
+      const buttons = document.querySelectorAll('#bmc-wbtn');
+      if (buttons.length > 1) {
+        buttons.forEach((el, idx) => {
+          if (idx > 0) el.remove();
+        });
       }
     };
 
-    document.body.appendChild(script);
+    deduplicateBmcButtons();
+
+    const observer = new MutationObserver(() => {
+      deduplicateBmcButtons();
+    });
+    observer.observe(document.body, { childList: true, subtree: true });
+
+    const isTouchEnv = () =>
+      typeof window !== 'undefined' &&
+      window.matchMedia('(hover: none), (pointer: coarse)').matches;
+
+    const handleDocClick = (e: MouseEvent) => {
+      const btn = document.getElementById('bmc-wbtn');
+      if (!btn) return;
+      const target = e.target as Node | null;
+      if (target && btn.contains(target)) {
+        if (isTouchEnv() && !btn.classList.contains('is-bmc-revealed')) {
+          e.preventDefault();
+          e.stopPropagation();
+          btn.classList.add('is-bmc-revealed');
+        }
+        return;
+      }
+      btn.classList.remove('is-bmc-revealed');
+    };
+
+    const handleHideOnScroll = () => {
+      const btn = document.getElementById('bmc-wbtn');
+      if (btn) btn.classList.remove('is-bmc-revealed');
+    };
+
+    document.addEventListener('click', handleDocClick, true);
+    window.addEventListener('scroll', handleHideOnScroll, { passive: true, capture: true });
+
+    // Only inject the external BMC script once across StrictMode / HMR mounts
+    if (
+      !document.getElementById('bmc-wbtn') &&
+      !document.querySelector('script[data-name="BMC-Widget"]')
+    ) {
+      const script = document.createElement('script');
+      script.setAttribute('data-name', 'BMC-Widget');
+      script.setAttribute('data-cfasync', 'false');
+      script.src = 'https://cdnjs.buymeacoffee.com/1.0.0/widget.prod.min.js';
+      script.setAttribute('data-id', 'PramudithaN');
+      script.setAttribute('data-description', 'Support me on Buy me a coffee!');
+      script.setAttribute('data-message', '');
+      script.setAttribute('data-color', '#c8ff00');
+      script.setAttribute('data-position', 'Right');
+      script.setAttribute('data-x_margin', '18');
+      script.setAttribute('data-y_margin', '18');
+      script.crossOrigin = 'anonymous';
+      script.referrerPolicy = 'strict-origin-when-cross-origin';
+      script.async = true;
+      script.onload = function () {
+        try {
+          if (!document.getElementById('bmc-wbtn')) {
+            const evt = document.createEvent('Event');
+            evt.initEvent('DOMContentLoaded', false, false);
+            window.dispatchEvent(evt);
+          }
+          deduplicateBmcButtons();
+        } catch (err) {
+          console.warn('BMC Widget init handled:', err);
+        }
+      };
+
+      document.body.appendChild(script);
+    }
 
     return () => {
-      if (document.body.contains(script)) {
-        document.body.removeChild(script);
-      }
-      document.querySelectorAll('#bmc-wbtn').forEach((el) => el.remove());
-      document.querySelectorAll('iframe').forEach(iframe => {
-        if (iframe.src.includes('buymeacoffee')) {
-          const parent = iframe.parentElement;
-          if (parent && parent.id && parent.id.includes('bmc')) {
-            parent.remove();
-          } else {
-            iframe.remove();
-          }
-        }
-      });
+      observer.disconnect();
+      document.removeEventListener('click', handleDocClick, true);
+      window.removeEventListener('scroll', handleHideOnScroll, true);
     };
   }, []);
 

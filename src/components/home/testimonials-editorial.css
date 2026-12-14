@@ -6,10 +6,10 @@
    ========================================================================== */
 
 .testimonials-speak {
-  --ts-bg: var(--site-surface, #ffffff);
+  --ts-bg: #e7e7e2;
   --ts-ink: var(--site-ink, #0a0a0b);
   --ts-ink-body: var(--site-ink, #0a0a0b);
-  --ts-ink-muted: var(--site-ink-muted, #66666d);
+  --ts-ink-muted: var(--site-ink-muted, #52525b);
 
   position: relative;
   width: 100%;
@@ -20,7 +20,10 @@
 }
 
 .testimonials-speak--dark {
-  --ts-bg: var(--site-surface, #121215);
+  --ts-bg: #181a20;
+  --ts-ink: #f4f4f2;
+  --ts-ink-body: #f4f4f2;
+  --ts-ink-muted: #a1a1aa;
 }
 
 .testimonials-speak__inner {
@@ -40,14 +43,19 @@
   margin-bottom: 0.65rem;
   padding: 0.24rem 0.7rem;
   border-radius: 999px;
-  background: var(--site-surface-alt, #eaeae6);
-  border: 1px solid var(--site-border, rgba(10, 10, 11, 0.1));
+  background: rgba(10, 10, 11, 0.06);
+  border: 1px solid var(--site-border, rgba(10, 10, 11, 0.12));
   font-family: var(--font-mono, monospace);
   font-size: 0.66rem;
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--ts-ink-muted);
+}
+
+.testimonials-speak--dark .testimonials-speak__eyebrow {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.12);
 }
 
 .testimonials-speak__eyebrow-dot {

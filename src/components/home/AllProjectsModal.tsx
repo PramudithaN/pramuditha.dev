@@ -256,6 +256,7 @@ export default function AllProjectsModal({
   const [details, setDetails] = useState<RepoLiveDetails | null>(null);
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
   const pointerStartX = useRef<number | null>(null);
+  const lightboxStartX = useRef<number | null>(null);
 
   useEffect(() => {
     if (isOpen) {
@@ -459,6 +460,23 @@ export default function AllProjectsModal({
     }
   };
 
+  const handleLightboxPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    lightboxStartX.current = e.clientX;
+  };
+
+  const handleLightboxPointerUp = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (lightboxStartX.current === null || lightboxIndex === null) return;
+    const deltaX = e.clientX - lightboxStartX.current;
+    lightboxStartX.current = null;
+    if (Math.abs(deltaX) > 36) {
+      if (deltaX < 0) {
+        setLightboxIndex((lightboxIndex + 1) % 3);
+      } else {
+        setLightboxIndex((lightboxIndex + 2) % 3);
+      }
+    }
+  };
+
   const indexLabel = String(safeIndex + 1).padStart(2, '0');
   const images = getProjectTriptych(currentRepo.name);
   const activeLightboxSrc =
@@ -477,7 +495,10 @@ export default function AllProjectsModal({
       >
       {/* Top Utility Bar */}
       <header className="all-projects__topbar">
-        <span className="all-projects__esc-hint">ESC TO EXIT</span>
+        <span className="all-projects__esc-hint">
+          <span className="all-projects__esc-desktop">ESC TO EXIT</span>
+          <span className="all-projects__swipe-mobile">← SWIPE →</span>
+        </span>
 
         <span className="all-projects__bracket-index">
           [ {indexLabel} / {String(total).padStart(2, '0')} ]
@@ -494,6 +515,13 @@ export default function AllProjectsModal({
           <span>Close</span>
         </button>
       </header>
+
+      {/* Mobile Swipe Hint Banner */}
+      {total > 1 && (
+        <div className="all-projects__mobile-swipe-hint" aria-hidden="true">
+          <span>← SWIPE LEFT OR RIGHT TO VIEW ALL {total} PROJECTS →</span>
+        </div>
+      )}
 
       {/* Main Editorial Poster Body */}
       <main
@@ -668,6 +696,36 @@ export default function AllProjectsModal({
         <ArrowRight size={22} strokeWidth={2} />
       </button>
 
+      {/* Horizontal Project Pagination Dots */}
+      {total > 1 && (
+        <nav
+          className="all-projects__dots-bar"
+          aria-label="Projects pagination"
+        >
+          <div className="all-projects__dots" role="tablist">
+            {repos.map((repo, idx) => {
+              const isActive = idx === safeIndex;
+              return (
+                <button
+                  key={repo.name}
+                  type="button"
+                  role="tab"
+                  aria-selected={isActive}
+                  aria-label={`View ${repo.name} (${idx + 1} of ${total})`}
+                  title={repo.name}
+                  className={`all-projects__dot ${isActive ? 'is-active' : ''}`}
+                  onClick={() => {
+                    if (idx === safeIndex) return;
+                    setSlideDir(idx > safeIndex ? 'next' : 'prev');
+                    setActiveIndex(idx);
+                  }}
+                />
+              );
+            })}
+          </div>
+        </nav>
+      )}
+
       {/* Bottom Source & Counter */}
       <footer className="all-projects__footer">
         <a
@@ -714,7 +772,11 @@ export default function AllProjectsModal({
             </button>
           </div>
 
-          <div className="all-projects__lightbox-stage">
+          <div
+            className="all-projects__lightbox-stage"
+            onPointerDown={handleLightboxPointerDown}
+            onPointerUp={handleLightboxPointerUp}
+          >
             <button
               type="button"
               className="all-projects__lightbox-nav all-projects__lightbox-nav--prev"
@@ -728,6 +790,7 @@ export default function AllProjectsModal({
               src={activeLightboxSrc}
               alt={`${currentRepo.name} full preview ${lightboxIndex + 1}`}
               className="all-projects__lightbox-img"
+              draggable={false}
             />
 
             <button
@@ -738,6 +801,22 @@ export default function AllProjectsModal({
             >
               <ArrowRight size={20} />
             </button>
+          </div>
+
+          <div className="all-projects__lightbox-dots" role="tablist" aria-label="Image frames">
+            {[0, 1, 2].map((frameIdx) => (
+              <button
+                key={frameIdx}
+                type="button"
+                role="tab"
+                aria-selected={frameIdx === lightboxIndex}
+                aria-label={`View image ${frameIdx + 1}`}
+                className={`all-projects__lightbox-dot ${
+                  frameIdx === lightboxIndex ? 'is-active' : ''
+                }`}
+                onClick={() => setLightboxIndex(frameIdx)}
+              />
+            ))}
           </div>
         </div>
       </div>

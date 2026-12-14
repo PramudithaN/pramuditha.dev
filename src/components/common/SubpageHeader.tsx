@@ -1,8 +1,7 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { Menu, X, Code2, Palette, User, ChevronDown, type LucideIcon } from 'lucide-react';
+import { Menu, X, Code2, Palette, User, type LucideIcon } from 'lucide-react';
 import type { PageType, ThemeMode } from '../../types';
-import MusicButton from './MusicButton';
 import SearchButton from './SearchButton';
 import { springs } from '../../constants/motion';
 
@@ -159,30 +158,25 @@ export default function SubpageHeader({
         )
       )}
 
-      {/* Mobile: Current Page Pill (tapping opens navigation drawer) */}
+      {/* Mobile: Current Page Indicator Badge */}
       {!centerText && !hideNav && onNavigate && (() => {
         const activeTab = NAV_TABS.find((t) => t.id === currentPage);
         if (!activeTab) return null;
         const ActiveIcon = activeTab.icon;
         return (
-          <button
-            type="button"
+          <div
             className="header-mobile-current-pill"
-            onClick={() => setIsMobileMenuOpen((prev) => !prev)}
-            aria-expanded={isMobileMenuOpen}
-            aria-label={`Current page: ${activeTab.label}. Tap to switch pages.`}
+            aria-label={`Current page: ${activeTab.label}`}
           >
             <ActiveIcon size={13} aria-hidden="true" />
             <span>{activeTab.shortLabel}</span>
-            <ChevronDown size={13} className={`header-mobile-current-chevron ${isMobileMenuOpen ? 'is-open' : ''}`} aria-hidden="true" />
-          </button>
+          </div>
         );
       })()}
 
-      {/* Right: Search, Music, Back Button & Mobile Hamburger */}
+      {/* Right: Search, Back Button & Mobile Hamburger */}
       <div className="header-buttons">
         {onOpenSearch && <SearchButton onClick={onOpenSearch} variant="header" />}
-        <MusicButton variant="header" />
         {!hideBack && (
           <button
             type="button"

@@ -146,10 +146,31 @@ body {
   flex-direction: column;
 }
 
-/* Balanced subtle Buy Me a Coffee floating widget shadow across desktop and mobile */
+/* Balanced subtle Buy Me a Coffee floating widget shadow + tilted edge-peek behavior */
 html body #bmc-wbtn {
+  right: 12px !important;
+  z-index: 9000 !important;
+  transform: translateX(58%) rotate(-18deg) !important;
+  opacity: 0.82 !important;
+  transition:
+    transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.26s ease,
+    box-shadow 0.26s ease !important;
   box-shadow: 0 4px 12px rgba(10, 10, 11, 0.12), 0 1px 3px rgba(10, 10, 11, 0.08) !important;
   filter: none !important;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  html body #bmc-wbtn:hover,
+  html body #bmc-wbtn:focus-visible {
+    transform: translateX(0) rotate(0deg) scale(1.04) !important;
+    opacity: 1 !important;
+  }
+}
+
+html body #bmc-wbtn.is-bmc-revealed {
+  transform: translateX(0) rotate(0deg) scale(1.04) !important;
+  opacity: 1 !important;
 }
 
 html body #bmc-wbtn * {
