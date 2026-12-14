@@ -198,7 +198,15 @@
 
 @media (max-width: 768px) {
   .testimonials-speak {
-    padding: 2.25rem 1rem 4.25rem;
+    width: 100vw;
+    margin-left: calc(50% - 50vw);
+    margin-right: calc(50% - 50vw);
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 3rem 1.25rem 4.25rem;
+    border-top: none;
   }
 
   .testimonials-speak__heading {

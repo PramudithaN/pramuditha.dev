@@ -113,6 +113,7 @@ export default function PixelPortraitCanvas({
   const cacheRef = useRef<{
     w: number;
     h: number;
+    dpr: number;
     off: HTMLCanvasElement;
     paths: ContourPath[];
   } | null>(null);
@@ -133,12 +134,12 @@ export default function PixelPortraitCanvas({
     const img = imgRef.current;
     if (!canvas || !img || !isLoaded) return;
 
-    const buildCache = (w: number, h: number) => {
-      const off = document.createElement('canvas');
-      off.width = w;
-      off.height = h;
-      const octx = off.getContext('2d');
-      if (!octx) return null;
+    const buildCache = (w: number, h: number, dpr: number) => {
+      const traceCanvas = document.createElement('canvas');
+      traceCanvas.width = w;
+      traceCanvas.height = h;
+      const tctx = traceCanvas.getContext('2d');
+      if (!tctx) return null;
 
       const scale = Math.min(w / img.naturalWidth, h / img.naturalHeight) * 1.12;
       const drawW = img.naturalWidth * scale;
@@ -146,15 +147,29 @@ export default function PixelPortraitCanvas({
       const drawX = (w - drawW) * 0.5;
       const drawY = (h - drawH) * 0.5;
 
+      tctx.fillStyle = '#030406';
+      tctx.fillRect(0, 0, w, h);
+      tctx.imageSmoothingEnabled = true;
+      tctx.imageSmoothingQuality = 'high';
+      tctx.drawImage(img, drawX, drawY, drawW, drawH);
+
+      const imgData = tctx.getImageData(0, 0, w, h).data;
+      const paths = traceWireframeContours(imgData, w, h);
+
+      // Render high-DPI offscreen artwork for crisp Retina output
+      const off = document.createElement('canvas');
+      off.width = Math.round(w * dpr);
+      off.height = Math.round(h * dpr);
+      const octx = off.getContext('2d');
+      if (!octx) return null;
+      octx.setTransform(dpr, 0, 0, dpr, 0, 0);
       octx.fillStyle = '#030406';
       octx.fillRect(0, 0, w, h);
       octx.imageSmoothingEnabled = true;
       octx.imageSmoothingQuality = 'high';
       octx.drawImage(img, drawX, drawY, drawW, drawH);
 
-      const imgData = octx.getImageData(0, 0, w, h).data;
-      const paths = traceWireframeContours(imgData, w, h);
-      return { w, h, off, paths };
+      return { w, h, dpr, off, paths };
     };
 
     const render = () => {
@@ -168,8 +183,13 @@ export default function PixelPortraitCanvas({
         canvas.height = h * dpr;
       }
 
-      if (!cacheRef.current || cacheRef.current.w !== w || cacheRef.current.h !== h) {
-        cacheRef.current = buildCache(w, h);
+      if (
+        !cacheRef.current ||
+        cacheRef.current.w !== w ||
+        cacheRef.current.h !== h ||
+        cacheRef.current.dpr !== dpr
+      ) {
+        cacheRef.current = buildCache(w, h, dpr);
       }
 
       const ctx = canvas.getContext('2d');

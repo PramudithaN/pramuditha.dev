@@ -10,7 +10,6 @@ import {
   GitFork,
   GitPullRequest,
   Globe,
-  Image as ImageIcon,
   Star,
   X,
 } from 'lucide-react';
@@ -97,8 +96,6 @@ const PROJECT_GALLERY_MAP: Record<string, readonly string[]> = {
   ],
   drag2place: [
     '/images/projects/drag2place-1.avif',
-    '/images/projects/drag2place-2.avif',
-    '/images/projects/drag2place-3.avif',
   ],
   'pramuditha-cv': [
     '/images/projects/pramuditha-cv-1.avif',
@@ -107,13 +104,9 @@ const PROJECT_GALLERY_MAP: Record<string, readonly string[]> = {
   ],
   'localization-check': [
     '/images/projects/localization-check-1.avif',
-    '/images/projects/localization-check-2.avif',
-    '/images/projects/localization-check-3.avif',
   ],
   'reminder-afk': [
     '/images/projects/reminder-afk-1.avif',
-    '/images/projects/reminder-afk-2.avif',
-    '/images/projects/reminder-afk-3.avif',
   ],
   'generate-rules': [
     '/images/projects/generate-rules-1.avif',
@@ -137,8 +130,6 @@ const PROJECT_GALLERY_MAP: Record<string, readonly string[]> = {
   ],
   essentials: [
     '/images/projects/essentials-1.avif',
-    '/images/projects/essentials-2.avif',
-    '/images/projects/essentials-3.avif',
   ],
   petrocast: [
     '/images/projects/petrocast-1.avif',
@@ -172,13 +163,9 @@ const PROJECT_GALLERY_MAP: Record<string, readonly string[]> = {
   ],
   'ai-english-tutor': [
     '/images/projects/ai-english-tutor-1.avif',
-    '/images/projects/ai-english-tutor-2.avif',
-    '/images/projects/ai-english-tutor-3.avif',
   ],
   'lowlevel-gemini-clone': [
     '/images/projects/ai-english-tutor-1.avif',
-    '/images/projects/ai-english-tutor-2.avif',
-    '/images/projects/ai-english-tutor-3.avif',
   ],
   '11labsm': [
     '/images/projects/11labsm-1.avif',
@@ -194,11 +181,6 @@ const PROJECT_GALLERY_MAP: Record<string, readonly string[]> = {
     '/images/projects/adsync-1.avif',
     '/images/projects/adsync-2.avif',
     '/images/projects/adsync-3.avif',
-  ],
-  'battery-notifier': [
-    '/images/projects/battery-notifier-1.avif',
-    '/images/projects/battery-notifier-2.avif',
-    '/images/projects/battery-notifier-3.avif',
   ],
   'hike-tracker': [
     '/images/projects/hike-tracker-1.avif',
@@ -255,6 +237,8 @@ export default function AllProjectsModal({
   const [slideDir, setSlideDir] = useState<'next' | 'prev'>('next');
   const [details, setDetails] = useState<RepoLiveDetails | null>(null);
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+  const [lightboxDir, setLightboxDir] = useState<'next' | 'prev'>('next');
+  const [lightboxDragX, setLightboxDragX] = useState(0);
   const pointerStartX = useRef<number | null>(null);
   const lightboxStartX = useRef<number | null>(null);
 
@@ -291,6 +275,10 @@ export default function AllProjectsModal({
   const safeIndex = total > 0 ? ((activeIndex % total) + total) % total : 0;
   const currentRepo = repos[safeIndex];
   const slideTheme: 'light' | 'dark' = safeIndex % 2 === 0 ? 'light' : 'dark';
+  const validImages = currentRepo
+    ? getProjectTriptych(currentRepo.name).filter((src): src is string => Boolean(src))
+    : [];
+  const imageCount = validImages.length;
 
   const handleNext = () => {
     if (total === 0) return;
@@ -313,10 +301,12 @@ export default function AllProjectsModal({
       if (lightboxIndex !== null) {
         if (e.key === 'Escape') {
           setLightboxIndex(null);
-        } else if (e.key === 'ArrowRight') {
-          setLightboxIndex((prev) => (prev === null ? 0 : (prev + 1) % 3));
-        } else if (e.key === 'ArrowLeft') {
-          setLightboxIndex((prev) => (prev === null ? 0 : (prev + 2) % 3));
+        } else if (e.key === 'ArrowRight' && imageCount > 1) {
+          setLightboxDir('next');
+          setLightboxIndex((prev) => (prev === null ? 0 : (prev + 1) % imageCount));
+        } else if (e.key === 'ArrowLeft' && imageCount > 1) {
+          setLightboxDir('prev');
+          setLightboxIndex((prev) => (prev === null ? 0 : (prev - 1 + imageCount) % imageCount));
         }
         return;
       }
@@ -333,7 +323,7 @@ export default function AllProjectsModal({
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [isOpen, total, onClose, lightboxIndex]);
+  }, [isOpen, total, onClose, lightboxIndex, imageCount]);
 
   // Preload adjacent project triptych images for seamless swipe transitions
   useEffect(() => {
@@ -431,18 +421,13 @@ export default function AllProjectsModal({
         : `https://${currentRepo.homepage.trim()}`
       : null;
 
-  const contributionLabel = currentRepo.isContribution
-    ? 'OPEN-SOURCE CONTRIBUTION'
-    : 'ORIGINAL BUILD';
-
   const commitText =
     details?.contributions !== null && details?.contributions !== undefined
       ? `${details.contributions} COMMITS`
       : currentRepo.isContribution
-        ? 'EXTERNAL PR'
+        ? 'EXTERNAL CONTRIBUTION'
         : `@${GITHUB_USERNAME.toUpperCase()}`;
 
-  const taglineText = `${contributionLabel} · ${commitText}`;
   const repoYear = new Date(currentRepo.updated_at).getFullYear() || new Date().getFullYear();
 
   const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
@@ -460,27 +445,41 @@ export default function AllProjectsModal({
     }
   };
 
+  const stepLightbox = (dir: 'next' | 'prev') => {
+    if (imageCount <= 1) return;
+    setLightboxDir(dir);
+    setLightboxDragX(0);
+    setLightboxIndex((prev) => {
+      if (prev === null) return 0;
+      return dir === 'next' ? (prev + 1) % imageCount : (prev - 1 + imageCount) % imageCount;
+    });
+  };
+
   const handleLightboxPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (imageCount <= 1) return;
     lightboxStartX.current = e.clientX;
+    setLightboxDragX(0);
+  };
+
+  const handleLightboxPointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (imageCount <= 1 || lightboxStartX.current === null) return;
+    const dx = e.clientX - lightboxStartX.current;
+    setLightboxDragX(Math.max(-90, Math.min(90, dx * 0.45)));
   };
 
   const handleLightboxPointerUp = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (lightboxStartX.current === null || lightboxIndex === null) return;
+    if (imageCount <= 1 || lightboxStartX.current === null || lightboxIndex === null) return;
     const deltaX = e.clientX - lightboxStartX.current;
     lightboxStartX.current = null;
-    if (Math.abs(deltaX) > 36) {
-      if (deltaX < 0) {
-        setLightboxIndex((lightboxIndex + 1) % 3);
-      } else {
-        setLightboxIndex((lightboxIndex + 2) % 3);
-      }
+    setLightboxDragX(0);
+    if (Math.abs(deltaX) > 28) {
+      stepLightbox(deltaX < 0 ? 'next' : 'prev');
     }
   };
 
   const indexLabel = String(safeIndex + 1).padStart(2, '0');
-  const images = getProjectTriptych(currentRepo.name);
   const activeLightboxSrc =
-    lightboxIndex !== null ? images[lightboxIndex] ?? null : null;
+    lightboxIndex !== null ? validImages[lightboxIndex] ?? null : null;
 
   const modalContent = (
     <>
@@ -516,13 +515,6 @@ export default function AllProjectsModal({
         </button>
       </header>
 
-      {/* Mobile Swipe Hint Banner */}
-      {total > 1 && (
-        <div className="all-projects__mobile-swipe-hint" aria-hidden="true">
-          <span>← SWIPE LEFT OR RIGHT TO VIEW ALL {total} PROJECTS →</span>
-        </div>
-      )}
-
       {/* Main Editorial Poster Body */}
       <main
         className={`all-projects__body all-projects__body--${slideDir}`}
@@ -556,14 +548,10 @@ export default function AllProjectsModal({
         </h2>
 
         {/* Centered Uppercase Tagline */}
-        <p className="all-projects__tagline">{taglineText}</p>
+        <p className="all-projects__tagline">{commitText}</p>
 
-        {/* 3-Column Editorial Metadata Row (TYPE — Centered Description — YEAR) */}
+        {/* Description & Year */}
         <div className="all-projects__poster-meta">
-          <span className="all-projects__poster-side all-projects__poster-side--left">
-            {currentRepo.isContribution ? 'CONTRIB' : 'BUILT'}
-          </span>
-
           <p className="all-projects__desc">
             {(
               currentRepo.description ||
@@ -571,7 +559,7 @@ export default function AllProjectsModal({
             ).toUpperCase()}
           </p>
 
-          <span className="all-projects__poster-side all-projects__poster-side--right">
+          <span className="all-projects__poster-year">
             {repoYear}
           </span>
         </div>
@@ -626,23 +614,30 @@ export default function AllProjectsModal({
           </div>
         </div>
 
-        {/* Editorial 3-Column Image Grid */}
-        <section
-          className="all-projects__gallery"
-          aria-label={`${currentRepo.name} screenshots`}
-        >
-          <div className="all-projects__gallery-head">
-            <span>VISUAL ARCHIVE</span>
-            <span>03 FRAMES</span>
-          </div>
+        {/* Editorial Image Grid (only rendered when screenshots exist) */}
+        {imageCount > 0 && (
+          <section
+            className="all-projects__gallery"
+            aria-label={`${currentRepo.name} screenshots`}
+          >
+            <div className="all-projects__gallery-head">
+              <span>VISUAL ARCHIVE</span>
+              <span>
+                {String(imageCount).padStart(2, '0')}{' '}
+                {imageCount === 1 ? 'FRAME' : 'FRAMES'}
+              </span>
+            </div>
 
-          <div className="all-projects__gallery-grid">
-            {images.map((imgSrc, idx) => (
-              <figure
-                key={`${currentRepo.name}-grid-${idx}`}
-                className={`all-projects__grid-card ${imgSrc ? 'has-image' : ''}`}
-              >
-                {imgSrc ? (
+            <div
+              className={`all-projects__gallery-grid ${
+                imageCount === 1 ? 'all-projects__gallery-grid--single' : ''
+              }`}
+            >
+              {validImages.map((imgSrc, idx) => (
+                <figure
+                  key={`${currentRepo.name}-grid-${idx}`}
+                  className="all-projects__grid-card has-image"
+                >
                   <button
                     type="button"
                     className="all-projects__grid-trigger"
@@ -660,20 +655,15 @@ export default function AllProjectsModal({
                       <span>VIEW</span>
                     </span>
                   </button>
-                ) : (
-                  <div className="all-projects__placeholder-inner">
-                    <ImageIcon size={22} strokeWidth={1.5} />
-                    <span>FRAME 0{idx + 1}</span>
-                  </div>
-                )}
-                <figcaption className="all-projects__grid-caption">
-                  <span>FIG. 0{idx + 1}</span>
-                  <span>{currentRepo.name.toUpperCase()}</span>
-                </figcaption>
-              </figure>
-            ))}
-          </div>
-        </section>
+                  <figcaption className="all-projects__grid-caption">
+                    <span>FIG. 0{idx + 1}</span>
+                    <span>{currentRepo.name.toUpperCase()}</span>
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
+          </section>
+        )}
       </main>
 
       {/* Large Side Arrow Controls on Desktop */}
@@ -759,7 +749,8 @@ export default function AllProjectsModal({
         >
           <div className="all-projects__lightbox-bar">
             <span>
-              {currentRepo.name.toUpperCase()} · FIG. 0{lightboxIndex + 1} / 03
+              {currentRepo.name.toUpperCase()} · FIG. 0{lightboxIndex + 1} /{' '}
+              {String(imageCount).padStart(2, '0')}
             </span>
             <button
               type="button"
@@ -775,49 +766,70 @@ export default function AllProjectsModal({
           <div
             className="all-projects__lightbox-stage"
             onPointerDown={handleLightboxPointerDown}
+            onPointerMove={handleLightboxPointerMove}
             onPointerUp={handleLightboxPointerUp}
+            onPointerCancel={() => {
+              lightboxStartX.current = null;
+              setLightboxDragX(0);
+            }}
           >
-            <button
-              type="button"
-              className="all-projects__lightbox-nav all-projects__lightbox-nav--prev"
-              onClick={() => setLightboxIndex((lightboxIndex + 2) % 3)}
-              aria-label="Previous image"
-            >
-              <ArrowLeft size={20} />
-            </button>
+            {imageCount > 1 && (
+              <button
+                type="button"
+                className="all-projects__lightbox-nav all-projects__lightbox-nav--prev"
+                onClick={() => stepLightbox('prev')}
+                aria-label="Previous image"
+              >
+                <ArrowLeft size={20} />
+              </button>
+            )}
 
             <img
+              key={`${currentRepo.name}-lb-${lightboxIndex}`}
               src={activeLightboxSrc}
               alt={`${currentRepo.name} full preview ${lightboxIndex + 1}`}
-              className="all-projects__lightbox-img"
+              className={`all-projects__lightbox-img all-projects__lightbox-img--${lightboxDir}`}
+              style={
+                lightboxDragX !== 0
+                  ? { transform: `translate3d(${lightboxDragX}px, 0, 0)`, transition: 'none' }
+                  : undefined
+              }
               draggable={false}
             />
 
-            <button
-              type="button"
-              className="all-projects__lightbox-nav all-projects__lightbox-nav--next"
-              onClick={() => setLightboxIndex((lightboxIndex + 1) % 3)}
-              aria-label="Next image"
-            >
-              <ArrowRight size={20} />
-            </button>
+            {imageCount > 1 && (
+              <button
+                type="button"
+                className="all-projects__lightbox-nav all-projects__lightbox-nav--next"
+                onClick={() => stepLightbox('next')}
+                aria-label="Next image"
+              >
+                <ArrowRight size={20} />
+              </button>
+            )}
           </div>
 
-          <div className="all-projects__lightbox-dots" role="tablist" aria-label="Image frames">
-            {[0, 1, 2].map((frameIdx) => (
-              <button
-                key={frameIdx}
-                type="button"
-                role="tab"
-                aria-selected={frameIdx === lightboxIndex}
-                aria-label={`View image ${frameIdx + 1}`}
-                className={`all-projects__lightbox-dot ${
-                  frameIdx === lightboxIndex ? 'is-active' : ''
-                }`}
-                onClick={() => setLightboxIndex(frameIdx)}
-              />
-            ))}
-          </div>
+          {imageCount > 1 && (
+            <div className="all-projects__lightbox-dots" role="tablist" aria-label="Image frames">
+              {validImages.map((_, frameIdx) => (
+                <button
+                  key={frameIdx}
+                  type="button"
+                  role="tab"
+                  aria-selected={frameIdx === lightboxIndex}
+                  aria-label={`View image ${frameIdx + 1}`}
+                  className={`all-projects__lightbox-dot ${
+                    frameIdx === lightboxIndex ? 'is-active' : ''
+                  }`}
+                  onClick={() => {
+                    if (frameIdx === lightboxIndex) return;
+                    setLightboxDir(frameIdx > lightboxIndex ? 'next' : 'prev');
+                    setLightboxIndex(frameIdx);
+                  }}
+                />
+              ))}
+            </div>
+          )}
         </div>
       </div>
     )}
