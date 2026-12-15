@@ -660,7 +660,7 @@
 }
 
 .subpage-container.about-subpage .stacked-logo {
-  color: #111111;
+  color: #f4f4f2;
   font-weight: 800;
 }
 
@@ -1783,7 +1783,8 @@
   opacity: 0;
 }
 
-.transition-logo-monogram {
+.transition-logo-monogram,
+.light-theme .transition-logo-monogram {
   display: flex;
   flex-direction: column;
   font-family: var(--font-tall);
@@ -1792,13 +1793,8 @@
   font-weight: 800;
   letter-spacing: 0.12em;
   text-align: center;
-  color: #ffffff;
-  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
-}
-
-.light-theme .transition-logo-monogram {
-  color: #111111;
-  text-shadow: 0 4px 20px rgba(255, 255, 255, 0.4);
+  color: #f4f4f2;
+  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.45);
 }
 
 /* Badge Enter/Exit Animation */

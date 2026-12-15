@@ -211,7 +211,15 @@
   background: var(--site-surface-contrast) !important;
 }
 
+.transition-logo-monogram,
+.light-theme .transition-logo-monogram {
+  color: #f4f4f2 !important;
+  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.45) !important;
+}
+
 .subpage-header-extended .stacked-logo,
+.subpage-header-extended .stacked-logo span,
+.subpage-container .subpage-header-extended .stacked-logo,
 .subpage-header-extended .header-nav-pill {
   color: #f4f4f2 !important;
   border-radius: 2px !important;
