@@ -19,6 +19,8 @@ import {
 } from '../../services/contentStore';
 import { isSupabaseConfigured } from '../../services/supabaseClient';
 import { portfolioProjects } from '../../constants/projects';
+import { useGitHubRepos } from '../../hooks/useGitHubRepos';
+import { PROJECT_GALLERY_MAP } from '../home/AllProjectsModal';
 import '../../styles/admin.css';
 
 interface AdminPanelProps {
@@ -78,8 +80,14 @@ export default function AdminPanel({ onNavigateHome }: AdminPanelProps) {
   const tabBarRef = useRef<HTMLElement | null>(null);
   const mediaEditorRef = useRef<HTMLDivElement | null>(null);
 
-  // Combined list of projects (curated portfolio projects + showcase repos)
+  // Combined list of projects (curated portfolio projects + all live GitHub repos)
+  const { featuredRepos, contributedRepos, otherRepos } = useGitHubRepos();
+
   const allAdminProjects = React.useMemo(() => {
+    const normKey = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, '');
+    const slugKey = (s: string) =>
+      s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+    const seen = new Set<string>();
     const list: Array<{
       id: string;
       repoName: string;
@@ -99,18 +107,36 @@ export default function AdminPanel({ onNavigateHome }: AdminPanelProps) {
         defaults.push(proj.media.heroImage);
       }
 
+      const repoSlug = proj.repoName || proj.id;
+      seen.add(normKey(repoSlug));
+      seen.add(normKey(proj.id));
       list.push({
         id: proj.id,
-        repoName: proj.repoName || proj.id,
+        repoName: repoSlug,
         title: proj.title,
         categoryLabel: proj.categoryLabel,
         tagline: proj.tagline,
-        defaultImages: defaults
+        defaultImages: defaults,
+      });
+    }
+
+    for (const repo of [...featuredRepos, ...contributedRepos, ...otherRepos]) {
+      const k = normKey(repo.name);
+      if (seen.has(k)) continue;
+      seen.add(k);
+      const mapEntry = PROJECT_GALLERY_MAP[slugKey(repo.name)];
+      list.push({
+        id: repo.name,
+        repoName: repo.name,
+        title: repo.name,
+        categoryLabel: (repo.language || 'GitHub Repo').toUpperCase(),
+        tagline: repo.description || 'GitHub repository',
+        defaultImages: mapEntry ? [...mapEntry] : [],
       });
     }
 
     return list;
-  }, []);
+  }, [featuredRepos, contributedRepos, otherRepos]);
 
   const getProjectCustomImagesEntry = (projId: string, repoName?: string): string[] | undefined => {
     if (!content.projectCustomImages) return undefined;
@@ -195,10 +221,28 @@ export default function AdminPanel({ onNavigateHome }: AdminPanelProps) {
     e.target.value = '';
   };
 
+  const isValidProjectImageSource = (raw: string): boolean => {
+    const trimmed = raw.trim();
+    if (!trimmed) return false;
+    if (trimmed.startsWith('data:image/')) return true;
+    if (trimmed.startsWith('/')) return true;
+    try {
+      const parsed = new URL(trimmed);
+      return parsed.protocol === 'https:' || parsed.protocol === 'http:';
+    } catch {
+      return false;
+    }
+  };
+
   const handleAddProjectImage = (projectId: string, url: string, repoName?: string) => {
-    if (!url.trim()) return;
+    const trimmed = url.trim();
+    if (!trimmed) return;
+    if (!isValidProjectImageSource(trimmed)) {
+      showToast('Invalid image URL. Use https://, http://, /, or an uploaded image.');
+      return;
+    }
     const existing = (getProjectCustomImagesEntry(projectId, repoName) || []).filter((img) => img !== 'none');
-    const updatedList = [...existing, url.trim()];
+    const updatedList = [...existing, trimmed];
     const updatedMap = {
       ...(content.projectCustomImages || {}),
       [projectId]: updatedList
@@ -666,18 +710,32 @@ create policy "Admin can modify portfolio content"
   const totalMediaItems =
     Object.keys(content.projectCustomImages || {}).length + (content.videoReels || []).length;
 
-  const railTabs: Array<{ id: AdminTab; label: string; icon: string }> = [
-    { id: 'logic-testimonials', label: 'Logic Testimonials', icon: 'mdi:code-tags' },
-    { id: 'logic-journey', label: 'Logic Journey', icon: 'mdi:timeline-text-outline' },
-    { id: 'project-media', label: 'Repo Card Media', icon: 'mdi:folder-multiple-image' },
-    { id: 'aesthetics-videos', label: 'Video Reels', icon: 'mdi:video-vintage' },
-    { id: 'aesthetics-testimonials', label: 'Aesthetics Feedback', icon: 'mdi:palette-outline' },
-    { id: 'aesthetics-journey', label: 'Creative Journey', icon: 'mdi:movie-open-outline' },
-    { id: 'settings', label: 'Settings & Supabase', icon: 'mdi:cog-outline' },
-  ];
+  type RoleTrack = 'developer' | 'designer' | 'settings';
+  const activeTrack: RoleTrack =
+    currentTab === 'settings'
+      ? 'settings'
+      : currentTab.startsWith('aesthetics')
+        ? 'designer'
+        : 'developer';
+
+  const trackTabs: Record<
+    Exclude<RoleTrack, 'settings'>,
+    Array<{ id: AdminTab; label: string; icon: string; count: number }>
+  > = {
+    developer: [
+      { id: 'logic-journey', label: 'Journey', icon: 'mdi:timeline-text-outline', count: content.logicExperience.length },
+      { id: 'logic-testimonials', label: 'Testimonials', icon: 'mdi:code-tags', count: content.logicTestimonials.length },
+      { id: 'project-media', label: 'Repo Media', icon: 'mdi:folder-multiple-image', count: allAdminProjects.length },
+    ],
+    designer: [
+      { id: 'aesthetics-journey', label: 'Journey', icon: 'mdi:movie-open-outline', count: content.aestheticsExperience.length },
+      { id: 'aesthetics-testimonials', label: 'Testimonials', icon: 'mdi:palette-outline', count: content.aestheticsTestimonials.length },
+      { id: 'aesthetics-videos', label: 'Video Reels', icon: 'mdi:video-vintage', count: (content.videoReels || []).length },
+    ],
+  };
 
   return (
-    <div className="admin-dashboard-container">
+    <div className={`admin-dashboard-container is-track-${activeTrack}`}>
       {/* Toast Notification */}
       {toastMessage && (
         <div className="admin-toast">
@@ -739,14 +797,43 @@ create policy "Admin can modify portfolio content"
             W<span className="admin-workspace-o">O</span>RKSPACE
           </h1>
 
-          <button
-            type="button"
-            className="admin-workspace-quick-pill"
-            onClick={() => setCurrentTab('project-media')}
-          >
-            <Icon icon="mdi:plus" />
-            <span>Media Studio</span>
-          </button>
+          {/* Simple 3-Way Role Track Switcher: Developer | Designer | Settings */}
+          <div className="admin-track-switcher" role="tablist" aria-label="Workspace Track">
+            <button
+              type="button"
+              role="tab"
+              aria-selected={activeTrack === 'developer'}
+              className={`admin-track-btn is-dev ${activeTrack === 'developer' ? 'active' : ''}`}
+              onClick={() => {
+                if (activeTrack !== 'developer') setCurrentTab('logic-journey');
+              }}
+            >
+              <Icon icon="mdi:code-braces" />
+              <span>Developer</span>
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={activeTrack === 'designer'}
+              className={`admin-track-btn is-design ${activeTrack === 'designer' ? 'active' : ''}`}
+              onClick={() => {
+                if (activeTrack !== 'designer') setCurrentTab('aesthetics-journey');
+              }}
+            >
+              <Icon icon="mdi:palette-outline" />
+              <span>Designer</span>
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={activeTrack === 'settings'}
+              className={`admin-track-btn is-settings ${activeTrack === 'settings' ? 'active' : ''}`}
+              onClick={() => setCurrentTab('settings')}
+            >
+              <Icon icon="mdi:cog-outline" />
+              <span>Settings</span>
+            </button>
+          </div>
         </div>
 
         <div className="admin-workspace-kpis">
@@ -759,104 +846,34 @@ create policy "Admin can modify portfolio content"
             <span>Milestones</span>
           </div>
           <div className="admin-kpi-stat">
-            <strong>{totalMediaItems}</strong>
-            <span>Media</span>
+            <strong>{allAdminProjects.length}</strong>
+            <span>Repos</span>
           </div>
         </div>
       </section>
 
-      {/* Workspace Body: Left Circular Icon Rail + Filter Pills + Content */}
-      <div className="admin-workspace-body">
-        <aside className="admin-icon-rail" aria-label="Workspace sections">
-          {railTabs.map((tab) => (
-            <button
-              key={tab.id}
-              type="button"
-              className={`admin-rail-btn ${currentTab === tab.id ? 'active' : ''}`}
-              onClick={() => setCurrentTab(tab.id)}
-              title={tab.label}
-              aria-label={tab.label}
-              aria-current={currentTab === tab.id ? 'page' : undefined}
-            >
-              <Icon icon={tab.icon} />
-            </button>
-          ))}
-        </aside>
-
+      {/* Clean Single-Column Workspace Body with Track Sub-tabs */}
+      <div className="admin-workspace-body is-clean-layout">
         <div className="admin-workspace-main-col">
-          {/* Navigation Pill Chips */}
-          <nav ref={tabBarRef} className="admin-tab-bar" aria-label="Admin sections">
-            <button
-              type="button"
-              className={`admin-tab-item ${currentTab === 'logic-testimonials' ? 'active' : ''}`}
-              onClick={() => setCurrentTab('logic-testimonials')}
-            >
-              <Icon icon="mdi:code-tags" />
-              <span>Logic Testimonials</span>
-              <span className="admin-tab-count">{content.logicTestimonials.length}</span>
-            </button>
-
-            <button
-              type="button"
-              className={`admin-tab-item ${currentTab === 'logic-journey' ? 'active' : ''}`}
-              onClick={() => setCurrentTab('logic-journey')}
-            >
-              <Icon icon="mdi:timeline-text-outline" />
-              <span>Logic Journey</span>
-              <span className="admin-tab-count">{content.logicExperience.length}</span>
-            </button>
-
-            <button
-              type="button"
-              className={`admin-tab-item ${currentTab === 'project-media' ? 'active' : ''}`}
-              onClick={() => setCurrentTab('project-media')}
-            >
-              <Icon icon="mdi:folder-multiple-image" />
-              <span>Repo Card Media</span>
-              <span className="admin-tab-count">
-                {Object.keys(content.projectCustomImages || {}).length}
+          {activeTrack !== 'settings' && (
+            <nav ref={tabBarRef} className="admin-tab-bar" aria-label={`${activeTrack} sections`}>
+              <span className={`admin-track-badge is-${activeTrack}`}>
+                {activeTrack === 'developer' ? 'DEVELOPER TRACK' : 'DESIGNER TRACK'}
               </span>
-            </button>
-
-            <button
-              type="button"
-              className={`admin-tab-item ${currentTab === 'aesthetics-videos' ? 'active' : ''}`}
-              onClick={() => setCurrentTab('aesthetics-videos')}
-            >
-              <Icon icon="mdi:video-vintage" />
-              <span>Video Reels</span>
-              <span className="admin-tab-count">{(content.videoReels || []).length}</span>
-            </button>
-
-            <button
-              type="button"
-              className={`admin-tab-item ${currentTab === 'aesthetics-testimonials' ? 'active' : ''}`}
-              onClick={() => setCurrentTab('aesthetics-testimonials')}
-            >
-              <Icon icon="mdi:palette-outline" />
-              <span>Aesthetics Feedback</span>
-              <span className="admin-tab-count">{content.aestheticsTestimonials.length}</span>
-            </button>
-
-            <button
-              type="button"
-              className={`admin-tab-item ${currentTab === 'aesthetics-journey' ? 'active' : ''}`}
-              onClick={() => setCurrentTab('aesthetics-journey')}
-            >
-              <Icon icon="mdi:movie-open-outline" />
-              <span>Creative Journey</span>
-              <span className="admin-tab-count">{content.aestheticsExperience.length}</span>
-            </button>
-
-            <button
-              type="button"
-              className={`admin-tab-item ${currentTab === 'settings' ? 'active' : ''}`}
-              onClick={() => setCurrentTab('settings')}
-            >
-              <Icon icon="mdi:cog-outline" />
-              <span>Settings &amp; Supabase</span>
-            </button>
-          </nav>
+              {trackTabs[activeTrack].map((tab) => (
+                <button
+                  key={tab.id}
+                  type="button"
+                  className={`admin-tab-item ${currentTab === tab.id ? 'active' : ''}`}
+                  onClick={() => setCurrentTab(tab.id)}
+                >
+                  <Icon icon={tab.icon} />
+                  <span>{tab.label}</span>
+                  <span className="admin-tab-count">{tab.count}</span>
+                </button>
+              ))}
+            </nav>
+          )}
 
           {/* Main Content Area */}
           <main className="admin-main-content">
@@ -1421,6 +1438,7 @@ create policy "Admin can modify portfolio content"
                   />
                 </div>
 
+                <div className="admin-project-list">
                 {allAdminProjects
                   .filter((p) => {
                     const q = projectMediaSearch.trim().toLowerCase();
@@ -1475,6 +1493,7 @@ create policy "Admin can modify portfolio content"
                       </button>
                     );
                   })}
+                </div>
               </div>
 
               {/* Right: Media Editor Pane */}

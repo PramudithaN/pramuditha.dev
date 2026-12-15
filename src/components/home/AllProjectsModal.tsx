@@ -14,6 +14,7 @@ import {
   X,
 } from 'lucide-react';
 import type { GitHubRepo } from '../../types';
+import { getStoredContent } from '../../services/contentStore';
 import './all-projects-modal.css';
 
 export interface AllProjectsRepoEntry extends GitHubRepo {
@@ -58,7 +59,7 @@ function getLanguageIcon(lang: string): string {
   return LANGUAGE_ICONS[lang] || 'mdi:code-tags';
 }
 
-const PROJECT_GALLERY_MAP: Record<string, readonly string[]> = {
+export const PROJECT_GALLERY_MAP: Record<string, readonly string[]> = {
   bytesift: [
     '/images/projects/bytesift-1.avif',
     '/images/projects/bytesift-2.avif',
@@ -189,13 +190,45 @@ const PROJECT_GALLERY_MAP: Record<string, readonly string[]> = {
   ],
 };
 
-export function getProjectTriptych(repoName: string): readonly (string | null)[] {
+function findCustomImagesForRepo(
+  repoName: string,
+  customMap?: Record<string, string[]>
+): string[] | undefined {
+  if (!customMap) return undefined;
+  if (customMap[repoName]) return customMap[repoName];
+  const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, '');
+  const target = norm(repoName);
+  for (const [k, v] of Object.entries(customMap)) {
+    if (norm(k) === target) return v;
+  }
+  return undefined;
+}
+
+export function getProjectImages(
+  repoName: string,
+  customMap?: Record<string, string[]>
+): string[] {
+  const custom = findCustomImagesForRepo(repoName, customMap);
+  if (custom) {
+    if (custom.length === 1 && (custom[0] === 'none' || custom[0] === '__NONE__')) {
+      return [];
+    }
+    const filtered = custom.filter((u) => u && u !== 'none' && u !== '__NONE__');
+    if (filtered.length > 0) {
+      return filtered;
+    }
+  }
   const key = repoName.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
   const images = PROJECT_GALLERY_MAP[key];
-  if (images && images.length > 0) {
-    return [images[0] ?? null, images[1] ?? null, images[2] ?? null];
-  }
-  return [null, null, null];
+  return images ? [...images] : [];
+}
+
+export function getProjectTriptych(
+  repoName: string,
+  customMap?: Record<string, string[]>
+): readonly (string | null)[] {
+  const images = getProjectImages(repoName, customMap);
+  return [images[0] ?? null, images[1] ?? null, images[2] ?? null];
 }
 
 function getRepoSlug(repo: AllProjectsRepoEntry): string {
@@ -231,7 +264,18 @@ export default function AllProjectsModal({
   const [activeIndex, setActiveIndex] = useState(initialIndex);
   const [slideDir, setSlideDir] = useState<'next' | 'prev'>('next');
   const [details, setDetails] = useState<RepoLiveDetails | null>(null);
+  const [customImagesMap, setCustomImagesMap] = useState<Record<string, string[]>>(
+    () => getStoredContent().projectCustomImages || {}
+  );
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+
+  useEffect(() => {
+    const syncImages = () => {
+      setCustomImagesMap(getStoredContent().projectCustomImages || {});
+    };
+    window.addEventListener('portfolio_content_updated', syncImages);
+    return () => window.removeEventListener('portfolio_content_updated', syncImages);
+  }, []);
   const [lightboxDir, setLightboxDir] = useState<'next' | 'prev'>('next');
   const [lightboxDragX, setLightboxDragX] = useState(0);
   const pointerStartX = useRef<number | null>(null);
@@ -271,7 +315,7 @@ export default function AllProjectsModal({
   const currentRepo = repos[safeIndex];
   const slideTheme: 'light' | 'dark' = safeIndex % 2 === 0 ? 'light' : 'dark';
   const validImages = currentRepo
-    ? getProjectTriptych(currentRepo.name).filter((src): src is string => Boolean(src))
+    ? getProjectImages(currentRepo.name, customImagesMap)
     : [];
   const imageCount = validImages.length;
 

@@ -1,6 +1,7 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { ArrowRight, ArrowUpRight, Star } from 'lucide-react';
 import { useGitHubRepos } from '../../hooks/useGitHubRepos';
+import { getStoredContent } from '../../services/contentStore';
 import type { GitHubRepo, PageType, ThemeMode } from '../../types';
 import AllProjectsModal, {
   getProjectTriptych,
@@ -55,6 +56,17 @@ export default function ProjectsEditorialSection({
   const { featuredRepos, otherRepos, contributedRepos } = useGitHubRepos();
   const [isAllProjectsOpen, setIsAllProjectsOpen] = useState(false);
   const [selectedIndex, setSelectedIndex] = useState(0);
+  const [customImagesMap, setCustomImagesMap] = useState<Record<string, string[]>>(
+    () => getStoredContent().projectCustomImages || {}
+  );
+
+  useEffect(() => {
+    const syncImages = () => {
+      setCustomImagesMap(getStoredContent().projectCustomImages || {});
+    };
+    window.addEventListener('portfolio_content_updated', syncImages);
+    return () => window.removeEventListener('portfolio_content_updated', syncImages);
+  }, []);
 
   const allRepos = useMemo(
     () => getAllUniqueRepos(featuredRepos, contributedRepos, otherRepos),
@@ -118,7 +130,7 @@ export default function ProjectsEditorialSection({
         {/* 3-Column Slanted Folder Cards with Fanned Hover Previews */}
         <div className="proj-dark__grid">
           {topRepos.map((repo, idx) => {
-            const triptych = getProjectTriptych(repo.name);
+            const triptych = getProjectTriptych(repo.name, customImagesMap);
             const primaryImg = triptych[0];
             const leftImg = triptych[1] ?? primaryImg;
             const rightImg = triptych[2] ?? primaryImg;

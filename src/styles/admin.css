@@ -151,8 +151,18 @@
   transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
 }
 
+.admin-login-field--password {
+  display: flex;
+  align-items: center;
+}
+
 .admin-login-field--password .admin-login-pill-input {
   padding-right: 2.85rem;
+}
+
+.admin-login-pill-input::-ms-reveal,
+.admin-login-pill-input::-ms-clear {
+  display: none !important;
 }
 
 .admin-login-pill-input::placeholder {
@@ -1759,24 +1769,36 @@
   }
   .admin-schedule-lime-segment {
     border-radius: 8px;
-    padding: 0.4rem 0.5rem;
+    padding: 0.45rem;
     background: rgba(255, 255, 255, 0.04);
     border: 1px solid rgba(255, 255, 255, 0.08);
-    justify-content: space-between;
+    justify-content: stretch;
+    gap: 0.5rem;
+  }
+  .admin-header-actions {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
     gap: 0.5rem;
   }
   .admin-schedule-lime-segment .admin-schedule-action-btn {
-    flex: 1;
+    width: 100%;
+    min-height: 44px;
+    padding: 0 0.75rem;
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
     justify-content: center;
+    gap: 0.4rem;
     background: #c8ff00;
     color: #0a0a0b;
     border-color: #c8ff00;
     font-weight: 700;
   }
-  .admin-schedule-lime-segment .admin-schedule-action-btn:last-child {
-    background: rgba(32, 68, 255, 0.18);
+  .admin-schedule-lime-segment .admin-schedule-action-btn.is-logout {
+    background: rgba(32, 68, 255, 0.22);
     color: #f4f4f2;
-    border-color: rgba(32, 68, 255, 0.45);
+    border-color: rgba(32, 68, 255, 0.48);
   }
   .admin-workspace-hero {
     width: calc(100% - 1.25rem);
@@ -1809,8 +1831,48 @@
     display: none;
   }
   .admin-project-selector-panel {
-    max-height: 235px;
+    max-height: none;
+    overflow: visible;
     padding: 0.9rem;
+    gap: 0.65rem;
+  }
+  .admin-project-list {
+    display: flex;
+    flex-direction: row;
+    gap: 0.55rem;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 0.25rem;
+    scrollbar-width: none;
+  }
+  .admin-project-list::-webkit-scrollbar {
+    display: none;
+  }
+  .admin-project-select-item {
+    flex: 0 0 192px;
+    width: 192px;
+    max-width: 192px;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.45rem;
+    min-height: 78px;
+    padding: 0.75rem 0.85rem;
+    scroll-snap-align: start;
+    overflow: hidden;
+  }
+  .admin-project-select-info {
+    width: 100%;
+    min-width: 0;
+  }
+  .admin-project-select-name,
+  .admin-project-select-cat {
+    display: block;
+    width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
   .admin-media-editor-panel {
     scroll-margin-top: 4.5rem;
@@ -1829,24 +1891,26 @@
     position: sticky;
     top: 0;
     z-index: 40;
-    display: flex;
-    flex-wrap: nowrap;
-    gap: 0.45rem;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.4rem;
     margin: 0 -0.625rem;
-    padding: 0.6rem 0.625rem;
-    background: rgba(10, 10, 11, 0.92);
+    padding: 0.55rem 0.625rem;
+    background: rgba(10, 10, 11, 0.94);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
-    overflow-x: auto;
-    scroll-snap-type: x proximity;
-    -webkit-overflow-scrolling: touch;
+    overflow: visible;
+  }
+  .admin-tab-bar .admin-track-badge {
+    display: none;
   }
   .admin-tab-item {
-    scroll-snap-align: center;
-    padding: 0.48rem 0.85rem;
-    font-size: 0.76rem;
-    min-height: 42px;
-    flex-shrink: 0;
+    justify-content: center;
+    padding: 0.45rem 0.4rem;
+    font-size: 0.72rem;
+    min-height: 44px;
+    min-width: 0;
+    white-space: nowrap;
   }
   .admin-main-content {
     padding: 0.9rem 0 5.5rem;
@@ -1883,9 +1947,12 @@
     line-height: 1.55;
   }
   .admin-icon-action-btn {
-    min-width: 40px;
-    min-height: 40px;
-    border-radius: 8px;
+    width: 100%;
+    min-width: 44px;
+    height: 44px;
+    min-height: 44px;
+    border-radius: 10px;
+    justify-content: center;
   }
   .admin-form-row {
     flex-direction: column;
@@ -1911,19 +1978,31 @@
   }
   .admin-item-actions {
     width: 100%;
-    justify-content: flex-end;
-    padding-top: 0.5rem;
-    border-top: 1px solid rgba(255, 255, 255, 0.06);
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 1fr;
+    gap: 0.45rem;
+    padding-top: 0.55rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
   }
   .admin-item-actions.vertical {
-    flex-direction: row;
+    grid-auto-flow: column;
   }
   .admin-media-editor-panel {
-    padding: 1.05rem;
-    gap: 1.1rem;
+    padding: 1rem;
+    gap: 0.95rem;
+  }
+  .admin-media-upload-box {
+    padding: 1.15rem 0.9rem;
+  }
+  .admin-upload-btn-styled {
+    width: 100%;
+    min-height: 44px;
+    justify-content: center;
   }
   .admin-media-url-row {
     flex-direction: column;
+    gap: 0.55rem;
   }
   .admin-media-add-url-btn {
     width: 100%;
@@ -1931,8 +2010,8 @@
     min-height: 44px;
   }
   .admin-media-cards-grid {
-    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-    gap: 0.8rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 0.7rem;
   }
   .admin-make-hero-btn,
   .admin-delete-media-btn {
@@ -2438,3 +2517,109 @@
   border: 1px solid rgba(32, 68, 255, 0.4);
 }
 
+
+/* ==========================================================================
+   Redesigned Clean Track Switcher (Developer vs Designer Separation)
+   ========================================================================== */
+.admin-workspace-body.is-clean-layout {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.admin-track-switcher {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.28rem;
+  border-radius: 999px;
+  background: #131317;
+  border: 1px solid rgba(244, 244, 242, 0.12);
+}
+
+.admin-track-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  padding: 0.46rem 0.95rem;
+  border-radius: 999px;
+  border: none;
+  background: transparent;
+  color: rgba(244, 244, 242, 0.72);
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+}
+
+.admin-track-btn:hover {
+  color: #f4f4f2;
+}
+
+.admin-track-btn.is-dev.active {
+  background: #c8ff00;
+  color: #0a0a0b;
+}
+
+.admin-track-btn.is-design.active {
+  background: #fb923c;
+  color: #0a0a0b;
+}
+
+.admin-track-btn.is-settings.active {
+  background: #f4f4f2;
+  color: #0a0a0b;
+}
+
+.admin-track-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.3rem 0.72rem;
+  border-radius: 999px;
+  font-family: var(--font-mono, monospace);
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  flex-shrink: 0;
+}
+
+.admin-track-badge.is-developer {
+  background: rgba(200, 255, 0, 0.14);
+  color: #c8ff00;
+  border: 1px solid rgba(200, 255, 0, 0.34);
+}
+
+.admin-track-badge.is-designer {
+  background: rgba(251, 146, 60, 0.15);
+  color: #fb923c;
+  border: 1px solid rgba(251, 146, 60, 0.36);
+}
+
+.is-track-designer .admin-tab-item.active {
+  background: #fb923c;
+  border-color: #fb923c;
+  color: #0a0a0b;
+}
+
+.is-track-designer .admin-primary-btn {
+  background: #fb923c;
+  color: #0a0a0b;
+}
+
+@media (max-width: 768px) {
+  .admin-track-switcher {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .admin-track-btn {
+    flex: 1 1 0;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0.48rem 0.6rem;
+    font-size: 0.76rem;
+  }
+}
+
+/* Hide floating Buy Me a Coffee widget inside Admin workspace so it never overlaps cards */
+body:has(.admin-dashboard-container) #bmc-wbtn {
+  display: none !important;
+}
