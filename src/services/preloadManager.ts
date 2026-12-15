@@ -144,9 +144,9 @@ export function warmSecondaryAssets(): void {
     void import('../components/views/PlaygroundView');
   };
 
-  if ('requestIdleCallback' in window) {
+  if (typeof window.requestIdleCallback === 'function') {
     window.requestIdleCallback(runWarmup, { timeout: 1500 });
   } else {
-    window.setTimeout(runWarmup, 250);
+    globalThis.setTimeout(runWarmup, 250);
   }
 }
