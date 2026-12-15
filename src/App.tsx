@@ -1,6 +1,12 @@
 import { useState, useEffect, useCallback, lazy, Suspense } from 'react';
 import { Analytics } from '@vercel/analytics/react';
-import { getStoredContent, type PortfolioContent, soundEngine } from './services';
+import {
+  getStoredContent,
+  type PortfolioContent,
+  soundEngine,
+  runInitialPreload,
+  warmSecondaryAssets,
+} from './services';
 import { useTheme, useNavigation } from './hooks';
 import HomeView from './components/views/HomeView';
 import { PageTransitionOverlay, CommandPalette } from './components/common';
@@ -152,8 +158,15 @@ function PortfolioApp() {
   const [isBooting, setIsBooting] = useState(true);
 
   useEffect(() => {
-    const timer = window.setTimeout(() => setIsBooting(false), 900);
-    return () => window.clearTimeout(timer);
+    let cancelled = false;
+    void runInitialPreload().then(() => {
+      if (cancelled) return;
+      setIsBooting(false);
+      warmSecondaryAssets();
+    });
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
   return (

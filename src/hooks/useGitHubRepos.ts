@@ -336,104 +336,228 @@ const EXCLUDED_NAMES = [
   'CW_WEB'
 ];
 
+export interface GitHubReposSnapshot {
+  featuredRepos: GitHubRepo[];
+  otherRepos: GitHubRepo[];
+  contributedRepos: GitHubRepo[];
+  loadingRepos: boolean;
+  reposError: boolean;
+}
+
+const REPO_CACHE_KEY = 'pramuditha_github_repos_v1';
+const REPO_CACHE_TTL_MS = 1000 * 60 * 10; // 10 minutes before silent live refresh
+
+interface StoredRepoCache {
+  timestamp: number;
+  featuredRepos: GitHubRepo[];
+  otherRepos: GitHubRepo[];
+  contributedRepos: GitHubRepo[];
+}
+
+function readStoredRepoCache(): StoredRepoCache | null {
+  if (typeof window === 'undefined') return null;
+  try {
+    const raw = window.localStorage.getItem(REPO_CACHE_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as StoredRepoCache;
+    if (
+      Array.isArray(parsed.featuredRepos) &&
+      Array.isArray(parsed.otherRepos) &&
+      Array.isArray(parsed.contributedRepos)
+    ) {
+      return parsed;
+    }
+  } catch {
+    // Ignore storage read errors
+  }
+  return null;
+}
+
+function writeStoredRepoCache(
+  featuredRepos: GitHubRepo[],
+  otherRepos: GitHubRepo[],
+  contributedRepos: GitHubRepo[]
+): void {
+  if (typeof window === 'undefined') return;
+  try {
+    const payload: StoredRepoCache = {
+      timestamp: Date.now(),
+      featuredRepos,
+      otherRepos,
+      contributedRepos,
+    };
+    window.localStorage.setItem(REPO_CACHE_KEY, JSON.stringify(payload));
+  } catch {
+    // Ignore quota/storage errors
+  }
+}
+
+const initialCached = readStoredRepoCache();
+
+let repoSnapshot: GitHubReposSnapshot = initialCached
+  ? {
+      featuredRepos: initialCached.featuredRepos,
+      otherRepos: initialCached.otherRepos,
+      contributedRepos: initialCached.contributedRepos,
+      loadingRepos: false,
+      reposError: false,
+    }
+  : {
+      featuredRepos: FALLBACK_FEATURED,
+      otherRepos: FALLBACK_OTHER,
+      contributedRepos: FALLBACK_CONTRIBUTED,
+      loadingRepos: true,
+      reposError: false,
+    };
+
+let inFlightFetch: Promise<void> | null = null;
+let lastFetchedAt = initialCached?.timestamp ?? 0;
+const repoListeners = new Set<() => void>();
+
+function notifyRepoListeners(): void {
+  repoListeners.forEach((listener) => listener());
+}
+
+/**
+ * Fetches latest GitHub repositories into the shared singleton store.
+ * Returns immediately if fresh data is already cached, or triggers a silent
+ * live background refresh when stale.
+ */
+export function preloadGitHubRepos(force = false): Promise<void> {
+  const isFresh =
+    !force && lastFetchedAt > 0 && Date.now() - lastFetchedAt < REPO_CACHE_TTL_MS;
+  if (isFresh) {
+    return Promise.resolve();
+  }
+  if (inFlightFetch) {
+    return inFlightFetch;
+  }
+
+  inFlightFetch = (async () => {
+    try {
+      const [res, ...contributedRes] = await Promise.all([
+        fetch(`https://api.github.com/users/${USERNAME}/repos?per_page=100&sort=updated`, {
+          headers: { Accept: 'application/vnd.github.mercy-preview+json' },
+          signal: AbortSignal.timeout(8000),
+        }),
+        ...CONTRIBUTED_REPOS.map((repo) =>
+          fetch(`https://api.github.com/repos/${repo}`, {
+            headers: { Accept: 'application/vnd.github.mercy-preview+json' },
+            signal: AbortSignal.timeout(8000),
+          })
+        ),
+      ]);
+
+      if (!res.ok) {
+        throw new Error('API request failed');
+      }
+
+      const rawRepos = await res.json();
+      if (!Array.isArray(rawRepos)) {
+        throw new Error('API response is not an array');
+      }
+
+      const filteredRaw: GitHubRepo[] = rawRepos.filter(
+        (r) => !EXCLUDED_NAMES.includes(r.name) && !r.fork
+      );
+      const featured = filteredRaw.filter((r) => FEATURED_NAMES.includes(r.name));
+
+      const featuredWithFallbacks = [...featured];
+      FEATURED_NAMES.forEach((name) => {
+        if (!featuredWithFallbacks.some((f) => f.name === name)) {
+          const fb = FALLBACK_FEATURED.find((f) => f.name === name);
+          if (fb) featuredWithFallbacks.push(fb);
+        }
+      });
+
+      featuredWithFallbacks.sort(
+        (a, b) => FEATURED_NAMES.indexOf(a.name) - FEATURED_NAMES.indexOf(b.name)
+      );
+
+      const other = filteredRaw.filter((r) => !FEATURED_NAMES.includes(r.name));
+
+      const contributed: GitHubRepo[] = [];
+      for (let i = 0; i < CONTRIBUTED_REPOS.length; i++) {
+        const slug = CONTRIBUTED_REPOS[i];
+        const cr = contributedRes[i];
+        if (cr && cr.ok) {
+          const data = (await cr.json()) as GitHubRepo;
+          contributed.push(data);
+        } else {
+          const fb = FALLBACK_CONTRIBUTED.find(
+            (f) => f.full_name?.toLowerCase() === slug.toLowerCase()
+          );
+          if (fb) contributed.push(fb);
+        }
+      }
+
+      const finalContributed =
+        contributed.length > 0 ? contributed : FALLBACK_CONTRIBUTED;
+
+      lastFetchedAt = Date.now();
+      repoSnapshot = {
+        featuredRepos: featuredWithFallbacks,
+        otherRepos: other,
+        contributedRepos: finalContributed,
+        loadingRepos: false,
+        reposError: false,
+      };
+      writeStoredRepoCache(featuredWithFallbacks, other, finalContributed);
+    } catch {
+      repoSnapshot = {
+        featuredRepos:
+          repoSnapshot.featuredRepos.length > 0
+            ? repoSnapshot.featuredRepos
+            : FALLBACK_FEATURED,
+        otherRepos:
+          repoSnapshot.otherRepos.length > 0
+            ? repoSnapshot.otherRepos
+            : FALLBACK_OTHER,
+        contributedRepos:
+          repoSnapshot.contributedRepos.length > 0
+            ? repoSnapshot.contributedRepos
+            : FALLBACK_CONTRIBUTED,
+        loadingRepos: false,
+        reposError: true,
+      };
+    } finally {
+      inFlightFetch = null;
+      notifyRepoListeners();
+    }
+  })();
+
+  return inFlightFetch;
+}
+
 export function useGitHubRepos() {
-  const [featuredRepos, setFeaturedRepos] = useState<GitHubRepo[]>([]);
-  const [otherRepos, setOtherRepos] = useState<GitHubRepo[]>([]);
-  const [contributedRepos, setContributedRepos] = useState<GitHubRepo[]>([]);
-  const [loadingRepos, setLoadingRepos] = useState<boolean>(true);
-  const [reposError, setReposError] = useState<boolean>(false);
+  const [snapshot, setSnapshot] = useState<GitHubReposSnapshot>(repoSnapshot);
   const [otherReposExpanded, setOtherReposExpanded] = useState(false);
 
   useEffect(() => {
-    const fetchRepos = async () => {
-      try {
-        const [res, ...contributedRes] = await Promise.all([
-          fetch(`https://api.github.com/users/${USERNAME}/repos?per_page=100&sort=updated`, {
-            headers: { Accept: 'application/vnd.github.mercy-preview+json' }
-          }),
-          ...CONTRIBUTED_REPOS.map((repo) =>
-            fetch(`https://api.github.com/repos/${repo}`, {
-              headers: { Accept: 'application/vnd.github.mercy-preview+json' }
-            })
-          )
-        ]);
-
-        if (!res.ok) {
-          throw new Error('API request failed');
-        }
-
-        const rawRepos = await res.json();
-        if (!Array.isArray(rawRepos)) {
-          throw new Error('API response is not an array');
-        }
-
-        const filteredRaw: GitHubRepo[] = rawRepos.filter(
-          (r) => !EXCLUDED_NAMES.includes(r.name) && !r.fork
-        );
-        const featured = filteredRaw.filter((r) => FEATURED_NAMES.includes(r.name));
-
-        // Supplement with fallbacks if any featured ones are not returned by the API
-        const featuredWithFallbacks = [...featured];
-        FEATURED_NAMES.forEach((name) => {
-          if (!featuredWithFallbacks.some((f) => f.name === name)) {
-            const fb = FALLBACK_FEATURED.find((f) => f.name === name);
-            if (fb) featuredWithFallbacks.push(fb);
-          }
-        });
-
-        // Sort featured by their index in FEATURED_NAMES
-        featuredWithFallbacks.sort(
-          (a, b) => FEATURED_NAMES.indexOf(a.name) - FEATURED_NAMES.indexOf(b.name)
-        );
-
-        const other = filteredRaw.filter((r) => !FEATURED_NAMES.includes(r.name));
-
-        setFeaturedRepos(featuredWithFallbacks);
-        setOtherRepos(other);
-
-        // Process contributed repos with per-repo fallback so rate-limits on one repo never drop Teqniqks
-        const contributed: GitHubRepo[] = [];
-        for (let i = 0; i < CONTRIBUTED_REPOS.length; i++) {
-          const slug = CONTRIBUTED_REPOS[i];
-          const cr = contributedRes[i];
-          if (cr && cr.ok) {
-            const data = (await cr.json()) as GitHubRepo;
-            contributed.push(data);
-          } else {
-            const fb = FALLBACK_CONTRIBUTED.find(
-              (f) => f.full_name?.toLowerCase() === slug.toLowerCase()
-            );
-            if (fb) contributed.push(fb);
-          }
-        }
-        setContributedRepos(contributed.length > 0 ? contributed : FALLBACK_CONTRIBUTED);
-      } catch {
-        setReposError(true);
-        setFeaturedRepos(FALLBACK_FEATURED);
-        setOtherRepos(FALLBACK_OTHER);
-        setContributedRepos(FALLBACK_CONTRIBUTED);
-      } finally {
-        setLoadingRepos(false);
-      }
+    const sync = () => setSnapshot(repoSnapshot);
+    repoListeners.add(sync);
+    void preloadGitHubRepos();
+    return () => {
+      repoListeners.delete(sync);
     };
-
-    fetchRepos();
   }, []);
 
-  const displayedOtherRepos = otherReposExpanded ? otherRepos : otherRepos.slice(0, 6);
+  const displayedOtherRepos = otherReposExpanded
+    ? snapshot.otherRepos
+    : snapshot.otherRepos.slice(0, 6);
 
   const toggleOtherReposExpanded = () => {
     setOtherReposExpanded((prev) => !prev);
   };
 
   return {
-    featuredRepos,
-    otherRepos,
-    contributedRepos,
+    featuredRepos: snapshot.featuredRepos,
+    otherRepos: snapshot.otherRepos,
+    contributedRepos: snapshot.contributedRepos,
     displayedOtherRepos,
-    loadingRepos,
-    reposError,
+    loadingRepos: snapshot.loadingRepos,
+    reposError: snapshot.reposError,
     otherReposExpanded,
-    toggleOtherReposExpanded
+    toggleOtherReposExpanded,
   };
 }

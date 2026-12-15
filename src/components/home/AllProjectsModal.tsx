@@ -141,11 +141,6 @@ const PROJECT_GALLERY_MAP: Record<string, readonly string[]> = {
     '/images/projects/petrocast-2.avif',
     '/images/projects/petrocast-3.avif',
   ],
-  'petrocast-core': [
-    '/images/projects/petrocast-core-1.avif',
-    '/images/projects/petrocast-core-2.avif',
-    '/images/projects/petrocast-core-3.avif',
-  ],
   'petrocast-backend': [
     '/images/projects/petrocast-backend-1.avif',
     '/images/projects/petrocast-backend-2.avif',
