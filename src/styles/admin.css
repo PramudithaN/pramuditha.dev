@@ -152,8 +152,19 @@
 }
 
 .admin-login-field--password {
-  display: flex;
-  align-items: center;
+  display: block;
+}
+
+.admin-login-field .sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
 
 .admin-login-field--password .admin-login-pill-input {
@@ -640,13 +651,15 @@
 }
 
 .admin-schedule-action-btn.is-logout {
-  background: #0a0a0b;
-  color: #f4f4f2;
-  border-color: #0a0a0b;
+  background: rgba(239, 68, 68, 0.16);
+  color: #ff6b6b;
+  border-color: rgba(239, 68, 68, 0.45);
 }
 
 .admin-schedule-action-btn.is-logout:hover {
-  background: #1b1b20;
+  background: #ef4444;
+  color: #ffffff;
+  border-color: #ef4444;
 }
 
 /* Workspace Hero Title + KPI Counters */
@@ -1796,9 +1809,9 @@
     font-weight: 700;
   }
   .admin-schedule-lime-segment .admin-schedule-action-btn.is-logout {
-    background: rgba(32, 68, 255, 0.22);
-    color: #f4f4f2;
-    border-color: rgba(32, 68, 255, 0.48);
+    background: rgba(239, 68, 68, 0.18);
+    color: #ff6b6b;
+    border-color: rgba(239, 68, 68, 0.5);
   }
   .admin-workspace-hero {
     width: calc(100% - 1.25rem);
@@ -2622,4 +2635,131 @@
 /* Hide floating Buy Me a Coffee widget inside Admin workspace so it never overlaps cards */
 body:has(.admin-dashboard-container) #bmc-wbtn {
   display: none !important;
+}
+
+/* Testimonial Highlight Builder UX */
+.admin-highlight-label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.admin-highlight-select-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.36rem 0.78rem;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.05);
+  color: rgba(255, 255, 255, 0.52);
+  cursor: not-allowed;
+  transition: all 0.2s ease;
+}
+
+.admin-highlight-select-btn.is-ready {
+  background: rgba(200, 255, 0, 0.18);
+  border-color: rgba(200, 255, 0, 0.55);
+  color: #c8ff00;
+  cursor: pointer;
+}
+
+.admin-highlight-select-btn.is-ready:hover {
+  background: #c8ff00;
+  color: #0a0a0b;
+}
+
+.admin-highlight-hint {
+  color: rgba(255, 255, 255, 0.56);
+  margin-top: 0.35rem;
+  display: block;
+  font-size: 0.78rem;
+}
+
+.admin-highlight-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 0.55rem;
+}
+
+.admin-highlight-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.32rem 0.6rem 0.32rem 0.75rem;
+  border-radius: 999px;
+  background: rgba(200, 255, 0, 0.14);
+  border: 1px solid rgba(200, 255, 0, 0.38);
+  color: #e6ff80;
+  font-size: 0.8rem;
+  font-weight: 500;
+  max-width: 100%;
+}
+
+.admin-highlight-chip span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.admin-highlight-chip button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+  cursor: pointer;
+  padding: 0;
+  flex-shrink: 0;
+  transition: background 0.15s ease;
+}
+
+.admin-highlight-chip button:hover {
+  background: rgba(239, 68, 68, 0.75);
+}
+
+.admin-highlight-add-row {
+  display: flex;
+  gap: 0.55rem;
+  align-items: center;
+}
+
+.admin-highlight-add-row .admin-input {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.admin-highlight-preview {
+  margin-top: 0.8rem;
+  padding: 0.85rem 1rem;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+.admin-highlight-preview-label {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.5);
+  margin-bottom: 0.45rem;
+}
+
+.admin-highlight-preview-body {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: rgba(244, 244, 242, 0.88);
+  white-space: pre-wrap;
 }

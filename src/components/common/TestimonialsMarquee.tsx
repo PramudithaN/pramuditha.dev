@@ -76,7 +76,7 @@ function pickAutoHighlightPhrase(text: string): string | null {
  * Highlights inline `==phrase==` markers, per-testimonial `highlights[]`,
  * built-in `HIGHLIGHT_PHRASES`, or an auto-detected praise clause fallback.
  */
-function renderHighlightedQuote(
+export function renderHighlightedQuote(
   text: string,
   customHighlights?: string[]
 ): ReactNode[] {

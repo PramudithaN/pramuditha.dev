@@ -21,6 +21,7 @@ import { isSupabaseConfigured } from '../../services/supabaseClient';
 import { portfolioProjects } from '../../constants/projects';
 import { useGitHubRepos } from '../../hooks/useGitHubRepos';
 import { PROJECT_GALLERY_MAP } from '../home/AllProjectsModal';
+import { renderHighlightedQuote } from '../common/TestimonialsMarquee';
 import '../../styles/admin.css';
 
 interface AdminPanelProps {
@@ -79,6 +80,9 @@ export default function AdminPanel({ onNavigateHome }: AdminPanelProps) {
   const [projectMediaSearch, setProjectMediaSearch] = useState<string>('');
   const tabBarRef = useRef<HTMLElement | null>(null);
   const mediaEditorRef = useRef<HTMLDivElement | null>(null);
+  const testimonialTextareaRef = useRef<HTMLTextAreaElement | null>(null);
+  const [highlightDraft, setHighlightDraft] = useState('');
+  const [selectedQuoteText, setSelectedQuoteText] = useState('');
 
   // Combined list of projects (curated portfolio projects + all live GitHub repos)
   const { featuredRepos, contributedRepos, otherRepos } = useGitHubRepos();
@@ -1908,13 +1912,62 @@ VITE_SUPABASE_ANON_KEY=your-supabase-anon-key`}
               </div>
 
               <div className="admin-form-group">
-                <label>Testimonial Text *</label>
+                <div className="admin-highlight-label-row">
+                  <label>Testimonial Text *</label>
+                  <button
+                    type="button"
+                    className={`admin-highlight-select-btn ${selectedQuoteText ? 'is-ready' : ''}`}
+                    disabled={!selectedQuoteText}
+                    onClick={() => {
+                      const clean = selectedQuoteText.trim();
+                      if (!clean || !editingTestimonial?.item) return;
+                      const current = editingTestimonial.item.highlights ?? [];
+                      const exists = current.some(
+                        (h) => h.toLowerCase() === clean.toLowerCase()
+                      );
+                      const next = exists
+                        ? current.filter((h) => h.toLowerCase() !== clean.toLowerCase())
+                        : [...current, clean];
+                      setEditingTestimonial({
+                        ...editingTestimonial,
+                        item: { ...editingTestimonial.item, highlights: next },
+                      });
+                      setSelectedQuoteText('');
+                    }}
+                    title="Select any words in the quote below, then click to highlight them"
+                  >
+                    <Icon icon="mdi:marker" />
+                    {selectedQuoteText
+                      ? (editingTestimonial.item.highlights ?? []).some(
+                          (h) => h.toLowerCase() === selectedQuoteText.trim().toLowerCase()
+                        )
+                        ? 'Remove Selection Highlight'
+                        : 'Highlight Selected Text'
+                      : 'Select text to highlight'}
+                  </button>
+                </div>
                 <textarea
+                  ref={testimonialTextareaRef}
                   rows={6}
                   required
                   className="admin-textarea"
-                  placeholder="Paste or write the full testimonial feedback... Wrap words in ==phrase== to highlight them."
+                  placeholder="Paste or write the full testimonial feedback..."
                   value={editingTestimonial.item.text}
+                  onSelect={(e) => {
+                    const el = e.currentTarget;
+                    const slice = el.value.slice(el.selectionStart, el.selectionEnd).trim();
+                    setSelectedQuoteText(slice.length >= 2 ? slice : '');
+                  }}
+                  onMouseUp={(e) => {
+                    const el = e.currentTarget;
+                    const slice = el.value.slice(el.selectionStart, el.selectionEnd).trim();
+                    setSelectedQuoteText(slice.length >= 2 ? slice : '');
+                  }}
+                  onKeyUp={(e) => {
+                    const el = e.currentTarget;
+                    const slice = el.value.slice(el.selectionStart, el.selectionEnd).trim();
+                    setSelectedQuoteText(slice.length >= 2 ? slice : '');
+                  }}
                   onChange={(e) =>
                     setEditingTestimonial({
                       ...editingTestimonial,
@@ -1922,35 +1975,112 @@ VITE_SUPABASE_ANON_KEY=your-supabase-anon-key`}
                     })
                   }
                 />
-                <small style={{ color: 'var(--site-ink-muted)', marginTop: '0.35rem', display: 'block' }}>
-                  Tip: Wrap any phrase in <code>==double equals==</code> inside the quote, or list phrases below.
+                <small className="admin-highlight-hint">
+                  Drag to select any words above and click <strong>Highlight Selected Text</strong> (or type phrases below).
                 </small>
               </div>
 
               <div className="admin-form-group">
-                <label>Highlight Phrases (comma-separated, optional)</label>
-                <input
-                  type="text"
-                  className="admin-input"
-                  placeholder="e.g., attention to detail, fast delivery"
-                  value={(editingTestimonial.item.highlights ?? []).join(', ')}
-                  onChange={(e) =>
-                    setEditingTestimonial({
-                      ...editingTestimonial,
-                      item: {
-                        ...editingTestimonial.item!,
-                        highlights: e.target.value
-                          .split(',')
-                          .map((s) => s.trim())
-                          .filter(Boolean),
-                      },
-                    })
-                  }
-                />
+                <label>Highlighted Phrases</label>
+                {(editingTestimonial.item.highlights ?? []).length > 0 && (
+                  <div className="admin-highlight-chips">
+                    {(editingTestimonial.item.highlights ?? []).map((phrase) => (
+                      <span key={phrase} className="admin-highlight-chip">
+                        <span>{phrase}</span>
+                        <button
+                          type="button"
+                          aria-label={`Remove ${phrase}`}
+                          onClick={() => {
+                            const next = (editingTestimonial.item?.highlights ?? []).filter(
+                              (h) => h !== phrase
+                            );
+                            setEditingTestimonial({
+                              ...editingTestimonial,
+                              item: { ...editingTestimonial.item!, highlights: next },
+                            });
+                          }}
+                        >
+                          <Icon icon="mdi:close" />
+                        </button>
+                      </span>
+                    ))}
+                  </div>
+                )}
+
+                <div className="admin-highlight-add-row">
+                  <input
+                    type="text"
+                    className="admin-input"
+                    placeholder="Or type a phrase to highlight and press Add..."
+                    value={highlightDraft}
+                    onChange={(e) => setHighlightDraft(e.target.value)}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter') {
+                        e.preventDefault();
+                        const clean = highlightDraft.trim();
+                        if (!clean || !editingTestimonial?.item) return;
+                        const current = editingTestimonial.item.highlights ?? [];
+                        if (!current.some((h) => h.toLowerCase() === clean.toLowerCase())) {
+                          setEditingTestimonial({
+                            ...editingTestimonial,
+                            item: {
+                              ...editingTestimonial.item,
+                              highlights: [...current, clean],
+                            },
+                          });
+                        }
+                        setHighlightDraft('');
+                      }
+                    }}
+                  />
+                  <button
+                    type="button"
+                    className="admin-secondary-btn"
+                    onClick={() => {
+                      const clean = highlightDraft.trim();
+                      if (!clean || !editingTestimonial?.item) return;
+                      const current = editingTestimonial.item.highlights ?? [];
+                      if (!current.some((h) => h.toLowerCase() === clean.toLowerCase())) {
+                        setEditingTestimonial({
+                          ...editingTestimonial,
+                          item: {
+                            ...editingTestimonial.item,
+                            highlights: [...current, clean],
+                          },
+                        });
+                      }
+                      setHighlightDraft('');
+                    }}
+                  >
+                    + Add
+                  </button>
+                </div>
+
+                {editingTestimonial.item.text.trim().length > 0 && (
+                  <div className="admin-highlight-preview">
+                    <span className="admin-highlight-preview-label">Live Highlight Preview</span>
+                    <p className="admin-highlight-preview-body">
+                      &ldquo;
+                      {renderHighlightedQuote(
+                        editingTestimonial.item.text,
+                        editingTestimonial.item.highlights
+                      )}
+                      &rdquo;
+                    </p>
+                  </div>
+                )}
               </div>
 
               <div className="admin-modal-actions">
-                <button type="button" onClick={() => setEditingTestimonial(null)} className="admin-secondary-btn">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setEditingTestimonial(null);
+                    setHighlightDraft('');
+                    setSelectedQuoteText('');
+                  }}
+                  className="admin-secondary-btn"
+                >
                   Cancel
                 </button>
                 <button type="submit" className="admin-primary-btn">
