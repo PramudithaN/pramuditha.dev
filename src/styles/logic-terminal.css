@@ -382,7 +382,7 @@
 .code-mosaic__tile {
   position: relative;
   aspect-ratio: 1 / 1;
-  background-image: url('/images/logic/mosaic-shadow.webp');
+  background-image: url('/images/logic/mosaic-shadow.avif');
   background-size: 300% 300%;
   background-repeat: no-repeat;
   background-color: #14161a;

@@ -195,7 +195,7 @@ export default function LogicView({
               {/* Grounded Developer-at-Desk Silhouette */}
               <div className="code-silhouette__scene" aria-hidden="true">
                 <img
-                  src="/images/logic/dev-silhouette.webp"
+                  src="/images/logic/dev-silhouette.avif"
                   alt=""
                   className="code-silhouette__img"
                 />
@@ -238,7 +238,7 @@ export default function LogicView({
               {/* Panoramic Monochrome Spotlight Figure Artwork (No Text) */}
               <div className="code-editorial__panorama" aria-hidden="true">
                 <img
-                  src="/images/logic/man-fades.webp"
+                  src="/images/logic/man-fades.avif"
                   alt=""
                   className="code-editorial__panorama-img"
                   loading="lazy"

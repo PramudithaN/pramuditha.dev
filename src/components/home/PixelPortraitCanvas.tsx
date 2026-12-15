@@ -11,7 +11,7 @@ interface ContourPath {
   revealAt: number;
 }
 
-const PORTRAIT_SRC = '/images/logic/dev-wireframe.jpg';
+const PORTRAIT_SRC = '/images/logic/dev-wireframe.avif';
 
 // 8-neighbor offsets [dx, dy]
 const NEIGHBORS: readonly [number, number][] = [
