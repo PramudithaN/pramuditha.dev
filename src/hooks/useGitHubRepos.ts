@@ -2,8 +2,8 @@ import { useState, useEffect } from 'react';
 import type { GitHubRepo } from '../types';
 
 const USERNAME = 'PramudithaN';
-const FEATURED_NAMES = ['git-tulkun', 'bytesift', 'teqniqks', 'Filee', 'theme.changer', 'localization-check', 'reminder.afk', 'brain-tumor-detection', 'drag2place', '11labsM', 'petrocast-backend', 'digital-wedding-invitation'];
-const CONTRIBUTED_REPOS = ['Teqniqks/teqniqks', 'arnabnandy7/openissue.dev', 'sameerasw/essentials'];
+const FEATURED_NAMES = ['git-tulkun', 'bytesift', 'teqniqks', 'theme.changer', 'localization-check', 'reminder.afk', 'brain-tumor-detection', 'drag2place', '11labsM', 'petrocast-backend', 'digital-wedding-invitation'];
+const CONTRIBUTED_REPOS = ['Teqniqks/teqniqks', 'KnifeLemon/Filee', 'arnabnandy7/openissue.dev', 'sameerasw/essentials'];
 
 const FALLBACK_FEATURED: GitHubRepo[] = [
   {
@@ -27,17 +27,6 @@ const FALLBACK_FEATURED: GitHubRepo[] = [
     updated_at: '2026-11-25T12:00:00Z',
     language: 'Python',
     topics: ['file-organizer', 'deduplication', 'offline', 'desktop-app'],
-    license: { key: 'mit', name: 'MIT License' }
-  },
-  {
-    name: 'Filee',
-    html_url: 'https://github.com/PramudithaN/Filee',
-    description: 'Offline multi-format file converter and editor with a customizable radial donut toolbar and watch folders.',
-    stargazers_count: 1,
-    forks_count: 0,
-    updated_at: '2026-11-20T12:00:00Z',
-    language: 'TypeScript',
-    topics: ['file-converter', 'offline', 'desktop-app', 'typescript'],
     license: { key: 'mit', name: 'MIT License' }
   },
   {
@@ -289,6 +278,19 @@ const FALLBACK_CONTRIBUTED: GitHubRepo[] = [
     updated_at: '2026-11-27T23:19:25Z',
     language: 'Astro',
     topics: ['portfolio', 'studio'],
+    license: { key: 'mit', name: 'MIT License' }
+  },
+  {
+    name: 'Filee',
+    full_name: 'KnifeLemon/Filee',
+    html_url: 'https://github.com/KnifeLemon/Filee',
+    homepage: 'https://filee.sh',
+    description: 'Free, open-source file converter. Convert 300+ formats offline by drag & drop — images, PDF, Word, Excel, PowerPoint, HWP/HWPX, video, audio, e-books and archives. No upload, no Office needed..',
+    stargazers_count: 36271,
+    forks_count: 2052,
+    updated_at: '2026-12-15T02:07:54Z',
+    language: 'C#',
+    topics: ['file-converter', 'offline', 'open-source'],
     license: { key: 'mit', name: 'MIT License' }
   },
   {
