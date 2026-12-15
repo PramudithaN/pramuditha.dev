@@ -62,6 +62,7 @@ export default function HomeView({
     let heroCooldown = false;
     let touchStartY = 0;
     let touchStartX = 0;
+    let touchStepped = false;
 
     const getHeroTransitionTarget = (): number => {
       const runway = contentEl.querySelector<HTMLElement>('.hero-cube-runway');
@@ -176,7 +177,7 @@ export default function HomeView({
 
       // Settled on 2nd section (Developer Journey): each scroll steps through roles
       // from earliest -> latest before releasing to the next section (or back to Hero).
-      if (Math.abs(current - secondTop) <= 8) {
+      if (Math.abs(current - secondTop) <= 28) {
         if (deltaY < 0 && canBottomFaceScrollUp()) {
           return false;
         }
@@ -186,7 +187,10 @@ export default function HomeView({
         );
         window.dispatchEvent(stepEvent);
         if (stepEvent.detail.handled) {
-          event.preventDefault();
+          if (Math.abs(current - secondTop) > 2) {
+            lenis.scrollTo(secondTop, { immediate: true });
+          }
+          if (event.cancelable) event.preventDefault();
           event.stopPropagation();
           return true;
         }
@@ -194,18 +198,18 @@ export default function HomeView({
 
       // Scrolling down from Hero or mid-transition -> smoothly settle on 2nd section
       if (deltaY > 0 && current < secondTop - 2) {
-        event.preventDefault();
+        if (event.cancelable) event.preventDefault();
         event.stopPropagation();
         startHeroTransition(secondTop);
         return true;
       }
 
       // Scrolling up from 2nd section or mid-transition -> smoothly return to Hero
-      if (deltaY < 0 && current > 2 && current <= secondTop + 6) {
-        if (current >= secondTop - 6 && canBottomFaceScrollUp()) {
+      if (deltaY < 0 && current > 2 && current <= secondTop + 28) {
+        if (current >= secondTop - 28 && canBottomFaceScrollUp()) {
           return false;
         }
-        event.preventDefault();
+        if (event.cancelable) event.preventDefault();
         event.stopPropagation();
         startHeroTransition(0);
         return true;
@@ -223,25 +227,56 @@ export default function HomeView({
       if (e.touches.length !== 1) return;
       touchStartY = e.touches[0].clientY;
       touchStartX = e.touches[0].clientX;
+      touchStepped = false;
     };
 
     const onTouchMoveCapture = (e: TouchEvent) => {
       if (e.touches.length !== 1) return;
+      if (isHeroTransitioning || heroCooldown) {
+        if (e.cancelable) e.preventDefault();
+        e.stopPropagation();
+        return;
+      }
+
       const dy = touchStartY - e.touches[0].clientY;
       const dx = touchStartX - e.touches[0].clientX;
-      if (Math.abs(dy) < 10 || Math.abs(dy) < Math.abs(dx)) {
-        if (isHeroTransitioning || heroCooldown) {
+      if (Math.abs(dy) < Math.abs(dx)) {
+        return;
+      }
+
+      const current = scrollContainer.scrollTop;
+      const secondTop = getHeroTransitionTarget();
+      const nearSecondSection = secondTop > 0 && Math.abs(current - secondTop) <= 28;
+      const inHeroDown = secondTop > 0 && current < secondTop - 2 && dy > 0;
+
+      // Prevent mobile browser from starting a native scroll before the swipe threshold is reached
+      if (Math.abs(dy) < 22) {
+        if ((nearSecondSection || inHeroDown) && e.cancelable) {
           e.preventDefault();
-          e.stopPropagation();
         }
         return;
       }
-      handleDirectionInput(dy, e);
+
+      if (touchStepped) {
+        if (e.cancelable) e.preventDefault();
+        e.stopPropagation();
+        return;
+      }
+
+      if (handleDirectionInput(dy, e)) {
+        touchStepped = true;
+      }
+    };
+
+    const onTouchEndCapture = () => {
+      touchStepped = false;
     };
 
     scrollContainer.addEventListener('wheel', onWheelCapture, { passive: false, capture: true });
     scrollContainer.addEventListener('touchstart', onTouchStartCapture, { passive: true, capture: true });
     scrollContainer.addEventListener('touchmove', onTouchMoveCapture, { passive: false, capture: true });
+    scrollContainer.addEventListener('touchend', onTouchEndCapture, { passive: true, capture: true });
+    scrollContainer.addEventListener('touchcancel', onTouchEndCapture, { passive: true, capture: true });
 
     lenis.on('scroll', () => {
       if (!isAutoSnapping && !isHeroTransitioning) {
@@ -262,6 +297,8 @@ export default function HomeView({
       scrollContainer.removeEventListener('wheel', onWheelCapture, { capture: true });
       scrollContainer.removeEventListener('touchstart', onTouchStartCapture, { capture: true });
       scrollContainer.removeEventListener('touchmove', onTouchMoveCapture, { capture: true });
+      scrollContainer.removeEventListener('touchend', onTouchEndCapture, { capture: true });
+      scrollContainer.removeEventListener('touchcancel', onTouchEndCapture, { capture: true });
       scrollContainer.classList.remove('home-morph-active');
       lenis.destroy();
     };
